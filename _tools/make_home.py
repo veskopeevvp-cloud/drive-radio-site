@@ -34,9 +34,10 @@ PAGES = {
         'PLAY': play('home_bg'),
         'PLAYER': 'https://player.driveradio.app/?lang=bg',
         # Real-car Short (YouTube): empty VIDEO_ID hides the section on that page
-        'VIDEO_ID': '-r-MTbUttYo',
-        'VIDEO_URL': 'https://youtube.com/shorts/-r-MTbUttYo',
-        'VIDEO_POSTER': '/img/short-car-bg.jpg',
+        # 2026-11-28: Opel Insignia Short replaced the Citroen one (-r-MTbUttYo, short-car-bg.jpg)
+        'VIDEO_ID': 'R5jfosoET8A',
+        'VIDEO_URL': 'https://youtube.com/shorts/R5jfosoET8A',
+        'VIDEO_POSTER': '/img/short-opel-bg.jpg',
         'VIDEO_LABEL': 'Пусни видеото: Drive Radio в истинска кола',
         # App tour Short (2026-11-27); empty TOUR_ID hides that section
         'TOUR_ID': 'HaLtzakHkxw',
@@ -57,9 +58,10 @@ PAGES = {
         'OG_DESCRIPTION': 'Get in, your phone connects to the car and your radio starts by itself.',
         'PLAY': play('home_en'),
         'PLAYER': 'https://player.driveradio.app/?lang=en',
-        'VIDEO_ID': 'qOX-3EwZtns',
-        'VIDEO_URL': 'https://youtube.com/shorts/qOX-3EwZtns',
-        'VIDEO_POSTER': '/img/short-car-en.jpg',
+        # 2026-11-28: Opel Insignia Short replaced the Citroen one (qOX-3EwZtns, short-car-en.jpg)
+        'VIDEO_ID': 'EGB0Udueyl4',
+        'VIDEO_URL': 'https://youtube.com/shorts/EGB0Udueyl4',
+        'VIDEO_POSTER': '/img/short-opel-en.jpg',
         'VIDEO_LABEL': 'Play the video: Drive Radio in a real car',
         'TOUR_ID': 'LFHNiWHaVFo',
         'TOUR_URL': 'https://youtube.com/shorts/LFHNiWHaVFo',
