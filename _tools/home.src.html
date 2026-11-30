@@ -6,9 +6,7 @@
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESCRIPTION}}">
 <link rel="canonical" href="{{URL}}">
-<link rel="alternate" hreflang="bg" href="https://driveradio.app/">
-<link rel="alternate" hreflang="en" href="https://driveradio.app/en/">
-<link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/">
+{{HREFLANG}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,16 +78,29 @@
   nav { display: flex; align-items: center; gap: 22px; }
   nav a { color: var(--dim); text-decoration: none; font-size: 0.95rem; }
   nav a:hover { color: var(--text); }
-  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .lang a {
-    display: inline-block; color: var(--dim); text-decoration: none; font-size: 0.8rem; font-weight: 600;
-    letter-spacing: 0.06em; padding: 6px 12px;
+  /* Language menu: the current language as a pill, the other eight in a drop-down */
+  .lang-menu { position: relative; }
+  .lang-menu summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 10px;
+    color: var(--text); font-size: 0.85rem; font-weight: 600;
   }
-  .lang a:hover { color: var(--text); }
-  .lang a[aria-current="true"] { background: var(--orange); color: var(--orange-ink); }
-  .lang a { display: inline-flex; align-items: center; gap: 6px; }
-  .lang .flag { display: block; width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
-  @media (max-width: 640px) { nav a { display: none; } }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-menu summary:hover { border-color: #33363b; }
+  .lang-menu summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .lang-menu summary svg { width: 16px; height: 16px; flex: none; }
+  .lang-menu .globe { color: var(--orange); }
+  .lang-menu .caret { color: var(--dim); transition: transform 0.15s; }
+  .lang-menu[open] .caret { transform: rotate(180deg); }
+  .lang-menu ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; margin: 0; padding: 6px; list-style: none;
+    min-width: 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+  .lang-menu li a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: 0.93rem; }
+  .lang-menu li a:hover { background: #1a1c20; color: var(--text); }
+  .lang-menu li a[aria-current="true"] { color: var(--orange); font-weight: 600; }
+  @media (max-width: 640px) { nav > a { display: none; } }
 
   .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); margin: 0 0 12px; }
   /* App names like the Drive Studio mark: "Drive" orange, name white */
@@ -244,10 +255,7 @@
     <nav aria-label="Main">
       <a href="#radio">Drive Radio</a>
       <a href="#dashcam" hidden>Drive Dashcam</a>
-      <div class="lang" role="group" aria-label="Language">
-        <a href="/" hreflang="bg" lang="bg" aria-current="{{BG_CURRENT}}"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt="">BG</a>
-        <a href="/en/" hreflang="en" lang="en" aria-current="{{EN_CURRENT}}"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt="">EN</a>
-      </div>
+{{LANG_MENU}}
     </nav>
   </div>
 </header>
@@ -758,6 +766,14 @@
       b.replaceWith(f);
     });
   });
+  // Close the language menu on a click outside it or on Escape.
+  var menu = document.querySelector('.lang-menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+  }
 </script>
 
 </body>

@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Radio – онлайн-радио, которое стартует в машине само</title>
+<meta name="description" content="С Drive Radio ваше онлайн-радио стартует само, как только телефон подключается к машине по Bluetooth. Работает с заблокированным телефоном, с Android Auto и кнопками на руле. Слушать – бесплатно.">
+<link rel="canonical" href="https://driveradio.app/ru/">
+<link rel="alternate" hreflang="bg" href="https://driveradio.app/">
+<link rel="alternate" hreflang="en" href="https://driveradio.app/en/">
+<link rel="alternate" hreflang="el" href="https://driveradio.app/el/">
+<link rel="alternate" hreflang="it" href="https://driveradio.app/it/">
+<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/">
+<link rel="alternate" hreflang="sr" href="https://driveradio.app/sr/">
+<link rel="alternate" hreflang="tr" href="https://driveradio.app/tr/">
+<link rel="alternate" hreflang="ru" href="https://driveradio.app/ru/">
+<link rel="alternate" hreflang="uk" href="https://driveradio.app/uk/">
+<link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Drive Radio",
+  "operatingSystem": "Android",
+  "applicationCategory": "MultimediaApplication",
+  "inLanguage": "ru",
+  "description": "С Drive Radio ваше онлайн-радио стартует само, как только телефон подключается к машине по Bluetooth. Работает с заблокированным телефоном, с Android Auto и кнопками на руле. Слушать – бесплатно.",
+  "url": "https://driveradio.app/ru/",
+  "installUrl": "https://play.google.com/store/apps/details?id=bg.driveradio.app",
+  "image": "https://driveradio.app/img/icon.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "Drive Studio", "url": "https://driveradio.app/", "email": "info.driveradio@gmail.com" }
+}
+</script>
+<link rel="icon" href="/img/icon.png">
+<!-- Link previews (Viber, Messenger, Facebook...): our icon, not a random screenshot -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://driveradio.app/ru/">
+<meta property="og:site_name" content="Drive Studio">
+<meta property="og:title" content="Drive Radio – Без касаний. Просто едь.">
+<meta property="og:description" content="Садишься, телефон подключается к машине, и твоё радио стартует само.">
+<meta property="og:image" content="https://driveradio.app/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drive Radio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+<style>
+  :root {
+    --bg: #050505;
+    --panel: #0e0f11;
+    --line: #1d1f23;
+    --text: #f2f2f2;
+    --dim: #a0a3a8;
+    --orange: #ff8c1a;
+    --orange-ink: #1a0d00;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--orange); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Language: show only the active one */
+  [data-l] { display: none; }
+  html[lang="bg"] [data-l="bg"], html[lang="en"] [data-l="en"] { display: revert; }
+  html[lang="bg"] img[data-l="bg"], html[lang="en"] img[data-l="en"] { display: block; }
+  .dash-auto-intro { margin-top: 80px; max-width: 40em; }
+  @media (min-width: 620px) { .phones.three { grid-template-columns: repeat(3, 1fr); max-width: 900px; } }
+
+  header { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .mark { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em; text-decoration: none; color: var(--orange); }
+  .mark b { color: var(--text); }
+  nav { display: flex; align-items: center; gap: 22px; }
+  nav a { color: var(--dim); text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { color: var(--text); }
+  /* Language menu: the current language as a pill, the other eight in a drop-down */
+  .lang-menu { position: relative; }
+  .lang-menu summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 10px;
+    color: var(--text); font-size: 0.85rem; font-weight: 600;
+  }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-menu summary:hover { border-color: #33363b; }
+  .lang-menu summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .lang-menu summary svg { width: 16px; height: 16px; flex: none; }
+  .lang-menu .globe { color: var(--orange); }
+  .lang-menu .caret { color: var(--dim); transition: transform 0.15s; }
+  .lang-menu[open] .caret { transform: rotate(180deg); }
+  .lang-menu ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; margin: 0; padding: 6px; list-style: none;
+    min-width: 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+  .lang-menu li a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: 0.93rem; }
+  .lang-menu li a:hover { background: #1a1c20; color: var(--text); }
+  .lang-menu li a[aria-current="true"] { color: var(--orange); font-weight: 600; }
+  @media (max-width: 640px) { nav > a { display: none; } }
+
+  .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); margin: 0 0 12px; }
+  /* App names like the Drive Studio mark: "Drive" orange, name white */
+  .brand-name { margin: 0 0 12px; font-size: 1.25rem; font-weight: 800; color: var(--orange); letter-spacing: 0.01em; }
+  .brand-name b { color: var(--text); font-weight: 800; }
+  .brand-inline { color: var(--orange); }
+  .brand-inline b { color: var(--text); font-weight: inherit; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.015em; }
+  h3 { font-size: 1.1rem; font-weight: 600; }
+  .lead { color: var(--dim); font-size: 1.15rem; max-width: 34em; margin: 18px 0 0; }
+
+  .hero { padding-top: 64px; padding-bottom: 40px; display: grid; gap: 40px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 0.9fr 1.1fr; padding-top: 88px; padding-bottom: 56px; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; font-size: 1rem;
+  }
+  .btn-primary { background: var(--orange); color: var(--orange-ink); }
+  .btn-primary:hover { background: #ffa04a; }
+  .btn-ghost { border: 1px solid #33363b; color: var(--text); }
+  .btn-ghost:hover { border-color: var(--dim); }
+  /* Web player: orange outline + play icon, same height as the Play badge */
+  .btn-web { height: 52px; padding: 0 22px 0 14px; border: 1.5px solid var(--orange); color: var(--text); }
+  .btn-web .btn-icon { width: 26px; height: 26px; color: var(--orange); flex: none; }
+  .btn-web:hover { background: rgba(255, 140, 26, 0.12); }
+  .btn-primary .btn-icon { width: 22px; height: 22px; color: var(--orange-ink); flex: none; }
+  .try-note { color: var(--dim) !important; font-size: 0.88rem; margin: 12px 0 0 !important; }
+  .try-link { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  .try-link:hover { text-decoration: underline; }
+  .gplay { display: inline-flex; align-items: center; border-radius: 10px; }
+  .gplay img { height: 52px; width: auto; }
+  .btn-soon { border: 1px dashed #4a4d52; color: var(--dim); cursor: default; }
+  .note { color: var(--dim); font-size: 0.85rem; margin-top: 14px; }
+
+  .shot { border-radius: var(--radius); border: 1px solid var(--line); background: #000; overflow: hidden; }
+  .shot img { width: 100%; height: auto; }
+
+  /* Real-car video: a still with a play button; the YouTube player loads only on click */
+  .real-car { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .real-car { grid-template-columns: 1.2fr 0.8fr; } }
+  .real-car .note a { font-weight: 600; text-decoration: none; }
+  .real-car .note a:hover { text-decoration: underline; }
+  .yt-wrap { width: 100%; max-width: 340px; aspect-ratio: 9 / 16; justify-self: center; position: relative;
+    border-radius: var(--radius); border: 1px solid var(--line); background: #000; overflow: hidden; }
+  .yt-facade { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+  .yt-facade img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .yt-facade .play { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%;
+    background: var(--orange); display: grid; place-items: center; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); transition: transform 0.15s; }
+  .yt-facade .play svg { width: 34px; height: 34px; margin-left: 5px; fill: var(--orange-ink); }
+  .yt-facade:hover .play, .yt-facade:focus-visible .play { transform: scale(1.08); }
+  .yt-facade:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+  .yt-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+  section { padding: 56px 0; }
+  .divider { border-top: 1px solid var(--line); }
+
+  .features { display: grid; gap: 28px 40px; grid-template-columns: 1fr; margin-top: 36px; }
+  @media (min-width: 720px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  .feature h3 { margin-bottom: 6px; }
+  .feature p { margin: 0; color: var(--dim); font-size: 0.98rem; }
+  .feature .k { display: block; font-variant-numeric: tabular-nums; color: var(--orange); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; margin-bottom: 8px; }
+
+  .gallery { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 36px; }
+  @media (min-width: 820px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  /* Feature rows: text beside a large screenshot, alternating sides */
+  .row { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: center; margin-top: 72px; }
+  @media (min-width: 900px) {
+    .row { grid-template-columns: 0.9fr 1.1fr; gap: 56px; margin-top: 96px; }
+    .row.flip .row-text { order: 2; }
+  }
+  .row-text h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .row-text p { color: #c9ccd0; margin: 0; max-width: 34em; }
+  .row-text .k { display: block; color: var(--orange); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 10px; }
+  .ticks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
+  .ticks li { position: relative; padding-left: 26px; color: var(--dim); font-size: 0.97rem; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.45em; width: 11px; height: 6px; border-left: 2px solid var(--orange); border-bottom: 2px solid var(--orange); transform: rotate(-45deg); }
+  .row-media.phones-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 560px; justify-self: center; width: 100%; }
+  .row-media.phones-2 .shot { border-radius: 22px; }
+  .row-media.stack { display: grid; gap: 16px; }
+  .shot-cap { color: var(--dim); font-size: 0.85rem; margin: 8px 2px 0; }
+  /* Landscape navigation shot beside the same screen upright */
+  .row-media.nav-pair { display: grid; grid-template-columns: 1fr 0.36fr; gap: 16px; align-items: center; }
+  .row-media.nav-pair .shot:last-child { border-radius: 22px; }
+  .web-band {
+    margin-top: 96px; padding: 36px; border-radius: var(--radius);
+    background: var(--panel); border: 1px solid rgba(255, 140, 26, 0.35);
+    display: grid; gap: 28px 48px; grid-template-columns: 1fr; align-items: center;
+  }
+  @media (min-width: 900px) { .web-band { grid-template-columns: 1.1fr 0.9fr; padding: 44px 48px; } }
+  .web-band .k { display: block; color: var(--orange); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 10px; }
+  .web-band h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; margin-bottom: 14px; }
+  .web-band p { color: #c9ccd0; margin: 0 0 24px; }
+  .web-band .ticks { margin: 0; }
+  .extras { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--line); }
+  .phones { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
+  @media (min-width: 820px) { .phones { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+  .phones .shot { border-radius: 22px; }
+  figure { margin: 0; }
+  figcaption { color: var(--dim); font-size: 0.88rem; margin-top: 10px; }
+
+  .plans { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 36px; }
+  @media (min-width: 820px) { .plans { grid-template-columns: 1fr 1fr; } }
+  .plan { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .plan.premium { border-color: rgba(255, 140, 26, 0.45); }
+  .plan h3 { font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #1c1e22; color: var(--dim); }
+  .premium .tag { background: rgba(255, 140, 26, 0.15); color: var(--orange); }
+  .plan ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+  .plan li { padding-left: 24px; position: relative; color: #d6d8db; font-size: 0.97rem; }
+  .plan li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 10px; height: 2px; background: var(--orange); }
+
+  .dashcam { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .soon { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(255,140,26,0.5); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px; }
+  .dash-grid { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .dash-grid { grid-template-columns: 0.85fr 1.15fr; } }
+  .dash-intro { max-width: 40em; }
+  .row-media.single-phone { max-width: 300px; justify-self: center; width: 100%; }
+  .row-media.single-phone .shot { border-radius: 22px; }
+  .plans-head { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 800; margin-top: 72px; max-width: 36em; }
+  .dashcam .plan { background: var(--bg); }
+  .dash-features { display: grid; gap: 20px 32px; grid-template-columns: 1fr; margin-top: 30px; }
+  @media (min-width: 620px) and (max-width: 899px) { .dash-features { grid-template-columns: 1fr 1fr; } }
+  .dash-features .feature p { font-size: 0.95rem; }
+  /* Portrait shot beside two stacked landscape shots; column widths make the
+     portrait as tall as the stack (portrait 600x1333, landscapes 1800x810). */
+  .dash-shots { display: grid; gap: 16px; grid-template-columns: 0.405fr 1fr; grid-template-rows: auto auto; }
+  .dash-shots .portrait { grid-row: span 2; border-radius: 22px; }
+  @media (max-width: 619px) {
+    .dash-shots { grid-template-columns: 1fr; }
+    .dash-shots .portrait { grid-row: auto; width: 62%; justify-self: center; }
+  }
+
+  footer { padding: 40px 0 56px; color: var(--dim); font-size: 0.9rem; }
+  .foot { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .foot { grid-template-columns: 1.2fr 1fr 1fr; } }
+  footer h4 { color: var(--text); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 10px; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  footer a { color: var(--dim); }
+  footer a:hover { color: var(--text); }
+  footer .rights { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8rem; line-height: 1.55; max-width: 60em; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top">Drive <b>Studio</b></a>
+    <nav aria-label="Main">
+      <a href="#radio">Drive Radio</a>
+      <details class="lang-menu">
+        <summary aria-label="Language: Русский"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5M12 2.5C9.4 5.2 8.1 8.4 8.1 12s1.3 6.8 3.9 9.5"/></svg><span>Русский</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul>
+          <li><a href="/" hreflang="bg" lang="bg">Български</a></li>
+          <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></li>
+          <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/ro/" hreflang="ro" lang="ro">Română</a></li>
+          <li><a href="/sr/" hreflang="sr" lang="sr">Srpski</a></li>
+          <li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ru/" hreflang="ru" lang="ru" aria-current="true">Русский</a></li>
+          <li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ DRIVE RADIO ============ -->
+  <div class="wrap hero" id="radio">
+    <div>
+      <p class="brand-name">Drive <b>Radio</b></p>
+      <h1>
+        
+        Без касаний. Просто едь.
+      </h1>
+      <p class="lead">
+        
+        Садишься в машину, телефон подключается к ней, и твоё радио стартует само. Drive Radio заботится о том, чтобы музыка всегда была с тобой, и тебе не нужно об этом думать.
+      </p>
+      <div class="actions">
+        <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_ru">
+          
+          <img src="/img/gplay-en.png" width="564" height="168" alt="Get it on Google Play">
+        </a>
+        <a class="btn btn-web" href="https://player.driveradio.app/?lang=en">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#050505"/></svg>
+          Веб-плеер
+        </a>
+      </div>
+      <p class="note">
+        
+        Слушать – бесплатно. Premium добавляет удобства.
+      </p>
+    </div>
+    <div class="shot">
+      <img src="/img/radio-player.jpg" width="1600" height="720" alt="Drive Radio player in landscape: clock, temperature, station cover and big buttons">
+    </div>
+  </div>
+
+  <section class="divider" id="video" >
+    <div class="wrap real-car">
+      <div>
+        <h2>
+          
+          Посмотри в настоящей машине
+        </h2>
+        <p class="lead">
+          
+          Снято на телефон, ничего не ускорено. Кладёшь телефон на панель, заводишь машину – и радио стартует само, а за ним и навигация. Когда паркуешься и глушишь двигатель, всё останавливается само. Ни одного касания.
+        </p>
+        <p class="note">
+          <a href="https://youtube.com/shorts/EGB0Udueyl4" target="_blank" rel="noopener">Смотреть на YouTube ↗</a>
+        </p>
+      </div>
+      <div class="yt-wrap">
+        <button type="button" class="yt-facade" data-yt="EGB0Udueyl4" aria-label="Смотреть видео: Drive Radio в настоящей машине">
+          <img src="/img/short-opel-en.jpg" width="540" height="960" loading="lazy" alt="">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider" id="tour" >
+    <div class="wrap real-car">
+      <div>
+        <h2>
+          
+          Что ещё внутри
+        </h2>
+        <p class="lead">
+          
+          Обзор приложения за две минуты: станции со всего мира по стране и жанру, станция, добавленная прямо с её сайта, эквалайзер, кнопка в Spotify и другие платформы, видеорегистратор и записи поездок.
+        </p>
+        <p class="note">
+          <a href="https://youtube.com/shorts/LFHNiWHaVFo" target="_blank" rel="noopener">Смотреть на YouTube ↗</a>
+        </p>
+      </div>
+      <div class="yt-wrap">
+        <button type="button" class="yt-facade" data-yt="LFHNiWHaVFo" aria-label="Смотреть видео: обзор Drive Radio">
+          <img src="/img/short-tour-en.jpg" width="540" height="960" loading="lazy" alt="">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider">
+    <div class="wrap">
+      <h2>
+        
+        Твои станции – в твоей машине
+      </h2>
+      <p class="lead">
+        
+        Drive Radio создано для одного: слушать любимые станции в машине, не прикасаясь к телефону. Вот как это работает.
+      </p>
+
+      <!-- Row 1: auto-start -->
+      <div class="row">
+        <div class="row-text">
+          <span class="k">BLUETOOTH</span>
+          <h3>Садишься – и радио стартует само</h3>
+          <p>
+            
+            Настраиваешь машину один раз, и как только телефон подключается к ней по Bluetooth, Drive Radio делает то, что ты выбрал, и включает последнюю станцию. Не нужно разблокировать телефон, искать приложение или нажимать Play.
+          </p>
+          <ul class="ticks">
+            <li>Работает с заблокированным телефоном</li>
+            <li>Одно устройство бесплатно – машина, наушники или колонка; больше с Premium</li>
+            <li>Когда выходишь, музыка останавливается сама</li>
+          </ul>
+        </div>
+        <div class="row-media">
+          <div class="shot"><img src="/img/radio-player.jpg" width="1600" height="719" loading="lazy" alt="Drive Radio playing in landscape with a big clock and temperature"></div>
+        </div>
+      </div>
+
+      <!-- Row 2: add stations -->
+      <div class="row flip">
+        <div class="row-text">
+          <span class="k">STREAM</span>
+          <h3>Добавляй станции так, как тебе удобно</h3>
+          <p>
+            
+            Ищи по названию в каталоге из тысяч станций со всего мира и фильтруй по стране. Если станции нет, открой её сайт во встроенном браузере и нажми Play: поток подхватится автоматически. Можно также вставить адрес потока или сразу целый список.
+          </p>
+          <ul class="ticks">
+            <li>Без ограничений в избранном</li>
+            <li>Расставляй их как хочешь</li>
+            <li>Список адресов или файл M3U</li>
+          </ul>
+        </div>
+        <div class="row-media phones-2">
+          <div class="shot"><img src="/img/phone-search-en.jpg" width="600" height="1278" loading="lazy" alt="Searching radio stations by name and country"></div>
+          <div class="shot"><img src="/img/phone-caught-en.jpg" width="600" height="1278" loading="lazy" alt="A radio website inside Drive Radio: stream found, with Add and Add and play buttons"></div>
+        </div>
+      </div>
+
+      <!-- Row 3: song and cover -->
+      <div class="row">
+        <div class="row-text">
+          <span class="k">NOW PLAYING</span>
+          <h3>Знай, что звучит, и находи одним касанием</h3>
+          <p>
+            
+            Под станцией видны исполнитель, песня и обложка. Понравилась? Коснись кнопки, и песня откроется на твоей любимой музыкальной платформе, где её можно слушать дальше. Не успел увидеть? Drive Radio помнит каждую песню, которую ты слушал. Коснись маленьких часов перед названием станции и найди её в истории.
+          </p>
+          <ul class="ticks">
+            <li>Spotify, YouTube Music, YouTube, Apple Music, Deezer, Tidal</li>
+            <li>Платформу выбираешь один раз в настройках</li>
+            <li>История: последние 3 песни бесплатно, вся история с поиском – с Premium</li>
+          </ul>
+        </div>
+        <div class="row-media phones-2">
+          <div class="shot"><img src="/img/phone-player-en.jpg" width="600" height="1278" loading="lazy" alt="Player showing the song, the cover and the list of favorites"></div>
+          <div class="shot"><img src="/img/phone-platforms-en.jpg" width="600" height="1278" loading="lazy" alt="Choosing the music platform for the song button"></div>
+        </div>
+      </div>
+
+      <!-- Row 4: Car Mode -->
+      <div class="row flip">
+        <div class="row-text">
+          <span class="k">CAR MODE</span>
+          <h3>Экран, созданный для машины</h3>
+          <p>
+            
+            Поставь телефон горизонтально в держатель, и Drive Radio покажет большие часы, температуру за окном и крупные кнопки, на которые легко нажимать в дороге. Избранное – рядом с плеером, а с Premium, пока ты подключён к машине, есть ещё быстрые кнопки для навигации, музыки и телефона.
+          </p>
+          <ul class="ticks">
+            <li>Переключай станции и кнопками на руле</li>
+            <li>Работает с Android Auto</li>
+          </ul>
+        </div>
+        <div class="row-media stack">
+          <div class="shot"><img src="/img/radio-carmode-buttons.jpg" width="1600" height="719" loading="lazy" alt="Car Mode with quick buttons for navigation, music and phone on the left"></div>
+          <div>
+            <div class="shot"><img src="/img/android-auto-player.jpg" width="1596" height="614" loading="lazy" alt="Drive Radio in Android Auto: Waze on the left, the song with its cover and the buttons on the right"></div>
+            <p class="shot-cap">С Android Auto: на экране машины, рядом с навигацией.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 5: trip recording + floating control over navigation -->
+      <div class="row">
+        <div class="row-text">
+          <span class="k">RECORDING · PREMIUM</span>
+          <h3>Слушай и записывай дорогу</h3>
+          <p>
+            
+            Drive Radio может записывать дорогу камерой телефона, пока играет радио. Открываешь навигацию – и над картой остаются маленькая кнопка с песней и счётчик REC. Управляешь музыкой, не уходя с карты, а оба элемента можно перетащить пальцем куда удобно, чтобы они не закрывали дорогу.
+          </p>
+          <ul class="ticks">
+            <li>Пауза и следующая станция с плавающей кнопки</li>
+            <li>Запись может стартовать сама, как только телефон подключается к машине</li>
+            <li>После сильного удара клип сохраняется сам</li>
+          </ul>
+        </div>
+        <div class="row-media nav-pair">
+          <div class="shot"><img src="/img/radio-waze-wide.jpg" width="1600" height="719" loading="lazy" alt="Waze in landscape with the Drive Radio song control and REC counter on top"></div>
+          <div class="shot"><img src="/img/radio-waze-tall.jpg" width="600" height="1278" loading="lazy" alt="Waze upright with the Drive Radio song control and REC counter on top"></div>
+        </div>
+      </div>
+
+      <!-- Web player -->
+      <div class="web-band">
+        <div>
+          <span class="k">WEB PLAYER</span>
+          <h3>Слушай и на компьютере</h3>
+          <p>
+            
+            На работе или дома открой веб-плеер в браузере и слушай те же станции. Ищи по названию, стране или стилю либо вставь адрес потока. Работает на компьютере и на телефоне, включая iPhone, с кнопками и на экране блокировки.
+          </p>
+          <a class="btn btn-primary" href="https://player.driveradio.app/?lang=en"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#ff8c1a"/></svg>Попробуй веб-плеер</a>
+          <p class="try-note">Это бесплатно – входишь через Google или e-mail и слушаешь.</p>
+        </div>
+        <ul class="ticks">
+          <li>Слушать бесплатно, а избранное хранится в браузере</li>
+          <li>С Premium список общий с телефоном: добавляешь станцию в одном месте – и она появляется в другом</li>
+          <li>Видишь песню и обложку, а с Premium – историю прослушанного</li>
+          <li>Входишь с тем же профилем, что и в приложении</li>
+        </ul>
+      </div>
+
+      <!-- Small extras -->
+      <div class="features extras">
+        <div class="feature">
+          <span class="k">SLEEP · EQ</span>
+          <h3>Таймер и эквалайзер</h3>
+          <p>Таймер сна и эквалайзер с готовыми настройками звука.</p>
+        </div>
+        <div class="feature">
+          <span class="k">PREMIUM</span>
+          <h3>История и синхронизация</h3>
+          <p>Вся история услышанных песен и избранное на всех твоих устройствах и в веб-плеере.</p>
+          <a class="try-link" href="https://player.driveradio.app/?lang=en">Попробуй веб-плеер →</a>
+        </div>
+        <div class="feature">
+          <span class="k">9 LANGUAGES</span>
+          <h3>На твоём языке</h3>
+          <p>Болгарский, английский, греческий, румынский, сербский, итальянский, турецкий, русский и украинский.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider">
+    <div class="wrap">
+      <h2>
+        
+        Бесплатно и Premium
+      </h2>
+      <p class="lead">
+        
+        Слушать никогда не будет платно. Premium – для водителей, которые хотят, чтобы машина делала ещё больше сама.
+      </p>
+      <div class="plans">
+        <div class="plan">
+          <h3><span class="brand-inline">Drive <b>Radio</b></span> <span class="tag">Бесплатно</span></h3>
+          <ul>
+            <li>Твои станции без ограничений</li>
+            <li>Автостарт с одним устройством Bluetooth</li>
+            <li>Песня, обложка и кнопки для Spotify, YouTube и других</li>
+            <li>Car Mode, Android Auto и кнопки на руле</li>
+            <li>Таймер сна и эквалайзер</li>
+            <li>История песен – видишь последние 3, которые ты слушал</li>
+          </ul>
+        </div>
+        <div class="plan premium">
+          <h3><span class="brand-inline">Drive <b>Radio</b></span> <span class="tag">Premium</span></h3>
+          <ul>
+            <li>Больше одного устройства Bluetooth</li>
+            <li>Навигация открывается сама, когда садишься в машину</li>
+            <li>Плавающий контроль поверх навигации</li>
+            <li>Запись поездки с видео</li>
+            <li>Избранное на всех устройствах и в веб-плеере</li>
+            <li>Вся история прослушанных песен с поиском</li>
+            <li>Свои настройки эквалайзера</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="mark" href="#top">Drive <b>Studio</b></a>
+      <p>
+        
+        Приложения для машины, которые стартуют сами и не мешают.
+      </p>
+      <p><a href="mailto:info.driveradio@gmail.com">info.driveradio@gmail.com</a></p>
+    </div>
+    <div>
+      <h4 class="brand-inline">Drive <b>Radio</b></h4>
+      <ul>
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_ru">Google Play</a></li>
+        <li><a href="https://player.driveradio.app/?lang=en">Веб-плеер</a></li>
+        <li><a href="https://player.driveradio.app/privacy-policy.html">Конфиденциальность</a></li>
+        <li><a href="https://player.driveradio.app/terms.html">Условия</a></li>
+        <li><a href="https://player.driveradio.app/privacy-policy.html#delete">Удаление профиля</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Руководства (на английском)</h4>
+      <ul>
+        
+        
+        
+        <li><a href="/en/radio-starts-automatically-in-car/" hreflang="en">Радио, которое стартует в машине само</a></li>
+        <li><a href="/en/internet-radio-android-auto/" hreflang="en">Интернет-радио с Android Auto</a></li>
+        <li><a href="/en/bulgarian-radio-online-in-car/" hreflang="en">Болгарское радио онлайн в машине</a></li>
+      </ul>
+      <p style="margin-top:22px">© 2026 Drive Studio</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="rights">
+      
+      Названия и логотипы радиостанций принадлежат их правообладателям. Drive Radio – независимое приложение и официально не связано с радиостанциями, если не указано иное. По вопросам содержания, прав или запросов на удаление: <a href="mailto:info.driveradio@gmail.com">info.driveradio@gmail.com</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // The YouTube player (youtube-nocookie) loads only when the visitor presses play,
+  // so the page stays fast and nothing from YouTube loads for people who don't watch.
+  document.querySelectorAll('.yt-facade').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&playsinline=1&rel=0';
+      f.title = b.getAttribute('aria-label');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+  // Close the language menu on a click outside it or on Escape.
+  var menu = document.querySelector('.lang-menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+  }
+</script>
+
+</body>
+</html>
