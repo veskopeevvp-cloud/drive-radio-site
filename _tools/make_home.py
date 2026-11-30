@@ -37,6 +37,12 @@ def play(campaign):
 LANGS = [('bg', 'Български'), ('en', 'English'), ('el', 'Ελληνικά'), ('it', 'Italiano'),
          ('ro', 'Română'), ('sr', 'Srpski'), ('tr', 'Türkçe'), ('ru', 'Русский'), ('uk', 'Українська')]
 EXTRA = [code for code, _ in LANGS if code not in ('bg', 'en')]
+# Flag shown next to each language (img/flag-*.svg)
+FLAG = {'bg': 'bg', 'en': 'gb', 'el': 'gr', 'it': 'it', 'ro': 'ro', 'sr': 'rs', 'tr': 'tr', 'ru': 'ru', 'uk': 'ua'}
+
+
+def flag(code):
+    return '<img class="flag" src="/img/flag-%s.svg" width="18" height="12" alt="">' % FLAG[code]
 
 
 def url_of(code):
@@ -51,9 +57,6 @@ HREFLANG = '\n'.join(
     ['<link rel="alternate" hreflang="%s" href="%s">' % (code, url_of(code)) for code, _ in LANGS]
     + ['<link rel="alternate" hreflang="x-default" href="%s">' % url_of('en')])
 
-GLOBE = ('<svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
-         '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5'
-         'M12 2.5C9.4 5.2 8.1 8.4 8.1 12s1.3 6.8 3.9 9.5"/></svg>')
 CARET = ('<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
          '<path d="M6 9l6 6 6-6"/></svg>')
 
@@ -61,13 +64,13 @@ CARET = ('<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColo
 def lang_menu(current):
     name = dict(LANGS)[current]
     items = '\n'.join(
-        '          <li><a href="%s" hreflang="%s" lang="%s"%s>%s</a></li>'
-        % (path_of(code), code, code, ' aria-current="true"' if code == current else '', label)
+        '          <li><a href="%s" hreflang="%s" lang="%s"%s>%s%s</a></li>'
+        % (path_of(code), code, code, ' aria-current="true"' if code == current else '', flag(code), label)
         for code, label in LANGS)
     return ('      <details class="lang-menu">\n'
             '        <summary aria-label="Language: %s">%s<span>%s</span>%s</summary>\n'
             '        <ul>\n%s\n        </ul>\n'
-            '      </details>') % (name, GLOBE, name, CARET, items)
+            '      </details>') % (name, flag(current), name, CARET, items)
 
 
 PAGES = {

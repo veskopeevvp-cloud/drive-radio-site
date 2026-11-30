@@ -89,7 +89,7 @@
   .lang-menu summary:hover { border-color: #33363b; }
   .lang-menu summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   .lang-menu summary svg { width: 16px; height: 16px; flex: none; }
-  .lang-menu .globe { color: var(--orange); }
+  .lang-menu .flag { display: block; width: 18px; height: 12px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
   .lang-menu .caret { color: var(--dim); transition: transform 0.15s; }
   .lang-menu[open] .caret { transform: rotate(180deg); }
   .lang-menu ul {
@@ -97,7 +97,7 @@
     min-width: 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
   }
-  .lang-menu li a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: 0.93rem; }
+  .lang-menu li a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: 0.93rem; }
   .lang-menu li a:hover { background: #1a1c20; color: var(--text); }
   .lang-menu li a[aria-current="true"] { color: var(--orange); font-weight: 600; }
   @media (max-width: 640px) { nav > a { display: none; } }
