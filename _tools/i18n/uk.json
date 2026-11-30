@@ -79,9 +79,9 @@
  "Privacy": "Конфіденційність",
  "Terms": "Умови",
  "Delete account": "Видалення профілю",
- "Guides": "Посібники (англійською)",
- "<a href=\"/en/radio-starts-automatically-in-car/\">Radio that starts on its own in the car</a>": "<a href=\"/en/radio-starts-automatically-in-car/\" hreflang=\"en\">Радіо, яке стартує в авто саме</a>",
- "<a href=\"/en/internet-radio-android-auto/\">Internet radio with Android Auto</a>": "<a href=\"/en/internet-radio-android-auto/\" hreflang=\"en\">Інтернет-радіо з Android Auto</a>",
- "<a href=\"/en/bulgarian-radio-online-in-car/\">Bulgarian radio online in the car</a>": "<a href=\"/en/bulgarian-radio-online-in-car/\" hreflang=\"en\">Болгарське радіо онлайн в авто</a>",
+ "Guides": "Посібники",
+ "<a href=\"/en/radio-starts-automatically-in-car/\">Radio that starts on its own in the car</a>": "<a href=\"/uk/radio-starts-automatically-in-car/\">Радіо, яке стартує в авто саме</a>",
+ "<a href=\"/en/internet-radio-android-auto/\">Internet radio with Android Auto</a>": "<a href=\"/uk/internet-radio-android-auto/\">Інтернет-радіо з Android Auto</a>",
+ "<a href=\"/en/bulgarian-radio-online-in-car/\">Bulgarian radio online in the car</a>": "<a href=\"/en/bulgarian-radio-online-in-car/\" hreflang=\"en\">Болгарські радіостанції онлайн в авто (англійською)</a>",
  "Radio station names and logos belong to their respective rights holders. Drive Radio is an independent app and is not officially affiliated with the stations unless stated otherwise. For questions about content, rights or removal requests: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>": "Назви та логотипи радіостанцій належать відповідним правовласникам. Drive Radio – незалежний застосунок і не пов'язаний офіційно з радіостанціями, якщо не зазначено інше. З питань щодо вмісту, прав або запитів на видалення: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>"
 }
