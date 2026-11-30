@@ -117,7 +117,7 @@ PAGES = {
 }
 
 # The extra languages reuse the English page (English videos, screenshots and
-# Play badge; the web player has only BG/EN, so they link to the English player).
+# Play badge) and open the web player in their own language.
 TRANSLATIONS = {}
 for code in EXTRA:
     strings = json.loads((ROOT / '_tools' / 'i18n' / (code + '.json')).read_text(encoding='utf-8'))
@@ -127,6 +127,8 @@ for code in EXTRA:
     page.update({k: v for k, v in meta.items() if k != 'NAME'})
     page['out'] = ROOT / code / 'index.html'
     page['LANG'] = 'sr-Latn' if code == 'sr' else code
+    # The web player speaks all 9 languages since 2026-11-30.
+    page['PLAYER'] = 'https://player.driveradio.app/?lang=' + code
     PAGES[code] = page
 
 for key, page in PAGES.items():
