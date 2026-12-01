@@ -246,6 +246,20 @@
     .dash-shots .portrait { grid-row: auto; width: 62%; justify-self: center; }
   }
 
+  /* Christmas gift banner (until 25.12.2026 00:00 EET) */
+  .gift-banner {
+    display: flex; align-items: center; gap: 14px; justify-content: center;
+    padding: 12px 20px; background: linear-gradient(90deg, #3a1a00, #6b3000 50%, #3a1a00);
+    border-bottom: 1px solid rgba(255, 140, 26, 0.45); color: var(--text); text-decoration: none;
+    font-size: 0.97rem; line-height: 1.4;
+  }
+  .gift-banner:hover .gift-go { transform: translateX(4px); }
+  .gift-banner b { color: var(--orange); }
+  .gift-ico { font-size: 1.4rem; flex: none; }
+  .gift-text { max-width: 60em; }
+  .gift-go { color: var(--orange); font-weight: 800; flex: none; transition: transform 0.15s; }
+  @media (prefers-reduced-motion: reduce) { .gift-go { transition: none; } }
+
   footer { padding: 40px 0 56px; color: var(--dim); font-size: 0.9rem; }
   .foot { display: grid; gap: 24px; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .foot { grid-template-columns: 1.2fr 1fr 1fr; } }
@@ -280,6 +294,18 @@
     </nav>
   </div>
 </header>
+
+<!-- Christmas 2026 gift (Vesko 2026-12-01): 6 months Premium for everyone who
+     signs in until 25.12.2026 00:00 EET. The script at the end removes the
+     banner after that moment, so nothing has to be taken down by hand. -->
+<a class="gift-banner" id="gift-banner" href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_it" data-until="2026-12-24T22:00:00Z">
+  <span class="gift-ico" aria-hidden="true">🎁</span>
+  <span class="gift-text">
+    
+    <b>Regalo di Natale:</b> 6 mesi di Premium gratis per chi installa l'app e accede con Google entro il 24 dicembre 2026.
+  </span>
+  <span class="gift-go" aria-hidden="true">→</span>
+</a>
 
 <main id="top">
 
@@ -616,6 +642,9 @@
       b.replaceWith(f);
     });
   });
+  // The Christmas gift banner disappears by itself after its deadline.
+  var gift = document.getElementById('gift-banner');
+  if (gift && Date.now() >= Date.parse(gift.getAttribute('data-until'))) gift.remove();
   // Close the language menu on a click outside it or on Escape.
   var menu = document.querySelector('.lang-menu');
   if (menu) {
