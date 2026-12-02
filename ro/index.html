@@ -207,6 +207,13 @@
   .web-band h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; margin-bottom: 14px; }
   .web-band p { color: #c9ccd0; margin: 0 0 24px; }
   .web-band .ticks { margin: 0; }
+  .web-media { display: grid; gap: 18px; margin-top: 18px; }
+  .web-media-main { display: grid; gap: 18px; align-content: start; }
+  .web-media figure { margin: 0; }
+  .web-media video { display: block; width: 100%; height: auto; }
+  .web-media-phone .yt-wrap { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+  .web-media-phone .shot-cap { text-align: center; max-width: 340px; margin-inline: auto; }
+  @media (min-width: 900px) { .web-media { grid-template-columns: 1fr 300px; align-items: start; } }
   .extras { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--line); }
   .phones { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
   @media (min-width: 820px) { .phones { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
@@ -525,6 +532,27 @@
           <li>Te conectezi cu același cont ca în aplicație</li>
         </ul>
       </div>
+      <div class="web-media">
+        <div class="web-media-main">
+          <div class="shot">
+            
+            <img src="/img/web-player-en.webp" width="1400" height="637" loading="lazy" alt="The Drive Radio web player in a browser: station, song and favorites">
+          </div>
+          <figure class="tv">
+            <div class="shot"><video src="/img/web-player-tv.mp4" poster="/img/web-player-tv.webp" width="1280" height="720" autoplay muted loop playsinline preload="none" aria-label="Drive Radio web player on a TV"></video></div>
+            <figcaption class="shot-cap">Pe televizor – în browserul lui</figcaption>
+          </figure>
+        </div>
+        <figure class="web-media-phone">
+          <div class="yt-wrap">
+            <button type="button" class="yt-facade" data-yt="4NLhzy4KKBc" aria-label="Play the video: Drive Radio on iPhone + Apple Watch">
+              <img src="/img/iphone-watch-en.webp" width="540" height="960" loading="lazy" alt="">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+          </div>
+          <figcaption class="shot-cap">iPhone + Apple Watch: nu e în App Store – deschide-l în Safari</figcaption>
+        </figure>
+      </div>
 
       <!-- Small extras -->
       <div class="features extras">
@@ -642,6 +670,10 @@
       b.replaceWith(f);
     });
   });
+  // The silent TV loop stays still for visitors who asked for less motion.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.web-media video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  }
   // The Christmas gift banner disappears by itself after its deadline.
   var gift = document.getElementById('gift-banner');
   if (gift && Date.now() >= Date.parse(gift.getAttribute('data-until'))) gift.remove();

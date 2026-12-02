@@ -94,6 +94,10 @@ PAGES = {
         'TOUR_URL': 'https://youtube.com/shorts/HaLtzakHkxw',
         'TOUR_POSTER': '/img/short-tour-bg.jpg',
         'TOUR_LABEL': 'Пусни видеото: обиколка на Drive Radio',
+        # iPhone + Apple Watch Short (2026-12-02), in the web player section
+        'IPHONE_ID': 'coDoIw8Sb1k',
+        'IPHONE_POSTER': '/img/iphone-watch-bg.webp',
+        'IPHONE_LABEL': 'Пусни видеото: Drive Radio на iPhone + Apple Watch',
     },
     'en': {
         'out': ROOT / 'en' / 'index.html',
@@ -113,6 +117,9 @@ PAGES = {
         'TOUR_URL': 'https://youtube.com/shorts/LFHNiWHaVFo',
         'TOUR_POSTER': '/img/short-tour-en.jpg',
         'TOUR_LABEL': 'Play the video: a tour of Drive Radio',
+        'IPHONE_ID': '4NLhzy4KKBc',
+        'IPHONE_POSTER': '/img/iphone-watch-en.webp',
+        'IPHONE_LABEL': 'Play the video: Drive Radio on iPhone + Apple Watch',
     },
 }
 
