@@ -44,8 +44,6 @@
  "Pause and next station from the floating control": "Παύση και επόμενος σταθμός από το πλωτό χειριστήριο",
  "Recording can start on its own when the phone connects to the car": "Η εγγραφή μπορεί να ξεκινά μόνη της μόλις το τηλέφωνο συνδεθεί με το αυτοκίνητο",
  "After a hard impact, the clip is saved on its own": "Μετά από δυνατή πρόσκρουση, το κλιπ αποθηκεύεται μόνο του",
- "Listen on your computer too": "Άκου και από τον υπολογιστή",
- "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer and on a phone, iPhone included, with controls on the lock screen too.": "Στη δουλειά ή στο σπίτι, άνοιξε το web player στο πρόγραμμα περιήγησης και άκου τους ίδιους σταθμούς. Αναζήτησε με όνομα, χώρα ή είδος, ή επικόλλησε τη διεύθυνση της ροής. Λειτουργεί σε υπολογιστή και σε τηλέφωνο, και σε iPhone, με χειριστήρια και στην οθόνη κλειδώματος.",
  "Try the web player": "Δοκίμασε το web player",
  "It's free – sign in with Google or e-mail and listen.": "Είναι δωρεάν – συνδέεσαι με Google ή e-mail και ακούς.",
  "Listening is free, and your favorites are kept in the browser": "Η ακρόαση είναι δωρεάν και τα αγαπημένα σου μένουν στο πρόγραμμα περιήγησης",
@@ -86,5 +84,7 @@
  "Radio station names and logos belong to their respective rights holders. Drive Radio is an independent app and is not officially affiliated with the stations unless stated otherwise. For questions about content, rights or removal requests: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>": "Τα ονόματα και τα λογότυπα των ραδιοφωνικών σταθμών ανήκουν στους αντίστοιχους δικαιούχους. Το Drive Radio είναι ανεξάρτητη εφαρμογή και δεν συνδέεται επίσημα με τους σταθμούς, εκτός αν αναφέρεται διαφορετικά. Για ερωτήσεις σχετικά με περιεχόμενο, δικαιώματα ή αιτήματα αφαίρεσης: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>",
  "<b>Christmas gift:</b> 6 months of Premium free for everyone who installs the app and signs in with Google by 24 December 2026.": "<b>Χριστουγεννιάτικο δώρο:</b> 6 μήνες Premium δωρεάν για όποιον εγκαταστήσει την εφαρμογή και συνδεθεί με Google έως τις 24 Δεκεμβρίου 2026.",
  "iPhone + Apple Watch: not in the App Store – open it in Safari": "iPhone + Apple Watch: δεν είναι στο App Store – άνοιξέ το στο Safari",
- "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "Στην τηλεόραση – στον browser της. Αλλάζεις σταθμό με τα κουμπιά καναλιών του τηλεχειριστηρίου, χωρίς ποντίκι."
+ "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "Στην τηλεόραση – στον browser της. Αλλάζεις σταθμό με τα κουμπιά καναλιών του τηλεχειριστηρίου, χωρίς ποντίκι.",
+ "Listen on your computer, TV and iPhone too": "Άκου και στον υπολογιστή, την τηλεόραση και το iPhone",
+ "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer, on your TV in its web browser and on a phone, iPhone included, with controls on the lock screen too.": "Στη δουλειά ή στο σπίτι, άνοιξε το web player στο πρόγραμμα περιήγησης και άκου τους ίδιους σταθμούς. Αναζήτησε με όνομα, χώρα ή είδος, ή επικόλλησε τη διεύθυνση της ροής. Λειτουργεί σε υπολογιστή, στην τηλεόραση μέσα από τον browser της και σε τηλέφωνο, και σε iPhone, με χειριστήρια και στην οθόνη κλειδώματος."
 }

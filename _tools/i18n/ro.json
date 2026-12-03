@@ -44,8 +44,6 @@
  "Pause and next station from the floating control": "Pauză și postul următor din controlul plutitor",
  "Recording can start on its own when the phone connects to the car": "Înregistrarea poate porni singură când telefonul se conectează la mașină",
  "After a hard impact, the clip is saved on its own": "După un impact puternic, clipul se salvează singur",
- "Listen on your computer too": "Ascultă și de pe calculator",
- "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer and on a phone, iPhone included, with controls on the lock screen too.": "La serviciu sau acasă, deschide playerul web în browser și ascultă aceleași posturi. Caută după nume, țară sau stil, ori lipește adresa fluxului. Funcționează pe calculator și pe telefon, inclusiv pe iPhone, cu butoane și pe ecranul de blocare.",
  "Try the web player": "Încearcă playerul web",
  "It's free – sign in with Google or e-mail and listen.": "Este gratuit – te conectezi cu Google sau cu e-mail și asculți.",
  "Listening is free, and your favorites are kept in the browser": "Ascultarea este gratuită, iar favoritele rămân în browser",
@@ -86,5 +84,7 @@
  "Radio station names and logos belong to their respective rights holders. Drive Radio is an independent app and is not officially affiliated with the stations unless stated otherwise. For questions about content, rights or removal requests: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>": "Numele și siglele posturilor de radio aparțin deținătorilor drepturilor respective. Drive Radio este o aplicație independentă și nu este afiliată oficial posturilor, dacă nu se precizează altfel. Pentru întrebări despre conținut, drepturi sau cereri de eliminare: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>",
  "<b>Christmas gift:</b> 6 months of Premium free for everyone who installs the app and signs in with Google by 24 December 2026.": "<b>Cadou de Crăciun:</b> 6 luni de Premium gratuit pentru oricine instalează aplicația și se conectează cu Google până pe 24 decembrie 2026.",
  "iPhone + Apple Watch: not in the App Store – open it in Safari": "iPhone + Apple Watch: nu e în App Store – deschide-l în Safari",
- "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "Pe televizor – în browserul lui. Schimbi postul cu butoanele de canale ale telecomenzii, fără mouse."
+ "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "Pe televizor – în browserul lui. Schimbi postul cu butoanele de canale ale telecomenzii, fără mouse.",
+ "Listen on your computer, TV and iPhone too": "Ascultă și pe calculator, televizor și iPhone",
+ "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer, on your TV in its web browser and on a phone, iPhone included, with controls on the lock screen too.": "La serviciu sau acasă, deschide playerul web în browser și ascultă aceleași posturi. Caută după nume, țară sau stil, ori lipește adresa fluxului. Funcționează pe calculator, pe televizor în browserul lui și pe telefon, inclusiv pe iPhone, cu butoane și pe ecranul de blocare."
 }

@@ -44,8 +44,6 @@
  "Pause and next station from the floating control": "Pausa e stazione successiva dal controllo flottante",
  "Recording can start on its own when the phone connects to the car": "La registrazione può avviarsi da sola appena il telefono si collega all'auto",
  "After a hard impact, the clip is saved on its own": "Dopo un urto forte, la clip viene salvata da sola",
- "Listen on your computer too": "Ascolta anche dal computer",
- "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer and on a phone, iPhone included, with controls on the lock screen too.": "Al lavoro o a casa, apri il web player nel browser e ascolta le stesse stazioni. Cerca per nome, paese o genere, oppure incolla l'indirizzo dello stream. Funziona su computer e su telefono, iPhone compreso, con i comandi anche sulla schermata di blocco.",
  "Try the web player": "Prova il web player",
  "It's free – sign in with Google or e-mail and listen.": "È gratis – accedi con Google o con l'e-mail e ascolta.",
  "Listening is free, and your favorites are kept in the browser": "L'ascolto è gratuito e i preferiti restano nel browser",
@@ -86,5 +84,7 @@
  "Radio station names and logos belong to their respective rights holders. Drive Radio is an independent app and is not officially affiliated with the stations unless stated otherwise. For questions about content, rights or removal requests: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>": "I nomi e i loghi delle stazioni radio appartengono ai rispettivi titolari dei diritti. Drive Radio è un'app indipendente e non è affiliata ufficialmente alle stazioni, salvo diversa indicazione. Per domande su contenuti, diritti o richieste di rimozione: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>",
  "<b>Christmas gift:</b> 6 months of Premium free for everyone who installs the app and signs in with Google by 24 December 2026.": "<b>Regalo di Natale:</b> 6 mesi di Premium gratis per chi installa l'app e accede con Google entro il 24 dicembre 2026.",
  "iPhone + Apple Watch: not in the App Store – open it in Safari": "iPhone + Apple Watch: non è nell'App Store – aprilo in Safari",
- "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "Sulla TV – nel suo browser. Cambi stazione con i tasti dei canali del telecomando, senza mouse."
+ "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "Sulla TV – nel suo browser. Cambi stazione con i tasti dei canali del telecomando, senza mouse.",
+ "Listen on your computer, TV and iPhone too": "Ascolta anche dal computer, dalla TV e dall'iPhone",
+ "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer, on your TV in its web browser and on a phone, iPhone included, with controls on the lock screen too.": "Al lavoro o a casa, apri il web player nel browser e ascolta le stesse stazioni. Cerca per nome, paese o genere, oppure incolla l'indirizzo dello stream. Funziona su computer, sulla TV nel suo browser e su telefono, iPhone compreso, con i comandi anche sulla schermata di blocco."
 }

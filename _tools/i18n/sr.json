@@ -44,8 +44,6 @@
  "Pause and next station from the floating control": "Pauza i sledeća stanica sa plutajućeg tastera",
  "Recording can start on its own when the phone connects to the car": "Snimanje može da startuje samo čim se telefon poveže sa kolima",
  "After a hard impact, the clip is saved on its own": "Posle jakog udarca snimak se sam sačuva",
- "Listen on your computer too": "Slušaj i na računaru",
- "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer and on a phone, iPhone included, with controls on the lock screen too.": "Na poslu ili kod kuće otvori veb plejer u pregledaču i slušaj iste stanice. Traži po imenu, zemlji ili stilu, ili nalepi adresu strima. Radi na računaru i na telefonu, uključujući iPhone, sa kontrolama i na zaključanom ekranu.",
  "Try the web player": "Probaj veb plejer",
  "It's free – sign in with Google or e-mail and listen.": "Besplatno je – prijavi se preko Google-a ili e-pošte i slušaj.",
  "Listening is free, and your favorites are kept in the browser": "Slušanje je besplatno, a omiljene stanice se čuvaju u pregledaču",
@@ -86,5 +84,7 @@
  "Radio station names and logos belong to their respective rights holders. Drive Radio is an independent app and is not officially affiliated with the stations unless stated otherwise. For questions about content, rights or removal requests: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>": "Imena i logotipi radio stanica pripadaju njihovim vlasnicima prava. Drive Radio je nezavisna aplikacija i nije zvanično povezana sa stanicama, osim ako nije drugačije navedeno. Za pitanja o sadržaju, pravima ili zahtevima za uklanjanje: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>",
  "<b>Christmas gift:</b> 6 months of Premium free for everyone who installs the app and signs in with Google by 24 December 2026.": "<b>Božićni poklon:</b> 6 meseci Premium-a besplatno za svakoga ko instalira aplikaciju i prijavi se preko Google-a do 24. decembra 2026.",
  "iPhone + Apple Watch: not in the App Store – open it in Safari": "iPhone + Apple Watch: nije u App Store-u – otvori ga u Safariju",
- "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "Na televizoru – u njegovom pregledaču. Stanice menjaš dugmićima za kanale na daljinskom, bez miša."
+ "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "Na televizoru – u njegovom pregledaču. Stanice menjaš dugmićima za kanale na daljinskom, bez miša.",
+ "Listen on your computer, TV and iPhone too": "Slušaj i na računaru, televizoru i iPhone-u",
+ "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer, on your TV in its web browser and on a phone, iPhone included, with controls on the lock screen too.": "Na poslu ili kod kuće otvori veb plejer u pregledaču i slušaj iste stanice. Traži po imenu, zemlji ili stilu, ili nalepi adresu strima. Radi na računaru, na televizoru u njegovom pregledaču i na telefonu, uključujući iPhone, sa kontrolama i na zaključanom ekranu."
 }

@@ -44,8 +44,6 @@
  "Pause and next station from the floating control": "Пауза и следующая станция с плавающей кнопки",
  "Recording can start on its own when the phone connects to the car": "Запись может стартовать сама, как только телефон подключается к машине",
  "After a hard impact, the clip is saved on its own": "После сильного удара клип сохраняется сам",
- "Listen on your computer too": "Слушай и на компьютере",
- "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer and on a phone, iPhone included, with controls on the lock screen too.": "На работе или дома открой веб-плеер в браузере и слушай те же станции. Ищи по названию, стране или стилю либо вставь адрес потока. Работает на компьютере и на телефоне, включая iPhone, с кнопками и на экране блокировки.",
  "Try the web player": "Попробуй веб-плеер",
  "It's free – sign in with Google or e-mail and listen.": "Это бесплатно – входишь через Google или e-mail и слушаешь.",
  "Listening is free, and your favorites are kept in the browser": "Слушать бесплатно, а избранное хранится в браузере",
@@ -86,5 +84,7 @@
  "Radio station names and logos belong to their respective rights holders. Drive Radio is an independent app and is not officially affiliated with the stations unless stated otherwise. For questions about content, rights or removal requests: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>": "Названия и логотипы радиостанций принадлежат их правообладателям. Drive Radio – независимое приложение и официально не связано с радиостанциями, если не указано иное. По вопросам содержания, прав или запросов на удаление: <a href=\"mailto:info.driveradio@gmail.com\">info.driveradio@gmail.com</a>",
  "<b>Christmas gift:</b> 6 months of Premium free for everyone who installs the app and signs in with Google by 24 December 2026.": "<b>Новогодний подарок:</b> 6 месяцев Premium бесплатно каждому, кто установит приложение и войдёт через Google до 24 декабря 2026.",
  "iPhone + Apple Watch: not in the App Store – open it in Safari": "iPhone + Apple Watch: не в App Store – открой в Safari",
- "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "На телевизоре – в его браузере. Станции переключаешь кнопками каналов на пульте, без мыши."
+ "On the TV – in its web browser. Change stations with the remote's channel buttons, no mouse needed.": "На телевизоре – в его браузере. Станции переключаешь кнопками каналов на пульте, без мыши.",
+ "Listen on your computer, TV and iPhone too": "Слушай и на компьютере, телевизоре и iPhone",
+ "At work or at home, open the web player in your browser and listen to the same stations. Search by name, country or style, or paste the stream address. It works on a computer, on your TV in its web browser and on a phone, iPhone included, with controls on the lock screen too.": "На работе или дома открой веб-плеер в браузере и слушай те же станции. Ищи по названию, стране или стилю либо вставь адрес потока. Работает на компьютере, на телевизоре в его браузере и на телефоне, включая iPhone, с кнопками и на экране блокировки."
 }
