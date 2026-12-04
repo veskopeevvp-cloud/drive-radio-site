@@ -77,11 +77,11 @@ PAGES = {
     'bg': {
         'out': ROOT / 'index.html',
         'LANG': 'bg',
-        'TITLE': 'Drive Radio – онлайн радио, което стартира само в колата',
-        'DESCRIPTION': 'С Drive Radio твоето онлайн радио стартира само, щом телефонът се свърже с колата по Bluetooth. Работи и при заключен телефон, с Android Auto и бутоните на волана. Слушането е безплатно.',
+        'TITLE': 'Drive Radio – онлайн радио, което стартира автоматично в колата',
+        'DESCRIPTION': 'С Drive Radio твоето онлайн радио стартира автоматично, щом телефонът се свърже с колата по Bluetooth. Работи и при заключен телефон, с Android Auto и бутоните на волана. Слушането е безплатно.',
         'OG_LOCALE': 'bg_BG',
         'OG_TITLE': 'Drive Radio – Без докосване. Само карай.',
-        'OG_DESCRIPTION': 'Качваш се, телефонът се свързва с колата и твоето радио стартира само.',
+        'OG_DESCRIPTION': 'Качваш се, телефонът се свързва с колата и твоето радио стартира автоматично.',
         'PLAYER': 'https://player.driveradio.app/?lang=bg',
         # Real-car Short (YouTube): empty VIDEO_ID hides the section on that page
         # 2026-11-28: Opel Insignia Short replaced the Citroen one (-r-MTbUttYo, short-car-bg.jpg)
