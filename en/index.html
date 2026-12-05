@@ -265,7 +265,13 @@
   .gift-ico { font-size: 1.4rem; flex: none; }
   .gift-text { max-width: 60em; }
   .gift-go { color: var(--orange); font-weight: 800; flex: none; transition: transform 0.15s; }
-  @media (prefers-reduced-motion: reduce) { .gift-go { transition: none; } }
+  .new-pill {
+    flex: none; background: #e22626; color: #fff; font-weight: 800; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px;
+    box-shadow: 0 0 0 0 rgba(226, 38, 38, 0.6); animation: new-pulse 2s ease-out infinite;
+  }
+  @keyframes new-pulse { 0% { box-shadow: 0 0 0 0 rgba(226, 38, 38, 0.6); } 70%, 100% { box-shadow: 0 0 0 10px rgba(226, 38, 38, 0); } }
+  @media (prefers-reduced-motion: reduce) { .gift-go { transition: none; } .new-pill { animation: none; } }
 
   footer { padding: 40px 0 56px; color: var(--dim); font-size: 0.9rem; }
   .foot { display: grid; gap: 24px; grid-template-columns: 1fr; }
@@ -284,7 +290,7 @@
     <a class="mark" href="#top">Drive <b>Studio</b></a>
     <nav aria-label="Main">
       <a href="#radio">Drive Radio</a>
-      <a href="#dashcam" hidden>Drive Dashcam</a>
+      <a href="#dashcam">Drive Dashcam</a>
       <details class="lang-menu">
         <summary aria-label="Language: English"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt=""><span>English</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul>
@@ -305,15 +311,20 @@
 
 <!-- Christmas 2026 gift (Vesko 2026-12-01): 6 months Premium for everyone who
      signs in until 25.12.2026 00:00 EET. The script at the end removes the
-     banner after that moment, so nothing has to be taken down by hand. -->
-<a class="gift-banner" id="gift-banner" href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_en" data-until="2026-12-24T22:00:00Z">
-  <span class="gift-ico" aria-hidden="true">🎁</span>
+     banner after that moment, so nothing has to be taken down by hand.
+     2026-12-05 Drive Dashcam went live: the BG/EN pages show the DASHCAM BANNER
+     (gift in both apps, "НОВО" pill); the other 7 languages keep the RADIO-ONLY
+     BANNER until the Dashcam section is translated (see i18n_common.py). -->
+<!-- DASHCAM BANNER -->
+<a class="gift-banner" id="gift-banner" href="#dashcam" data-until="2026-12-24T22:00:00Z">
+  <span class="new-pill"><span data-l="bg">Ново</span><span data-l="en">New</span></span>
   <span class="gift-text">
-    <span data-l="bg"><b>Коледен подарък:</b> 6 месеца Premium безплатно за всеки, който изтегли приложението и влезе с Google до 24.12.2026.</span>
-    <span data-l="en"><b>Christmas gift:</b> 6 months of Premium free for everyone who installs the app and signs in with Google by 24 December 2026.</span>
+    <span data-l="bg"><b>Drive Dashcam</b> – видеорегистратор, който стартира автоматично. 🎁 И 6 месеца Premium подарък в двете приложения, ако влезеш с Google до 24.12.2026.</span>
+    <span data-l="en"><b>Drive Dashcam</b> – a dash cam that starts automatically. 🎁 Plus 6 months of Premium free in both apps when you sign in with Google by 24 December 2026.</span>
   </span>
   <span class="gift-go" aria-hidden="true">→</span>
 </a>
+<!-- /DASHCAM BANNER -->
 
 <main id="top">
 
@@ -504,7 +515,7 @@
           </p>
           <ul class="ticks">
             <li><span data-l="bg">Пауза и следваща станция от плаващия бутон</span><span data-l="en">Pause and next station from the floating control</span></li>
-            <li><span data-l="bg">Записът може да стартира сам, щом телефонът се свърже с колата</span><span data-l="en">Recording can start on its own when the phone connects to the car</span></li>
+            <li><span data-l="bg">Записът може да стартира автоматично, щом телефонът се свърже с колата</span><span data-l="en">Recording can start on its own when the phone connects to the car</span></li>
             <li><span data-l="bg">При силен удар клипът се запазва сам</span><span data-l="en">After a hard impact, the clip is saved on its own</span></li>
           </ul>
         </div>
@@ -616,22 +627,26 @@
   </section>
 
   <!-- ============ DRIVE DASHCAM ============ -->
-  <!-- Drive Dashcam: hidden until the app is live on Google Play. Remove "hidden" here, in the nav and in the footer to show it. -->
-  <section class="dashcam" id="dashcam" hidden>
+  <!-- Drive Dashcam: live on Google Play since 2026-12-05. BG/EN only for now;
+       the other 7 languages leave this section out until it is translated. -->
+  <section class="dashcam" id="dashcam">
     <div class="wrap">
       <div class="dash-intro">
-        <span class="soon"><span data-l="bg">Скоро в Google Play</span><span data-l="en">Coming soon to Google Play</span></span>
+        <span class="soon"><span data-l="bg">Ново в Google Play</span><span data-l="en">New on Google Play</span></span>
         <p class="brand-name">Drive <b>Dashcam</b></p>
         <h2>
           <span data-l="bg">Видеорегистратор в телефона</span>
           <span data-l="en">A dash cam in your phone</span>
         </h2>
         <p class="lead">
-          <span data-l="bg">Видеорегистратор, който стартира сам, щом се качиш в колата. Без реклами, а видеото остава на телефона ти.</span>
-          <span data-l="en">A dash cam that starts on its own when you get in the car. No ads, and the video stays on your phone.</span>
+          <span data-l="bg">Видеорегистратор, който стартира автоматично, щом се качиш в колата. Без реклами, а видеото остава на телефона ти.</span>
+          <span data-l="en">A dash cam that starts automatically when you get in the car. No ads, and the video stays on your phone.</span>
         </p>
         <div class="actions">
-          <span class="btn btn-soon"><span data-l="bg">Скоро в Google Play</span><span data-l="en">Coming soon to Google Play</span></span>
+          <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_en">
+            <img data-l="bg" src="/img/gplay-bg.png" width="646" height="192" alt="Изтеглете Drive Dashcam от Google Play">
+            <img data-l="en" src="/img/gplay-en.png" width="564" height="168" alt="Get Drive Dashcam on Google Play">
+          </a>
         </div>
       </div>
 
@@ -758,7 +773,7 @@
         <div class="plan">
           <h3><span class="brand-inline">Drive <b>Dashcam</b></span> <span class="tag"><span data-l="bg">Безплатно</span><span data-l="en">Free</span></span></h3>
           <ul>
-            <li><span data-l="bg">Тръгва сам – при свързване с колата по Bluetooth записът започва, при слизане спира.</span><span data-l="en">Starts on its own – recording begins when the phone connects to the car over Bluetooth and stops when you leave.</span></li>
+            <li><span data-l="bg">Стартира автоматично – при свързване с колата по Bluetooth записът започва, при слизане спира.</span><span data-l="en">Starts automatically –recording begins when the phone connects to the car over Bluetooth and stops when you leave.</span></li>
             <li><span data-l="bg">Пази важното – при удар или с едно докосване клипът се запазва и не се изтрива.</span><span data-l="en">Keeps what matters – after an impact, or with one tap, the clip is saved and never deleted.</span></li>
             <li><span data-l="bg">Скорост, час и място върху видеото.</span><span data-l="en">Speed, time and location on the video.</span></li>
             <li><span data-l="bg">Всяко пътуване на картата – докоснеш място и клипът стартира оттам.</span><span data-l="en">Every trip on the map – tap a spot and the clip plays from there.</span></li>
@@ -787,7 +802,7 @@
     <div>
       <a class="mark" href="#top">Drive <b>Studio</b></a>
       <p>
-        <span data-l="bg">Приложения за колата, които стартират сами и не ти пречат.</span>
+        <span data-l="bg">Приложения за колата, които стартират автоматично и не ти пречат.</span>
         <span data-l="en">Apps for the car that start on their own and stay out of your way.</span>
       </p>
       <p><a href="mailto:info.driveradio@gmail.com">info.driveradio@gmail.com</a></p>
@@ -803,8 +818,9 @@
       </ul>
     </div>
     <div>
-      <h4 class="brand-inline" hidden>Drive <b>Dashcam</b></h4>
-      <ul hidden>
+      <h4 class="brand-inline dash-foot">Drive <b>Dashcam</b></h4>
+      <ul class="dash-foot">
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_en">Google Play</a></li>
         <li><a href="https://player.driveradio.app/dashcam/privacy-policy.html"><span data-l="bg">Поверителност</span><span data-l="en">Privacy</span></a></li>
         <li><a href="https://player.driveradio.app/dashcam/terms.html"><span data-l="bg">Условия</span><span data-l="en">Terms</span></a></li>
         <li><a href="https://player.driveradio.app/dashcam/delete-account.html"><span data-l="bg">Изтриване на профила</span><span data-l="en">Delete account</span></a></li>

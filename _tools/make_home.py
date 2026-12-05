@@ -22,15 +22,18 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / '_tools'))
-from i18n_common import strip_for_extra_lang, translate
+from i18n_common import strip_for_bg_en, strip_for_extra_lang, translate
 
 SRC = (ROOT / '_tools' / 'home.src.html').read_text(encoding='utf-8')
 SITE = 'https://driveradio.app'
 PLAY = 'https://play.google.com/store/apps/details?id=bg.driveradio.app'
 
 
-def play(campaign):
-    return PLAY + '&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3D' + campaign
+DASHPLAY = 'https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam'
+
+
+def play(campaign, base=PLAY):
+    return base + '&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3D' + campaign
 
 
 # Menu order: Bulgarian and English first, then the app's other languages.
@@ -141,6 +144,7 @@ for code in EXTRA:
 for key, page in PAGES.items():
     page['URL'] = url_of(key)
     page['PLAY'] = play('home_' + key)
+    page['DASHPLAY'] = play('home_' + key, DASHPLAY)
     page['HREFLANG'] = HREFLANG
     page['LANG_MENU'] = lang_menu(key)
     page['VIDEO_HIDDEN'] = '' if page['VIDEO_ID'] else 'hidden'
@@ -154,6 +158,8 @@ for key, page in PAGES.items():
         raise SystemExit('unfilled placeholder in ' + key)
     if key in TRANSLATIONS:
         html = translate(strip_for_extra_lang(html), TRANSLATIONS[key], key)
+    else:
+        html = strip_for_bg_en(html)
     page['out'].parent.mkdir(parents=True, exist_ok=True)
     page['out'].write_text(html, encoding='utf-8', newline='\n')
     print('wrote', page['out'].relative_to(ROOT))
