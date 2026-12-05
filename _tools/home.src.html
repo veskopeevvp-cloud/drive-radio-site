@@ -264,6 +264,45 @@
   @keyframes new-pulse { 0% { box-shadow: 0 0 0 0 rgba(226, 38, 38, 0.6); } 70%, 100% { box-shadow: 0 0 0 10px rgba(226, 38, 38, 0); } }
   @media (prefers-reduced-motion: reduce) { .gift-go { transition: none; } .new-pill { animation: none; } }
 
+  /* App picker (2026-12-05): two cards at the top so nobody has to scroll
+     through the whole radio to find the dash cam. BG/EN only until the
+     Dashcam texts are translated (APP PICKER markers, i18n_common.py). */
+  .pick { padding-top: 36px; }
+  .pick-title { margin: 0 0 16px; text-align: center; color: var(--dim); font-weight: 600; font-size: 0.98rem; }
+  .pick-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .pick-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+  .pick-card {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    color: var(--text); text-decoration: none; transition: border-color 0.15s, transform 0.15s;
+  }
+  .pick-card:hover { border-color: rgba(255, 140, 26, 0.55); transform: translateY(-2px); }
+  .pick-card img { width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; }
+  .pick-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; }
+  .pick-body .brand-name { margin: 0; font-size: 1.3rem; }
+  .pick-desc { margin: 0; color: var(--dim); font-size: 0.98rem; line-height: 1.5; }
+  .pick-more { margin-top: 6px; color: var(--orange); font-weight: 700; }
+  .pick-more i { display: inline-block; font-style: normal; transition: transform 0.15s; }
+  .pick-card:hover .pick-more i { transform: translateX(4px); }
+  .pick-card .new-pill { position: absolute; top: 12px; right: 12px; transform: rotate(6deg); font-size: 0.9rem; padding: 6px 14px; }
+  @media (max-width: 719px) {
+    .pick { padding-top: 24px; }
+    .pick-card img { aspect-ratio: 16 / 6; }
+    .pick-body { padding: 12px 14px 14px; }
+  }
+  .pick + .hero { padding-top: 56px; }
+  /* Back to the two cards */
+  .to-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--panel); border: 1px solid #33363b;
+    color: var(--text); text-decoration: none; font-size: 1.25rem;
+    opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s;
+  }
+  .to-top.show { opacity: 1; visibility: visible; }
+  .to-top:hover { border-color: var(--orange); color: var(--orange); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .pick-card, .pick-more i, .to-top { transition: none; } .pick-card:hover { transform: none; } }
+
   footer { padding: 40px 0 56px; color: var(--dim); font-size: 0.9rem; }
   .foot { display: grid; gap: 24px; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .foot { grid-template-columns: 1.2fr 1fr 1fr; } }
@@ -315,6 +354,32 @@
 <!-- /RADIO-ONLY BANNER -->
 
 <main id="top">
+
+  <!-- APP PICKER -->
+  <section class="wrap pick" aria-label="Drive Radio / Drive Dashcam">
+    <p class="pick-title"><span data-l="bg">Приложения за колата, които стартират автоматично</span><span data-l="en">Apps for your car that start automatically</span></p>
+    <div class="pick-grid">
+      <a class="pick-card" href="#radio">
+        <img src="/img/radio-carmode-favorites.jpg" width="1600" height="719" alt="">
+        <span class="pick-body">
+          <span class="brand-name">Drive <b>Radio</b></span>
+          <span class="pick-desc"><span data-l="bg">Онлайн радио, което стартира автоматично, щом телефонът се свърже с колата.</span><span data-l="en">Online radio that starts automatically as soon as your phone connects to the car.</span></span>
+          <span class="pick-more"><span data-l="bg">Виж повече</span><span data-l="en">See more</span> <i aria-hidden="true">→</i></span>
+        </span>
+      </a>
+      <a class="pick-card" href="#dashcam">
+        <img src="/img/dashcam-road.jpg" width="1800" height="809" alt="">
+        <span class="new-pill"><span data-l="bg">Ново</span><span data-l="en">New</span></span>
+        <span class="pick-body">
+          <span class="brand-name">Drive <b>Dashcam</b></span>
+          <span class="pick-desc"><span data-l="bg">Видеорегистратор в телефона, който стартира автоматично, щом се качиш в колата.</span><span data-l="en">A dash cam in your phone that starts automatically when you get in the car.</span></span>
+          <span class="pick-more"><span data-l="bg">Виж повече</span><span data-l="en">See more</span> <i aria-hidden="true">→</i></span>
+        </span>
+      </a>
+    </div>
+    <a class="to-top" id="to-top" href="#top"><span aria-hidden="true">↑</span><span class="sr" data-l="bg">Нагоре</span><span class="sr" data-l="en">Back to top</span></a>
+  </section>
+  <!-- /APP PICKER -->
 
   <!-- ============ DRIVE RADIO ============ -->
   <div class="wrap hero" id="radio">
@@ -853,6 +918,13 @@
   // The Christmas gift banner disappears by itself after its deadline.
   var gift = document.getElementById('gift-banner');
   if (gift && Date.now() >= Date.parse(gift.getAttribute('data-until'))) gift.remove();
+  // "Back to top" appears once the visitor has scrolled past the two app cards.
+  var toTop = document.getElementById('to-top');
+  if (toTop) {
+    var showTop = function () { toTop.classList.toggle('show', window.scrollY > 900); };
+    window.addEventListener('scroll', showTop, { passive: true });
+    showTop();
+  }
   // Close the language menu on a click outside it or on Escape.
   var menu = document.querySelector('.lang-menu');
   if (menu) {
