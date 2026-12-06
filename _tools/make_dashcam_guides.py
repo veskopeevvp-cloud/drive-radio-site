@@ -46,7 +46,7 @@ def fig(name, lang, alt, caption, phone=False):
 def body_auto_bg():
     L = 'bg'
     return f"""<p>Видеорегистраторът помага само ако записва точно в момента, в който се случи нещо. А телефонът ти вече има добра камера, GPS и датчик за удар. Липсваше едно: да не трябва да се сещаш да пуснеш записа.</p>
-<p>Затова направих Drive Dashcam – от същите хора, които правят Drive Radio. Ето как работи.</p>
+<p>Затова направихме Drive Dashcam. Ето как работи.</p>
 <h2>Качваш се и записът стартира автоматично</h2>
 <p>Избираш колата веднъж. После, щом телефонът се свърже с колата по Bluetooth, записът стартира автоматично. Когато слезеш и връзката прекъсне, приложението изчаква 5, 15 или 30 секунди – ти избираш колко – и спира записа. Така кратко прекъсване на Bluetooth по пътя не спира записа.</p>
 {fig('dc-car', L, 'Drive Dashcam: избор на колата по Bluetooth', 'Избираш колата веднъж. Останалото става при свързване.', phone=True)}
@@ -106,7 +106,7 @@ def body_gps_bg():
 def body_auto_en():
     L = 'en'
     return f"""<p>A dash cam only helps if it is recording at the moment something happens. Your phone already has a good camera, GPS and an impact sensor. One thing was missing: not having to remember to start it.</p>
-<p>So I built Drive Dashcam, from the makers of Drive Radio. Here is how it works.</p>
+<p>So we built Drive Dashcam. Here is how it works.</p>
 <h2>Get in and recording starts automatically</h2>
 <p>Pick your car once. From then on, as soon as your phone connects to the car over Bluetooth, recording starts automatically. When you get out and the connection drops, the app waits 5, 15 or 30 seconds – your choice – and then stops. So a short Bluetooth drop on the road won't stop the recording.</p>
 {fig('dc-car', L, 'Drive Dashcam: picking the car over Bluetooth', 'Pick your car once. The rest happens when you connect.', phone=True)}
