@@ -361,4 +361,28 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://driveradio.app/uk/internet-radio-android-auto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/internet-radio-android-auto/"/>
   </url>
+  <url>
+    <loc>https://driveradio.app/videoregistrator-v-telefona/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://driveradio.app/videoregistrator-v-telefona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://driveradio.app/en/dash-cam-app-starts-automatically/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/dash-cam-app-starts-automatically/"/>
+  </url>
+  <url>
+    <loc>https://driveradio.app/en/dash-cam-app-starts-automatically/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://driveradio.app/videoregistrator-v-telefona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://driveradio.app/en/dash-cam-app-starts-automatically/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/dash-cam-app-starts-automatically/"/>
+  </url>
+  <url>
+    <loc>https://driveradio.app/videoregistrator-s-gps/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://driveradio.app/videoregistrator-s-gps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://driveradio.app/en/dash-cam-app-with-gps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/dash-cam-app-with-gps/"/>
+  </url>
+  <url>
+    <loc>https://driveradio.app/en/dash-cam-app-with-gps/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://driveradio.app/videoregistrator-s-gps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://driveradio.app/en/dash-cam-app-with-gps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/dash-cam-app-with-gps/"/>
+  </url>
 </urlset>
