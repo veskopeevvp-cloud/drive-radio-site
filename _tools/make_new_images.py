@@ -75,7 +75,34 @@ k = im.width / 900
 im = im.crop([round(v * k) for v in (38, 4, 862, 390)])
 save(im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS), 'new-hero.jpg')
 
-# Alarm for the other languages: only the clock and the station, no Bulgarian buttons
+# English pictures (Vesko 2026-12-30), used for every language except Bulgarian
 s = stage()
-put(s, scaled('alarm_ringing.jpg', 760, (0, 560, 1220, 1380)), 220, 150, 70, 6)
-save(s, 'new-alarm-intl.jpg')
+im = Image.open(RAW / 'en_alarm_ringing.jpg').convert('RGB')
+k = im.width / 900
+im = im.crop([round(v * k) for v in (0, 460, 900, 1745)])
+put(s, im.resize((600, round(im.height * 600 / im.width)), Image.LANCZOS), 300, 70, 56, 5)
+save(s, 'new-alarm-en.jpg')
+save(scaled('en_alarm_ringing.jpg', 700), 'new-alarm-phone-en.jpg')
+im = Image.open(RAW / 'en_alarm_settings.jpg').convert('RGB')
+im = im.crop([round(v * im.width / 900) for v in (0, 90, 900, 1330)])
+save(im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS), 'new-alarm-settings-en.jpg')
+
+
+def widget_en(name, box, w):
+    im = Image.open(RAW / name).convert('RGB')
+    k = im.width / 900
+    if name == 'en_widget_small.jpg':  # its status word was still in Bulgarian
+        ImageDraw.Draw(im).rectangle([round(v * k) for v in (270, 200, 394, 232)], fill=im.getpixel((round(230 * k), round(215 * k))))
+    im = im.crop([round(v * k) for v in box])
+    return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+
+
+s = stage()
+large = widget_en('en_widget_large.jpg', (72, 177, 827, 1049), 560)
+medium = widget_en('en_widget_medium.jpg', (72, 1091, 827, 1506), 540)
+small = widget_en('en_widget_small.jpg', (72, 177, 407, 592), 262)
+y = (H - large.height) // 2
+put(s, large, 35, y, 34)
+put(s, medium, 625, y, 34)
+put(s, small, 625 + 139, y + medium.height + 32, 34)
+save(s, 'new-widgets-en.jpg')
