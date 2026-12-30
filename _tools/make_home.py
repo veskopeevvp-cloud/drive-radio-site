@@ -210,8 +210,8 @@ for code in EXTRA:
     STRINGS[code] = strings
     PAGES[code] = dict(PAGES['en'], **{k: v for k, v in meta.items() if k != 'NAME'})
     PAGES[code]['LANG'] = 'sr-Latn' if code == 'sr' else code
-    # The web player itself speaks 9 languages; the others open it in English
-    PAGES[code]['PLAYER'] = 'https://player.driveradio.app/?lang=' + (code if code in NINE else 'en')
+    # The web player speaks all 21 languages (2026-12-30).
+    PAGES[code]['PLAYER'] = 'https://player.driveradio.app/?lang=' + code
 
 
 def jsonld(kind, code, page, path):
