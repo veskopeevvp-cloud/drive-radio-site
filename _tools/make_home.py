@@ -1,6 +1,7 @@
 # Builds the homepage and the "All features" page in all 9 languages (2026-12-30).
 #
 #   _tools/home.src.html      ->  index.html, en/index.html, el/ it/ ro/ sr/ tr/ ru/ uk/
+#   _tools/pages.src.html     ->  one short page per feature
 #   _tools/features.src.html  ->  vsichki-funkcii/ (Bulgarian), <lang>/features/ (the others)
 #   shared: site.css, footer.part.html, scripts.part.html
 #
@@ -54,29 +55,46 @@ def features_path(code):
     return '/vsichki-funkcii/' if code == 'bg' else '/' + code + '/features/'
 
 
-def guide_path(code, bg, slug):
-    return bg if code == 'bg' else '/%s/%s/' % (code, slug)
+# One page per feature: pages.src.html
+FEATURE = {}
+for pid, bg, slug, tb, te, db, de, body in re.findall(
+        r'<!-- PAGE (\S+) \| (\S+) \| (\S+)\nTITLE (.*?) \|\| (.*?)\nDESC (.*?) \|\| (.*?) -->\n(.*?)\n<!-- /PAGE -->',
+        (T / 'pages.src.html').read_text(encoding='utf-8'), re.S):
+    FEATURE[pid] = {'bg': bg, 'slug': slug, 'title': (tb, te), 'desc': (db, de), 'body': body}
+# Languages where a longer guide already is the page of this feature
+NINE = ('bg', 'en', 'el', 'it', 'ro', 'sr', 'tr', 'ru', 'uk')
+GUIDE = {'auto-start': NINE, 'android-auto': NINE, 'alarm': ('bg', 'en')}
+DASH_ONLY = ('bg', 'en')  # the Dashcam page is not translated yet
+# What to show at the end of each page
+NEXT = {'stations': ('song', 'web', 'auto-start'), 'song': ('stations', 'widgets', 'alarm'), 'car-screen': ('auto-start', 'recording', 'android-auto'),
+        'widgets': ('alarm', 'song', 'stations'), 'recording': ('car-screen', 'auto-start', 'android-auto'), 'web': ('stations', 'song', 'widgets'),
+        'plans': ('alarm', 'widgets', 'recording'), 'faq': ('auto-start', 'android-auto', 'stations'), 'dashcam': (),
+        'auto-start': ('android-auto', 'car-screen', 'song'), 'android-auto': ('auto-start', 'car-screen', 'song'), 'alarm': ('widgets', 'song', 'stations')}
+
+
+def page_path(pid):
+    return lambda code: FEATURE[pid]['bg'] if code == 'bg' else '/%s/%s/' % (code, FEATURE[pid]['slug'])
 
 
 CARET = ('<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
          '<path d="M6 9l6 6 6-6"/></svg>')
 
 
-def lang_menu(current, path):
+def lang_menu(current, path, langs):
     name = dict(LANGS)[current]
     items = '\n'.join(
         '          <li><a href="%s" hreflang="%s" lang="%s"%s>%s%s</a></li>'
         % (path(code), code, code, ' aria-current="true"' if code == current else '', flag(code), label)
-        for code, label in LANGS)
+        for code, label in langs)
     return ('      <details class="lang-menu">\n'
             '        <summary aria-label="Language: %s">%s<span>%s</span>%s</summary>\n'
             '        <ul>\n%s\n        </ul>\n'
             '      </details>') % (name, flag(current), name, CARET, items)
 
 
-def hreflang(path):
+def hreflang(path, langs):
     return '\n'.join(
-        ['<link rel="alternate" hreflang="%s" href="%s">' % (code, SITE + path(code)) for code, _ in LANGS]
+        ['<link rel="alternate" hreflang="%s" href="%s">' % (code, SITE + path(code)) for code, _ in langs]
         + ['<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + path('en'))])
 
 
@@ -118,7 +136,7 @@ HEAD = '''<!doctype html>
     <a class="mark" href="{{HOME}}">Drive <b>Studio</b></a>
     <nav aria-label="Main">
       {{NAV}}
-      <!-- DASH --><a href="{{FEATURES}}#dashcam">Drive Dashcam</a><!-- /DASH -->
+      <!-- DASH --><a href="{{P:dashcam}}">Drive Dashcam</a><!-- /DASH -->
 {{LANG_MENU}}
     </nav>
   </div>
@@ -194,7 +212,7 @@ for code in EXTRA:
     PAGES[code]['PLAYER'] = 'https://player.driveradio.app/?lang=' + code
 
 
-def jsonld(kind, code, page):
+def jsonld(kind, code, page, path):
     app = {
         '@type': 'MobileApplication', '@id': SITE + '/#app', 'name': 'Drive Radio', 'operatingSystem': 'Android',
         'applicationCategory': 'MultimediaApplication', 'inLanguage': page['LANG'],
@@ -207,9 +225,12 @@ def jsonld(kind, code, page):
         # WebSite = the name Google may show above our results
         graph = [{'@type': 'WebSite', 'name': 'Drive Radio', 'alternateName': ['DriveRadio', 'driveradio.app'], 'url': SITE + '/'}, app]
     else:
+        crumbs = [('Drive Radio', home_path(code))]
+        if kind != 'features':
+            crumbs.append((page['F_TITLE'], features_path(code)))
+        crumbs.append((page['TITLE'], path(code)))
         graph = [{'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Drive Radio', 'item': SITE + home_path(code)},
-            {'@type': 'ListItem', 'position': 2, 'name': page['F_TITLE'], 'item': SITE + features_path(code)}]}]
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(crumbs)]}]
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=1)
 
 
@@ -219,7 +240,6 @@ def one_language(html, code):
         html = re.sub(r'<!-- DASH -->.*?<!-- /DASH -->', '', html, flags=re.S)
         html, a = re.subn(r'\s*<h4 lang="en" class="brand-inline dash-foot">.*?</h4>\s*<ul class="dash-foot">.*?</ul>', '', html, flags=re.S)
         assert a == 1
-        html = re.sub(r'\s*<!-- =+ DRIVE DASHCAM =+ -->.*?</section>\n', '\n', html, flags=re.S)
     if code in EXTRA:  # the alarm guide is BG/EN only
         html = re.sub(r'<!-- G_ALARM -->.*?<!-- /G_ALARM -->', '', html, flags=re.S)
     html = re.sub(r'<!-- /?G_ALARM -->', '', html)
@@ -237,7 +257,7 @@ def one_language(html, code):
 
     html = re.sub(r'<(span|li) data-l="%s">(.*?)</\1>' % mine,
                   lambda m: '<li>' + text(m.group(2)) + '</li>' if m.group(1) == 'li' else text(m.group(2)), html, flags=re.S)
-    html = re.sub(r'\[\[(.*?)\|\|(.*?)\]\]',
+    html = re.sub(r'\[\[((?:(?!\]\]).)*?)\|\|(.*?)\]\]',
                   lambda m: m.group(1) if code == 'bg' else text(m.group(2)).replace('"', '&quot;'), html)
     html = html.replace('<img data-l="%s" ' % mine, '<img ')
     if missing:
@@ -250,25 +270,77 @@ def read(name):
     return (T / name).read_text(encoding='utf-8')
 
 
-for kind, path in (('home', home_path), ('features', features_path)):
-    source = HEAD + read(kind + '.src.html') + read('footer.part.html') + '\n' + read('scripts.part.html') + '\n</body>\n</html>\n'
-    for code, page in PAGES.items():
+CARDS = dict((re.search(r'P:([a-z-]+)', c).group(1), c) for c in re.findall(r'<a class="f-card".*?</a>', read('features.src.html'), re.S))
+
+
+def feature_source(pid):
+    more = ''
+    if NEXT[pid]:
+        more = """
+  <section class="more">
+    <div class="wrap">
+      <h2><span data-l="bg">Виж още</span><span data-l="en">See also</span></h2>
+      <div class="f-grid">
+      %s
+      </div>
+    </div>
+  </section>
+""" % '\n      '.join(CARDS[n] for n in NEXT[pid])
+    get = '' if pid == 'dashcam' else """
+    <div class="get">
+      <a class="gplay" href="{{PLAY}}"><img data-l="bg" src="/img/gplay-bg.png" width="646" height="192" alt="Изтеглете от Google Play"><img data-l="en" src="/img/gplay-en.png" width="564" height="168" alt="Get it on Google Play"></a>
+      <p><span data-l="bg">Безплатно приложение за Android без реклами.</span><span data-l="en">Free Android app without ads.</span></p>
+    </div>"""
+    return """<main id="top">
+  <div class="wrap page">
+    <p class="crumb"><a href="{{FEATURES}}">← <span data-l="bg">Всички функции</span><span data-l="en">All features</span></a></p>
+    %s%s
+  </div>
+%s  <div class="wrap">
+    <p class="back"><a class="btn btn-ghost" href="{{FEATURES}}">← <span data-l="bg">Всички функции</span><span data-l="en">All features</span></a></p>
+  </div>
+</main>
+
+""" % (FEATURE[pid]['body'], get, more)
+
+
+KINDS = [('home', home_path, read('home.src.html')), ('features', features_path, read('features.src.html'))]
+KINDS += [(pid, page_path(pid), feature_source(pid)) for pid in FEATURE]
+CODES = [c for c, _ in LANGS]
+
+
+def codes_of(kind):
+    """Languages for which this builder makes the page (guides are made elsewhere)."""
+    if kind == 'dashcam':
+        return list(DASH_ONLY)
+    return [c for c in CODES if c not in GUIDE.get(kind, ())]
+
+
+for kind, path, main in KINDS:
+    source = HEAD + main + read('footer.part.html') + '\n' + read('scripts.part.html') + '\n</body>\n</html>\n'
+    for code in codes_of(kind):
         if sys.argv[1:] and code not in sys.argv[1:]:
             continue
+        page = PAGES[code]
         v = dict(page)
-        v.update(NAV=NAV[kind], CSS=read('site.css'), JSONLD=jsonld(kind, code, page), HREFLANG=hreflang(path),
-                 URL=SITE + path(code), LANG_MENU=lang_menu(code, path), HOME=home_path(code), FEATURES=features_path(code),
-                 PLAY=play(kind + '_' + code), DASHPLAY=play(kind + '_' + code, DASHPLAY),
-                 G_AUTO=guide_path(code, '/radio-v-kolata/', 'radio-starts-automatically-in-car'),
-                 G_AA=guide_path(code, '/android-auto-radio/', 'internet-radio-android-auto'),
-                 G_ALARM='/budilnik-s-radio/' if code == 'bg' else '/en/radio-alarm-clock-app/',
-                 VIDEO_HIDDEN='' if page['VIDEO_ID'] else 'hidden', TOUR_HIDDEN='' if page['TOUR_ID'] else 'hidden')
         if kind == 'features':
-            v.update(TITLE=page['F_TITLE'], DESCRIPTION=page['F_DESCRIPTION'], OG_TITLE=page['F_TITLE'], OG_DESCRIPTION=page['F_DESCRIPTION'])
+            v.update(TITLE=page['F_TITLE'], DESCRIPTION=page['F_DESCRIPTION'])
+        elif kind != 'home':
+            t, d = FEATURE[kind]['title'], FEATURE[kind]['desc']
+            v.update(TITLE='[[%s||%s]]' % t, DESCRIPTION='[[%s||%s]]' % d)
+        if kind != 'home':
+            v.update(OG_TITLE=v['TITLE'], OG_DESCRIPTION=v['DESCRIPTION'])
+        menu = [x for x in LANGS if kind != 'dashcam' or x[0] in DASH_ONLY]
+        v.update(NAV=NAV['home' if kind == 'home' else 'features'], CSS=read('site.css'), JSONLD=jsonld(kind, code, v, path),
+                 HREFLANG=hreflang(path, menu), URL=SITE + path(code), LANG_MENU=lang_menu(code, path, menu),
+                 HOME=home_path(code), FEATURES=features_path(code),
+                 PLAY=play(kind + '_' + code), DASHPLAY=play(kind + '_' + code, DASHPLAY),
+                 VIDEO_HIDDEN='' if page['VIDEO_ID'] else 'hidden', TOUR_HIDDEN='' if page['TOUR_ID'] else 'hidden')
         html = source
         for _ in range(2):  # NAV holds placeholders itself
             for name, value in v.items():
                 html = html.replace('{{' + name + '}}', value)
+            html = re.sub(r'\{\{P:([a-z-]+)\}\}', lambda m: page_path(m.group(1))(code), html)
         if '{{' in html:
             raise SystemExit('unfilled placeholder in %s: %s' % (code, re.search(r'\{\{.{0,30}', html).group(0)))
         html = one_language(html, code)
@@ -280,15 +352,17 @@ for kind, path in (('home', home_path), ('features', features_path)):
 # sitemap.xml: regenerate the entries of these pages (the guides stay as they are)
 sitemap_path = ROOT / 'sitemap.xml'
 sitemap = sitemap_path.read_text(encoding='utf-8')
-mine = {SITE + p(code) for p in (home_path, features_path) for code, _ in LANGS}
+made = [(path, codes_of(kind)) for kind, path, _ in KINDS]
+mine = {SITE + p(c) for p, codes in made for c in codes}
 for block in re.findall(r'  <url>\n.*?</url>\n', sitemap, re.S):
     if re.search(r'<loc>(.*?)</loc>', block).group(1) in mine:
         sitemap = sitemap.replace(block, '')
 blocks = ''
-for p in (home_path, features_path):
-    alt = ''.join('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>\n' % (c, SITE + p(c)) for c, _ in LANGS)
-    alt += '    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n' % (SITE + p('en'))
-    for c, _ in LANGS:
+for p, codes in made:
+    alt = ''.join('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>\n' % (c, SITE + p(c)) for c in codes)
+    if 'en' in codes:
+        alt += '    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n' % (SITE + p('en'))
+    for c in codes:
         blocks += '  <url>\n    <loc>%s</loc><lastmod>%s</lastmod>\n%s  </url>\n' % (SITE + p(c), TODAY, alt)
 head = re.search(r'<urlset[^>]*>\n', sitemap)
 sitemap = sitemap[:head.end()] + blocks + sitemap[head.end():]

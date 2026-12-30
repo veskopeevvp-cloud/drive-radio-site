@@ -333,11 +333,33 @@
   .s-two .s-item:only-child { grid-column: 1 / -1; max-width: 640px; margin-inline: auto; }
   footer ul + h4 { margin-top: 24px; }
   .s-two .s-pic img { aspect-ratio: 1400 / 630; object-fit: cover; }
-  /* ---- all functions ---- */
-  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .toc a { padding: 9px 15px; border-radius: 999px; border: 1px solid #33363b; color: var(--text); text-decoration: none; font-size: 0.93rem; }
-  .toc a:hover { border-color: var(--orange); }
-  .row, .web-band, #dashcam, #planove { scroll-margin-top: 24px; }
+  /* ---- all features: pictures to choose from ---- */
+  .f-head { padding-top: 36px; padding-bottom: 56px; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 30px; }
+  @media (min-width: 820px) { .f-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 26px; } }
+  .f-card { color: var(--text); text-decoration: none; }
+  .f-card .s-pic { display: block; margin-bottom: 10px; aspect-ratio: 4 / 3; transition: border-color 0.15s; }
+  .f-card .s-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .f-card:hover .s-pic { border-color: var(--orange); }
+  .f-card strong { display: block; font-size: 1.02rem; line-height: 1.3; font-weight: 600; }
+  @media (min-width: 820px) { .f-card strong { font-size: 1.2rem; } }
+  .f-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  /* ---- one feature = one page ---- */
+  .page { padding-bottom: 48px; }
+  .crumb { margin: 0; padding-top: 22px; }
+  .crumb a { display: inline-block; padding: 8px 0; color: var(--dim); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  .page > .row, .page > .web-band { margin-top: 20px; }
+  .page > section { padding: 20px 0 0; background: none; border: 0; }
+  .page > section > .wrap { padding: 0; }
+  .page .row-text h1, .page .web-band h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 16px; }
+  .page h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 48px; }
+  .get p { margin: 0; color: var(--dim); }
+  .more { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+  .more h2 { font-size: 1.2rem; }
+  .more .f-grid { margin-top: 20px; }
+  @media (max-width: 819px) { .more .f-card:nth-child(3) { display: none; } }
   .row-media.one-phone { max-width: 300px; justify-self: center; width: 100%; }
   .row-media.one-phone .shot { border-radius: 22px; }
   h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: var(--text); margin-bottom: 0.5em; }
@@ -345,7 +367,8 @@
   .faq { display: grid; gap: 30px 48px; margin-top: 32px; }
   @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
   .faq p { color: #c9ccd0; margin: 8px 0 0; }
-  #faq { scroll-margin-top: 0; }
+  .back { text-align: center; margin: 0; padding: 8px 0 44px; }
+  @media (min-width: 820px) { .f-head .f-grid { grid-template-columns: repeat(5, 1fr); gap: 32px 20px; } .f-head .f-card strong { font-size: 1.05rem; } }
 </style>
 </head>
 <body>
@@ -355,7 +378,7 @@
     <a class="mark" href="/en/">Drive <b>Studio</b></a>
     <nav aria-label="Main">
       <a href="/en/features/">All features</a>
-      <a href="/en/features/#dashcam">Drive Dashcam</a>
+      <a href="/en/drive-dashcam/">Drive Dashcam</a>
       <details class="lang-menu">
         <summary aria-label="Language: English"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt=""><span>English</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul>
@@ -399,7 +422,7 @@
       <div>
         <h2>The radio starts automatically</h2>
         <p>As soon as your phone connects to the car Bluetooth, your station plays. The phone can stay locked in your pocket.</p>
-        <a class="how" href="/en/features/#auto-start">See how it works →</a>
+        <a class="how" href="/en/radio-starts-automatically-in-car/">See how it works →</a>
       </div>
     </article>
 
@@ -408,7 +431,7 @@
       <div>
         <h2>The song with its big cover</h2>
         <p>See which song is playing and open it in Spotify or YouTube Music. Your favorite radio stations are right next to it.</p>
-        <a class="how" href="/en/features/#song">See how it works →</a>
+        <a class="how" href="/en/what-song-is-playing/">See how it works →</a>
       </div>
     </article>
 
@@ -417,7 +440,7 @@
       <div>
         <h2>Radio alarm clock <span class="s-prem" lang="en">Premium</span></h2>
         <p>Wake up to your favorite station instead of a ringtone.</p>
-        <a class="how" href="/en/features/#alarm">See how it works →</a>
+        <a class="how" href="/en/radio-alarm-clock-app/">See how it works →</a>
       </div>
     </article>
 
@@ -426,7 +449,7 @@
       <div>
         <h2>Radio widgets <span class="s-prem" lang="en">Premium</span></h2>
         <p>Play and change stations from your phone's home screen.</p>
-        <a class="how" href="/en/features/#widgets">See how it works →</a>
+        <a class="how" href="/en/radio-widget/">See how it works →</a>
       </div>
     </article>
 
@@ -435,7 +458,7 @@
       <div>
         <h2>Radio for Android Auto</h2>
         <p>Internet radio on the car screen, next to navigation. Change stations from the steering wheel too.</p>
-        <a class="how" href="/en/features/#android-auto">See how it works →</a>
+        <a class="how" href="/en/internet-radio-android-auto/">See how it works →</a>
       </div>
     </article>
 
@@ -461,7 +484,7 @@
         <div class="s-pic"><img src="/img/dashcam-winter.jpg" width="1600" height="720" loading="lazy" alt="Drive Dashcam recording the road with speed, time and location"></div>
         <h2><span class="brand-inline">Drive <b>Dashcam</b></span></h2>
         <p>Our other app: a dash cam in your phone that starts automatically.</p>
-        <a class="how" href="/en/features/#dashcam">See Drive Dashcam →</a>
+        <a class="how" href="/en/drive-dashcam/">See Drive Dashcam →</a>
       </article>
       
     </div>

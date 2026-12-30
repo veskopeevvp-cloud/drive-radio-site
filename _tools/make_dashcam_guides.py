@@ -25,11 +25,11 @@ RADIO_GUIDE = {'bg': ('/radio-v-kolata/', 'Как радиото да старт
                'en': ('/en/radio-starts-automatically-in-car/', 'How to make the radio start automatically in your car')}
 
 UI = {
-    'bg': {'home': '/', 'back': '← Начало', 'by': 'Веско от', 'more': 'Още полезно',
+    'bg': {'home': '/', 'back': '← Drive Dashcam', 'dash': '/drive-dashcam/', 'by': 'Веско от', 'more': 'Още полезно',
            'privacy': 'Поверителност', 'badge': '/img/gplay-bg.png', 'bw': 646, 'bh': 192,
            'badge_alt': 'Изтеглете Drive Dashcam от Google Play',
            'cta': 'Пробвай в колата си. Записът е безплатен.', 'lang_name': 'Български', 'flag': 'bg'},
-    'en': {'home': '/en/', 'back': '← Home', 'by': 'Vesko from', 'more': 'More guides',
+    'en': {'home': '/en/', 'back': '← Drive Dashcam', 'dash': '/en/drive-dashcam/', 'by': 'Vesko from', 'more': 'More guides',
            'privacy': 'Privacy', 'badge': '/img/gplay-en.png', 'bw': 564, 'bh': 168,
            'badge_alt': 'Get Drive Dashcam on Google Play',
            'cta': 'Try it in your car. Recording is free.', 'lang_name': 'English', 'flag': 'gb'},
@@ -221,7 +221,7 @@ def page(key, lang):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="/assets/guide.css?v=4">
+<link rel="stylesheet" href="/assets/guide.css?v=5">
 </head>
 <body>
 <header>
@@ -237,7 +237,7 @@ def page(key, lang):
 </header>
 <main>
   <article>
-    <p class="crumb"><a href="{ui['home']}#dashcam">{ui['back']}</a></p>
+    <p class="crumb"><a href="{ui['dash']}">{ui['back']}</a></p>
     <h1>{t}</h1>
     <p class="byline">{ui['by']} <span class="brand">Drive <b>Dashcam</b></span></p>
 
@@ -257,6 +257,7 @@ def page(key, lang):
       <li><a href="{RADIO_GUIDE[lang][0]}">{RADIO_GUIDE[lang][1]}</a></li>
     </ul>
   </nav>
+  <p class="back"><a href="{ui['dash']}">{ui['back']}</a></p>
 </main>
 <footer>
   <div class="wrap">

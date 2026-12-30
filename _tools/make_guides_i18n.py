@@ -80,7 +80,7 @@ def with_menu_and_hreflang(html, guide, code):
     html = re.sub(r'(<link rel="canonical" href="[^"]*">\n)', lambda m: m.group(1) + hreflang(guide), html, count=1)
     html, n = LANG_NAV.subn(lang_menu(guide, code), html, count=1)
     assert n == 1, 'language nav not found'
-    html = html.replace('/assets/guide.css?v=3"', '/assets/guide.css?v=4"')
+    html = html.replace('/assets/guide.css?v=4"', '/assets/guide.css?v=5"')
     if MENU_JS not in html:
         html = html.replace('<script>\n', '<script>\n' + MENU_JS, 1)
     return html
