@@ -109,7 +109,7 @@ short = '''<main id="top">
     <p class="lead">Качваш се в колата и любимото ти радио стартира автоматично.</p>
     <div class="actions">%s</div>
     <p class="note">Слушането е безплатно.</p>
-    <div class="device"><img src="/img/new-cover.jpg" width="1800" height="810" alt="Drive Radio на телефона: часовник, температура, големи бутони и обложката на песента"></div>
+    <div class="device"><img src="/img/new-hero.jpg" width="1800" height="843" alt="Drive Radio на телефона: часовник, температура, големи бутони и обложката на песента"></div>
   </div>
 
   <div class="wrap s-list">''' % gplay

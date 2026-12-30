@@ -67,3 +67,10 @@ save(s, 'new-widgets.jpg')
 
 im = Image.open(IMG / 'android-auto-ford.jpg').convert('RGB')
 save(im.crop((0, 0, 1293, 970)).resize((W, H), Image.LANCZOS), 'new-android-auto.jpg')
+
+# Hero (Vesko 2026-12-30): the Ava Max cover, an iPhone screenshot without the
+# system bar at the bottom. Source: raw_v12/iphone_cover_ava.png
+im = Image.open(RAW / 'iphone_cover_ava.png').convert('RGB')
+k = im.width / 900
+im = im.crop([round(v * k) for v in (38, 4, 862, 390)])
+save(im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS), 'new-hero.jpg')
