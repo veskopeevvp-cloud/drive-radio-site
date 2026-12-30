@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drive Radio – онлайн радио, което стартира автоматично в колата</title>
-<meta name="description" content="С Drive Radio твоето онлайн радио стартира автоматично, щом телефонът се свърже с колата по Bluetooth. Работи и при заключен телефон, с Android Auto и бутоните на волана. Слушането е безплатно.">
+<title>Drive Radio – онлайн радио за кола, стартира автоматично</title>
+<meta name="description" content="Безплатно приложение за радио в колата. Любимата ти станция стартира автоматично по Bluetooth или с Android Auto, и при заключен телефон. Без реклами в приложението.">
 <link rel="canonical" href="https://driveradio.app/">
 <link rel="alternate" hreflang="bg" href="https://driveradio.app/">
 <link rel="alternate" hreflang="en" href="https://driveradio.app/en/">
@@ -36,7 +36,7 @@
    "operatingSystem": "Android",
    "applicationCategory": "MultimediaApplication",
    "inLanguage": "bg",
-   "description": "С Drive Radio твоето онлайн радио стартира автоматично, щом телефонът се свърже с колата по Bluetooth. Работи и при заключен телефон, с Android Auto и бутоните на волана. Слушането е безплатно.",
+   "description": "Безплатно приложение за радио в колата. Любимата ти станция стартира автоматично по Bluetooth или с Android Auto, и при заключен телефон. Без реклами в приложението.",
    "url": "https://driveradio.app/",
    "installUrl": "https://play.google.com/store/apps/details?id=bg.driveradio.app",
    "image": "https://driveradio.app/img/icon.png",
@@ -340,6 +340,12 @@
   .row, .web-band, #dashcam, #planove { scroll-margin-top: 24px; }
   .row-media.one-phone { max-width: 300px; justify-self: center; width: 100%; }
   .row-media.one-phone .shot { border-radius: 22px; }
+  h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: var(--text); margin-bottom: 0.5em; }
+  .s-all p a { color: var(--text); }
+  .faq { display: grid; gap: 30px 48px; margin-top: 32px; }
+  @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+  .faq p { color: #c9ccd0; margin: 8px 0 0; }
+  #faq { scroll-margin-top: 0; }
 </style>
 </head>
 <body>
@@ -371,15 +377,15 @@
 <main id="top">
   <div class="wrap s-hero" id="radio">
     <p class="brand-name">Drive <b>Radio</b></p>
-    <h1>Без докосване. Само карай.</h1>
-    <p class="lead">Онлайн радио за колата. Качваш се и любимата ти станция стартира автоматично.</p>
+    <h1><small>Онлайн радио за кола</small> Без докосване. Само карай.</h1>
+    <p class="lead">Качваш се, телефонът се свързва по Bluetooth и любимата ти радиостанция стартира автоматично.</p>
     <div class="actions">
       <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_bg">
         <img src="/img/gplay-bg.png" width="646" height="192" alt="Изтеглете от Google Play">
         
       </a>
     </div>
-    <p class="note">Слушането е безплатно.</p>
+    <p class="note">Безплатно приложение за Android без реклами.</p>
     <div class="device"><img src="/img/new-hero.jpg" width="1800" height="843" fetchpriority="high" alt="Drive Radio с голяма обложка на песента, часовник и големи бутони"></div>
   </div>
 
@@ -391,8 +397,8 @@
         <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button></div>
       <div>
-        <h2>Стартира автоматично</h2>
-        <p>Телефонът се свързва с колата по Bluetooth и радиото стартира. Дори да е заключен в джоба ти.</p>
+        <h2>Радиото стартира автоматично</h2>
+        <p>Щом телефонът се свърже с Bluetooth-а на колата, станцията ти зазвучава. Може да е заключен и в джоба ти.</p>
         <a class="how" href="/vsichki-funkcii/#auto-start">Виж как работи →</a>
       </div>
     </article>
@@ -400,8 +406,8 @@
     <article class="s-item wide flip">
       <div class="s-pic"><img src="/img/new-list.jpg" width="1800" height="810" loading="lazy" alt="Обложката на песента и любимите радиостанции една до друга"></div>
       <div>
-        <h2>Голяма обложка</h2>
-        <p>Виждаш коя песен звучи, а любимите ти станции са на едно докосване.</p>
+        <h2>Песента с голяма обложка</h2>
+        <p>Виждаш коя песен звучи и я отваряш в Spotify или YouTube Music. Любимите ти радиостанции са до нея.</p>
         <a class="how" href="/vsichki-funkcii/#song">Виж как работи →</a>
       </div>
     </article>
@@ -410,7 +416,7 @@
       <div class="s-pic"><img src="/img/new-alarm.jpg" width="1200" height="900" loading="lazy" alt="Радио будилникът звъни с любимата станция"></div>
       <div>
         <h2>Будилник с радио <span class="s-prem" lang="en">Premium</span></h2>
-        <p>Събуждаш се с любимата си станция.</p>
+        <p>Събуждаш се с любимата си станция, а не със звън.</p>
         <a class="how" href="/vsichki-funkcii/#alarm">Виж как работи →</a>
       </div>
     </article>
@@ -418,8 +424,8 @@
     <article class="s-item">
       <div class="s-pic"><img src="/img/new-widgets.jpg" width="1200" height="900" loading="lazy" alt="Уиджетите на Drive Radio за началния екран в три размера"></div>
       <div>
-        <h2>Уиджети <span class="s-prem" lang="en">Premium</span></h2>
-        <p>Радиото е на началния екран, в три размера.</p>
+        <h2>Уиджети с радио <span class="s-prem" lang="en">Premium</span></h2>
+        <p>Пускаш и сменяш станциите от началния екран на телефона.</p>
         <a class="how" href="/vsichki-funkcii/#widgets">Виж как работи →</a>
       </div>
     </article>
@@ -427,8 +433,8 @@
     <article class="s-item">
       <div class="s-pic"><img src="/img/new-android-auto.jpg" width="1200" height="900" loading="lazy" alt="Drive Radio в Android Auto на екрана на колата, до навигацията"></div>
       <div>
-        <h2>Android Auto</h2>
-        <p>Интернет радио на екрана на колата, до навигацията.</p>
+        <h2>Радио за Android Auto</h2>
+        <p>Интернет радио на екрана на колата, до навигацията. Сменяш станциите и от волана.</p>
         <a class="how" href="/vsichki-funkcii/#android-auto">Виж как работи →</a>
       </div>
     </article>
@@ -437,7 +443,7 @@
 
   <section class="divider s-all">
     <div class="wrap">
-      <p>Има още: радиостанции от цял свят, запис на пътя, еквалайзер, таймер за сън.</p>
+      <p><a href="/bulgarski-radia/">Български радиа онлайн</a> и хиляди станции от цял свят, запис на пътя, еквалайзер и таймер за сън.</p>
       <a class="btn btn-ghost" href="/vsichki-funkcii/">Всички функции</a>
     </div>
   </section>
@@ -447,7 +453,7 @@
       <article class="s-item">
         <div class="s-pic"><img src="/img/web-player-bg.webp" width="1400" height="630" loading="lazy" alt="Уеб плеърът на Drive Radio в браузъра"></div>
         <h2>Слушай и вкъщи</h2>
-        <p>На компютъра, телевизора и iPhone, направо в браузъра.</p>
+        <p>Радио онлайн на компютъра, телевизора и iPhone, направо в браузъра.</p>
         <a class="how" href="https://player.driveradio.app/?lang=bg">Отвори уеб плеъра →</a>
       </article>
       
@@ -498,6 +504,7 @@
       <ul>
         <li><a href="/radio-v-kolata/">Радиото да стартира автоматично в колата</a></li>
         <li><a href="/android-auto-radio/">Интернет радио с Android Auto</a></li>
+        <li><a href="/budilnik-s-radio/">Будилник с радио</a></li>
         <li><a href="/bulgarski-radia/">Български радиа онлайн в колата</a></li>
         
       </ul>

@@ -324,6 +324,12 @@
   .row, .web-band, #dashcam, #planove { scroll-margin-top: 24px; }
   .row-media.one-phone { max-width: 300px; justify-self: center; width: 100%; }
   .row-media.one-phone .shot { border-radius: 22px; }
+  h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: var(--text); margin-bottom: 0.5em; }
+  .s-all p a { color: var(--text); }
+  .faq { display: grid; gap: 30px 48px; margin-top: 32px; }
+  @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+  .faq p { color: #c9ccd0; margin: 8px 0 0; }
+  #faq { scroll-margin-top: 0; }
 </style>
 </head>
 <body>
@@ -359,7 +365,7 @@
   <!-- ============ DRIVE RADIO ============ -->
   <div class="wrap" id="radio" style="padding-top:48px;padding-bottom:48px">
     <p class="brand-name">Drive <b>Radio</b></p>
-    <h1>Всички функции</h1>
+    <h1>Всички функции на Drive Radio</h1>
     <p class="lead">Онлайн радио за колата, будилник, уиджети и още. Избери какво те интересува.</p>
     <div class="toc">
       <a href="#auto-start">Автоматичен старт</a>
@@ -371,6 +377,7 @@
       <a href="#widgets">Уиджети</a>
       <a href="#recording">Запис на пътя</a>
       <a href="#web">Уеб плеър</a>
+      <a href="#faq">Въпроси и отговори</a>
       <a href="#plans">Безплатно и Premium</a>
       <a href="#dashcam">Drive Dashcam</a>
     </div>
@@ -541,6 +548,7 @@
             <li>Още 10 минути с едно докосване</li>
             <li>Имаш еднократен будилник? Приложението предлага да прескочи обичайния</li>
           </ul>
+          <a class="try-link" href="/budilnik-s-radio/">Повече за будилника с радио →</a>
         </div>
         <div class="row-media one-phone"><div class="shot"><img src="/img/new-alarm-phone.jpg" width="700" height="1556" loading="lazy" alt="Радио будилникът звъни с любимата станция"></div></div>
       </div>
@@ -638,10 +646,25 @@
           <a class="try-link" href="https://player.driveradio.app/?lang=bg">Пробвай уеб плеъра →</a>
         </div>
         <div class="feature">
-          <span class="k">9 LANGUAGES</span>
+          <span class="k">21 LANGUAGES</span>
           <h3>На твоя език</h3>
-          <p>Български, английски, гръцки, румънски, сръбски, италиански, турски, руски и украински.</p>
+          <p>Приложението говори 21 езика: български, английски, немски, френски, испански, италиански, португалски, нидерландски, полски, чешки, словашки, унгарски, словенски, хърватски, сръбски, македонски, румънски, гръцки, турски, руски и украински.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider" id="faq">
+    <div class="wrap">
+      <h2>Въпроси и отговори</h2>
+      <div class="faq">
+        <div><h3>Как да слушам онлайн радио в колата?</h3><p>Трябват ти телефон с Android и мобилен интернет. Свързваш телефона с колата по Bluetooth или с Android Auto и звукът идва от колонките на колата. С Drive Radio избираш колата веднъж и после радиото стартира автоматично.</p></div>
+        <div><h3>Безплатно ли е? Има ли реклами?</h3><p>Слушането е безплатно и в приложението няма реклами. Чуваш само това, което излъчва самата станция. Premium добавя удобства като будилника, уиджетите и повече от едно Bluetooth устройство.</p></div>
+        <div><h3>Има ли българските радиа?</h3><p>Да. Търсенето минава през Radio Browser, отворен световен каталог. Избираш България и виждаш българските радиа онлайн, най-слушаните са най-отгоре. Ако твоята станция я няма, можеш да я добавиш от сайта ѝ.</p></div>
+        <div><h3>Работи ли без интернет?</h3><p>Не. Drive Radio е интернет радио и му трябва Wi-Fi или мобилни данни. Ако връзката прекъсне за малко, например в тунел, радиото продължава само, щом сигналът се върне.</p></div>
+        <div><h3>Колко интернет харчи?</h3><p>Повечето станции излъчват със 128 kbps, това са около 55–60 MB на час.</p></div>
+        <div><h3>Работи ли с Android Auto?</h3><p>Да, и то безплатно. Песента, обложката и станциите са на екрана на колата, до навигацията.</p></div>
+        <div><h3>Има ли го за iPhone?</h3><p>В App Store го няма. На iPhone можеш да слушаш през уеб плеъра в браузъра.</p></div>
       </div>
     </div>
   </section>
@@ -898,6 +921,7 @@
       <ul>
         <li><a href="/radio-v-kolata/">Радиото да стартира автоматично в колата</a></li>
         <li><a href="/android-auto-radio/">Интернет радио с Android Auto</a></li>
+        <li><a href="/budilnik-s-radio/">Будилник с радио</a></li>
         <li><a href="/bulgarski-radia/">Български радиа онлайн в колата</a></li>
         
       </ul>

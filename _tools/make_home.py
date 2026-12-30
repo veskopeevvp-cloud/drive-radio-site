@@ -12,12 +12,14 @@
 # until the Dashcam texts are translated.
 #
 # Edit the sources (and the json files when an English text changes), then run:
-#   python3 _tools/make_home.py
+#   python3 _tools/make_home.py          (all languages)
+#   python3 _tools/make_home.py bg en    (only these, while the texts are still changing)
 # A changed English text without a translation stops the build and names it.
 # (Folders starting with "_" are not published by GitHub Pages / Jekyll.)
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 T = ROOT / '_tools'
@@ -131,8 +133,8 @@ NAV = {
 PAGES = {
     'bg': {
         'LANG': 'bg',
-        'TITLE': 'Drive Radio – онлайн радио, което стартира автоматично в колата',
-        'DESCRIPTION': 'С Drive Radio твоето онлайн радио стартира автоматично, щом телефонът се свърже с колата по Bluetooth. Работи и при заключен телефон, с Android Auto и бутоните на волана. Слушането е безплатно.',
+        'TITLE': 'Drive Radio – онлайн радио за кола, стартира автоматично',
+        'DESCRIPTION': 'Безплатно приложение за радио в колата. Любимата ти станция стартира автоматично по Bluetooth или с Android Auto, и при заключен телефон. Без реклами в приложението.',
         'F_TITLE': 'Всички функции на Drive Radio: радио в колата, будилник, Android Auto',
         'F_DESCRIPTION': 'Всичко, което Drive Radio прави: автоматичен старт по Bluetooth, онлайн радио с Android Auto, будилник с радио, уиджети, песен и обложка, запис на пътя.',
         'OG_LOCALE': 'bg_BG',
@@ -157,8 +159,8 @@ PAGES = {
     },
     'en': {
         'LANG': 'en',
-        'TITLE': 'Drive Radio – online radio that starts by itself in your car',
-        'DESCRIPTION': 'With Drive Radio your online radio starts by itself when the phone connects to the car over Bluetooth. Works with the phone locked, with Android Auto and the steering wheel buttons. Listening is free.',
+        'TITLE': 'Drive Radio – car radio app that starts automatically',
+        'DESCRIPTION': 'Free internet radio app for your car. Your favorite station plays automatically when the phone connects to Bluetooth, or in Android Auto. No ads in the app.',
         'F_TITLE': 'Drive Radio features: car radio app with alarm, widgets, Android Auto',
         'F_DESCRIPTION': 'Everything Drive Radio does: automatic start over Bluetooth, online radio with Android Auto, a radio alarm, home screen widgets, song and cover, road recording.',
         'OG_LOCALE': 'en_US',
@@ -218,6 +220,9 @@ def one_language(html, code):
         html, a = re.subn(r'\s*<h4 lang="en" class="brand-inline dash-foot">.*?</h4>\s*<ul class="dash-foot">.*?</ul>', '', html, flags=re.S)
         assert a == 1
         html = re.sub(r'\s*<!-- =+ DRIVE DASHCAM =+ -->.*?</section>\n', '\n', html, flags=re.S)
+    if code in EXTRA:  # the alarm guide is BG/EN only
+        html = re.sub(r'<!-- G_ALARM -->.*?<!-- /G_ALARM -->', '', html, flags=re.S)
+    html = re.sub(r'<!-- /?G_ALARM -->', '', html)
     html = html.replace('<!-- DASH -->', '').replace('<!-- /DASH -->', '')
     mine, other = ('bg', 'en') if code == 'bg' else ('en', 'bg')
     html = re.sub(r'<(span|li) data-l="%s">.*?</\1>|<img data-l="%s"[^>]*>' % (other, other), '', html, flags=re.S)
@@ -248,12 +253,15 @@ def read(name):
 for kind, path in (('home', home_path), ('features', features_path)):
     source = HEAD + read(kind + '.src.html') + read('footer.part.html') + '\n' + read('scripts.part.html') + '\n</body>\n</html>\n'
     for code, page in PAGES.items():
+        if sys.argv[1:] and code not in sys.argv[1:]:
+            continue
         v = dict(page)
         v.update(NAV=NAV[kind], CSS=read('site.css'), JSONLD=jsonld(kind, code, page), HREFLANG=hreflang(path),
                  URL=SITE + path(code), LANG_MENU=lang_menu(code, path), HOME=home_path(code), FEATURES=features_path(code),
                  PLAY=play(kind + '_' + code), DASHPLAY=play(kind + '_' + code, DASHPLAY),
                  G_AUTO=guide_path(code, '/radio-v-kolata/', 'radio-starts-automatically-in-car'),
                  G_AA=guide_path(code, '/android-auto-radio/', 'internet-radio-android-auto'),
+                 G_ALARM='/budilnik-s-radio/' if code == 'bg' else '/en/radio-alarm-clock-app/',
                  VIDEO_HIDDEN='' if page['VIDEO_ID'] else 'hidden', TOUR_HIDDEN='' if page['TOUR_ID'] else 'hidden')
         if kind == 'features':
             v.update(TITLE=page['F_TITLE'], DESCRIPTION=page['F_DESCRIPTION'], OG_TITLE=page['F_TITLE'], OG_DESCRIPTION=page['F_DESCRIPTION'])
