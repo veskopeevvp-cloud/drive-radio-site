@@ -3,33 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Всички функции на Drive Radio и Drive Dashcam</title>
-<meta name="description" content="С Drive Radio твоето онлайн радио стартира автоматично, щом телефонът се свърже с колата по Bluetooth. Работи и при заключен телефон, с Android Auto и бутоните на волана. Слушането е безплатно.">
+<title>Всички функции на Drive Radio: радио в колата, будилник, Android Auto</title>
+<meta name="description" content="Всичко, което Drive Radio прави: автоматичен старт по Bluetooth, онлайн радио с Android Auto, будилник с радио, уиджети, песен и обложка, запис на пътя.">
 <link rel="canonical" href="https://driveradio.app/vsichki-funkcii/">
+<link rel="alternate" hreflang="bg" href="https://driveradio.app/vsichki-funkcii/">
+<link rel="alternate" hreflang="en" href="https://driveradio.app/en/features/">
+<link rel="alternate" hreflang="el" href="https://driveradio.app/el/features/">
+<link rel="alternate" hreflang="it" href="https://driveradio.app/it/features/">
+<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/features/">
+<link rel="alternate" hreflang="sr" href="https://driveradio.app/sr/features/">
+<link rel="alternate" hreflang="tr" href="https://driveradio.app/tr/features/">
+<link rel="alternate" hreflang="ru" href="https://driveradio.app/ru/features/">
+<link rel="alternate" hreflang="uk" href="https://driveradio.app/uk/features/">
+<link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/features/">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Drive Radio",
-  "operatingSystem": "Android",
-  "applicationCategory": "MultimediaApplication",
-  "inLanguage": "bg",
-  "description": "С Drive Radio твоето онлайн радио стартира автоматично, щом телефонът се свърже с колата по Bluetooth. Работи и при заключен телефон, с Android Auto и бутоните на волана. Слушането е безплатно.",
-  "url": "https://driveradio.app/",
-  "installUrl": "https://play.google.com/store/apps/details?id=bg.driveradio.app",
-  "image": "https://driveradio.app/img/icon.png",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "publisher": { "@type": "Organization", "name": "Drive Studio", "url": "https://driveradio.app/", "email": "info.driveradio@gmail.com" }
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Drive Radio",
+     "item": "https://driveradio.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Всички функции на Drive Radio: радио в колата, будилник, Android Auto",
+     "item": "https://driveradio.app/vsichki-funkcii/"
+    }
+   ]
+  }
+ ]
 }
 </script>
 <link rel="icon" href="/img/icon.png">
 <!-- Link previews (Viber, Messenger, Facebook...): our icon, not a random screenshot -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bg_BG">
-<meta property="og:url" content="https://driveradio.app/">
+<meta property="og:url" content="https://driveradio.app/vsichki-funkcii/">
 <meta property="og:site_name" content="Drive Studio">
-<meta property="og:title" content="Drive Radio – Без докосване. Само карай.">
-<meta property="og:description" content="Качваш се, телефонът се свързва с колата и твоето радио стартира автоматично.">
+<meta property="og:title" content="Всички функции на Drive Radio: радио в колата, будилник, Android Auto">
+<meta property="og:description" content="Всичко, което Drive Radio прави: автоматичен старт по Bluetooth, онлайн радио с Android Auto, будилник с радио, уиджети, песен и обложка, запис на пътя.">
 <meta property="og:image" content="https://driveradio.app/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -63,10 +81,6 @@
   a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-  /* Language: show only the active one */
-  [data-l] { display: none; }
-  html[lang="bg"] [data-l="bg"], html[lang="en"] [data-l="en"] { display: revert; }
-  html[lang="bg"] img[data-l="bg"], html[lang="en"] img[data-l="en"] { display: block; }
   .dash-auto-intro { margin-top: 80px; max-width: 40em; }
   @media (min-width: 620px) { .phones.three { grid-template-columns: repeat(3, 1fr); max-width: 900px; } }
 
@@ -246,54 +260,7 @@
     .dash-shots .portrait { grid-row: auto; width: 62%; justify-self: center; }
   }
 
-  /* Christmas gift banner (until 25.12.2026 00:00 EET) */
-  .gift-banner {
-    display: flex; align-items: center; gap: 14px; justify-content: center;
-    padding: 12px 20px; background: linear-gradient(90deg, #3a1a00, #6b3000 50%, #3a1a00);
-    border-bottom: 1px solid rgba(255, 140, 26, 0.45); color: var(--text); text-decoration: none;
-    font-size: 0.97rem; line-height: 1.4;
-  }
-  .gift-banner:hover .gift-go { transform: translateX(4px); }
-  .gift-banner b { color: var(--orange); }
-  .gift-ico { font-size: 1.4rem; flex: none; }
-  .gift-text { max-width: 60em; }
-  .gift-go { color: var(--orange); font-weight: 800; flex: none; transition: transform 0.15s; }
-  .new-pill {
-    flex: none; background: #e22626; color: #fff; font-weight: 800; font-size: 0.8rem;
-    letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px;
-    box-shadow: 0 0 0 0 rgba(226, 38, 38, 0.6); animation: new-pulse 2s ease-out infinite;
-  }
-  @keyframes new-pulse { 0% { box-shadow: 0 0 0 0 rgba(226, 38, 38, 0.6); } 70%, 100% { box-shadow: 0 0 0 10px rgba(226, 38, 38, 0); } }
-  @media (prefers-reduced-motion: reduce) { .gift-go { transition: none; } .new-pill { animation: none; } }
-
-  /* App picker (2026-12-05): two cards at the top so nobody has to scroll
-     through the whole radio to find the dash cam. BG/EN only until the
-     Dashcam texts are translated (APP PICKER markers, i18n_common.py). */
-  .pick { padding-top: 36px; }
-  .pick-title { margin: 0 0 16px; text-align: center; color: var(--dim); font-weight: 600; font-size: 0.98rem; }
-  .pick-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-  @media (min-width: 720px) { .pick-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
-  .pick-card {
-    position: relative; display: flex; flex-direction: column; overflow: hidden;
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    color: var(--text); text-decoration: none; transition: border-color 0.15s, transform 0.15s;
-  }
-  .pick-card:hover { border-color: rgba(255, 140, 26, 0.55); transform: translateY(-2px); }
-  .pick-card img { width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; }
-  .pick-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; }
-  .pick-body .brand-name { margin: 0; font-size: 1.3rem; }
-  .pick-desc { margin: 0; color: var(--dim); font-size: 0.98rem; line-height: 1.5; }
-  .pick-more { margin-top: 6px; color: var(--orange); font-weight: 700; }
-  .pick-more i { display: inline-block; font-style: normal; transition: transform 0.15s; }
-  .pick-card:hover .pick-more i { transform: translateX(4px); }
-  .pick-card .new-pill { position: absolute; top: 12px; right: 12px; transform: rotate(6deg); font-size: 0.9rem; padding: 6px 14px; }
-  @media (max-width: 719px) {
-    .pick { padding-top: 24px; }
-    .pick-card img { aspect-ratio: 16 / 6; }
-    .pick-body { padding: 12px 14px 14px; }
-  }
-  .pick + .hero { padding-top: 56px; }
-  /* Back to the two cards */
+  /* Back to top */
   .to-top {
     position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 46px; height: 46px; border-radius: 50%;
     display: grid; place-items: center; background: var(--panel); border: 1px solid #33363b;
@@ -303,7 +270,7 @@
   .to-top.show { opacity: 1; visibility: visible; }
   .to-top:hover { border-color: var(--orange); color: var(--orange); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { .pick-card, .pick-more i, .to-top { transition: none; } .pick-card:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 
   footer { padding: 40px 0 56px; color: var(--dim); font-size: 0.9rem; }
   .foot { display: grid; gap: 24px; grid-template-columns: 1fr; }
@@ -313,7 +280,6 @@
   footer a { color: var(--dim); }
   footer a:hover { color: var(--text); }
   footer .rights { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8rem; line-height: 1.55; max-width: 60em; }
-
   /* ---- short homepage ---- */
   .s-hero { padding-top: 40px; padding-bottom: 24px; text-align: center; }
   .s-hero .brand-name { font-size: 1.35rem; }
@@ -348,6 +314,7 @@
   .s-two { display: grid; gap: 40px; grid-template-columns: 1fr; }
   @media (min-width: 820px) { .s-two { grid-template-columns: 1fr 1fr; gap: 40px; } }
   .s-two .s-item { grid-column: auto; }
+  .s-two .s-item:only-child { grid-column: 1 / -1; max-width: 640px; margin-inline: auto; }
   footer ul + h4 { margin-top: 24px; }
   .s-two .s-pic img { aspect-ratio: 1400 / 630; object-fit: cover; }
   /* ---- all functions ---- */
@@ -366,19 +333,19 @@
     <a class="mark" href="/">Drive <b>Studio</b></a>
     <nav aria-label="Main">
       <a href="/">Начало</a>
-      <a href="#dashcam">Drive Dashcam</a>
+      <a href="/vsichki-funkcii/#dashcam">Drive Dashcam</a>
       <details class="lang-menu">
         <summary aria-label="Language: Български"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt=""><span>Български</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul>
-          <li><a href="/" hreflang="bg" lang="bg" aria-current="true"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt="">Български</a></li>
-          <li><a href="/en/" hreflang="en" lang="en"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt="">English</a></li>
-          <li><a href="/el/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
-          <li><a href="/it/" hreflang="it" lang="it"><img class="flag" src="/img/flag-it.svg" width="18" height="12" alt="">Italiano</a></li>
-          <li><a href="/ro/" hreflang="ro" lang="ro"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
-          <li><a href="/sr/" hreflang="sr" lang="sr"><img class="flag" src="/img/flag-rs.svg" width="18" height="12" alt="">Srpski</a></li>
-          <li><a href="/tr/" hreflang="tr" lang="tr"><img class="flag" src="/img/flag-tr.svg" width="18" height="12" alt="">Türkçe</a></li>
-          <li><a href="/ru/" hreflang="ru" lang="ru"><img class="flag" src="/img/flag-ru.svg" width="18" height="12" alt="">Русский</a></li>
-          <li><a href="/uk/" hreflang="uk" lang="uk"><img class="flag" src="/img/flag-ua.svg" width="18" height="12" alt="">Українська</a></li>
+          <li><a href="/vsichki-funkcii/" hreflang="bg" lang="bg" aria-current="true"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt="">Български</a></li>
+          <li><a href="/en/features/" hreflang="en" lang="en"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt="">English</a></li>
+          <li><a href="/el/features/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
+          <li><a href="/it/features/" hreflang="it" lang="it"><img class="flag" src="/img/flag-it.svg" width="18" height="12" alt="">Italiano</a></li>
+          <li><a href="/ro/features/" hreflang="ro" lang="ro"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/sr/features/" hreflang="sr" lang="sr"><img class="flag" src="/img/flag-rs.svg" width="18" height="12" alt="">Srpski</a></li>
+          <li><a href="/tr/features/" hreflang="tr" lang="tr"><img class="flag" src="/img/flag-tr.svg" width="18" height="12" alt="">Türkçe</a></li>
+          <li><a href="/ru/features/" hreflang="ru" lang="ru"><img class="flag" src="/img/flag-ru.svg" width="18" height="12" alt="">Русский</a></li>
+          <li><a href="/uk/features/" hreflang="uk" lang="uk"><img class="flag" src="/img/flag-ua.svg" width="18" height="12" alt="">Українська</a></li>
         </ul>
       </details>
     </nav>
@@ -388,29 +355,40 @@
 <main id="top">
 
   <a class="to-top" id="to-top" href="#top"><span aria-hidden="true">↑</span><span class="sr">Нагоре</span></a>
-<!-- /APP PICKER -->
 
   <!-- ============ DRIVE RADIO ============ -->
   <div class="wrap" id="radio" style="padding-top:48px;padding-bottom:48px">
     <p class="brand-name">Drive <b>Radio</b></p>
     <h1>Всички функции</h1>
-    <p class="lead">Избери какво те интересува.</p>
-    <div class="toc"><a href="#avtomatichen-start">Автоматичен старт</a><a href="#stancii">Добавяне на станции</a><a href="#pesen">Песен и обложка</a><a href="#kola">Екран за колата</a><a href="#android-auto">Android Auto</a><a href="#budilnik">Будилник</a><a href="#uidzheti">Уиджети</a><a href="#zapis">Запис на пътя</a><a href="#web">Уеб плеър</a><a href="#planove">Безплатно и Premium</a><a href="#dashcam">Drive Dashcam</a></div>
+    <p class="lead">Онлайн радио за колата, будилник, уиджети и още. Избери какво те интересува.</p>
+    <div class="toc">
+      <a href="#auto-start">Автоматичен старт</a>
+      <a href="#stations">Добавяне на станции</a>
+      <a href="#song">Песен и обложка</a>
+      <a href="#car-screen">Екран за колата</a>
+      <a href="#android-auto">Android Auto</a>
+      <a href="#alarm">Будилник с радио</a>
+      <a href="#widgets">Уиджети</a>
+      <a href="#recording">Запис на пътя</a>
+      <a href="#web">Уеб плеър</a>
+      <a href="#plans">Безплатно и Premium</a>
+      <a href="#dashcam">Drive Dashcam</a>
+    </div>
   </div>
 
   <section class="divider" id="video" >
     <div class="wrap real-car">
       <div>
         <h2>
-          <span data-l="bg">Виж го в истинска кола</span>
+          Виж го в истинска кола
           
         </h2>
         <p class="lead">
-          <span data-l="bg">Заснето с телефон, без нищо ускорено. Оставяш телефона на таблото, палиш и радиото стартира автоматично, после и навигацията. Когато спреш и изгасиш колата, всичко спира само. Без нито едно докосване.</span>
+          Заснето с телефон, без нищо ускорено. Оставяш телефона на таблото, палиш и радиото стартира автоматично, после и навигацията. Когато спреш и изгасиш колата, всичко спира само. Без нито едно докосване.
           
         </p>
         <p class="note">
-          <a href="https://youtube.com/shorts/R5jfosoET8A" target="_blank" rel="noopener"><span data-l="bg">Гледай в YouTube ↗</span></a>
+          <a href="https://youtube.com/shorts/R5jfosoET8A" target="_blank" rel="noopener">Гледай в YouTube ↗</a>
         </p>
       </div>
       <div class="yt-wrap">
@@ -426,15 +404,15 @@
     <div class="wrap real-car">
       <div>
         <h2>
-          <span data-l="bg">Какво още има вътре</span>
+          Какво още има вътре
           
         </h2>
         <p class="lead">
-          <span data-l="bg">Обиколка на приложението за две минути: радиа от целия свят по държава и жанр, станция, добавена направо от сайта ѝ, еквалайзер, бутон към Spotify и другите платформи, видеорегистратор и записите от пътуванията.</span>
+          Обиколка на приложението за две минути: радиа от целия свят по държава и жанр, станция, добавена направо от сайта ѝ, еквалайзер, бутон към Spotify и другите платформи, видеорегистратор и записите от пътуванията.
           
         </p>
         <p class="note">
-          <a href="https://youtube.com/shorts/HaLtzakHkxw" target="_blank" rel="noopener"><span data-l="bg">Гледай в YouTube ↗</span></a>
+          <a href="https://youtube.com/shorts/HaLtzakHkxw" target="_blank" rel="noopener">Гледай в YouTube ↗</a>
         </p>
       </div>
       <div class="yt-wrap">
@@ -449,139 +427,151 @@
   <section class="divider">
     <div class="wrap">
       <h2>
-        <span data-l="bg">Твоите радиа в твоята кола</span>
+        Твоите радиа в твоята кола
         
       </h2>
       <p class="lead">
-        <span data-l="bg">Drive Radio е направено за едно нещо: да слушаш любимите си станции в колата, без да докосваш телефона. Ето как.</span>
+        Drive Radio е направено за едно нещо: да слушаш любимите си станции в колата, без да докосваш телефона. Ето как.
         
       </p>
 
       <!-- Row 1: auto-start -->
-      <div class="row" id="avtomatichen-start">
+      <div class="row" id="auto-start">
         <div class="row-text">
           <span class="k">BLUETOOTH</span>
-          <h3><span data-l="bg">Качваш се и радиото стартира автоматично</span></h3>
+          <h3>Качваш се и радиото стартира автоматично</h3>
           <p>
-            <span data-l="bg">Веднъж настройваш колата си и щом телефонът се свърже с нея по Bluetooth, Drive Radio прави това, което си избрал, и пуска последно слушаната станция. Не е нужно да отключваш телефона, да търсиш приложението или да натискаш Play.</span>
+            Веднъж настройваш колата си и щом телефонът се свърже с нея по Bluetooth, Drive Radio прави това, което си избрал, и пуска последно слушаната станция. Не е нужно да отключваш телефона, да търсиш приложението или да натискаш Play.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Работи и при заключен телефон</span></li>
-            <li><span data-l="bg">Едно устройство безплатно – кола, слушалки или колонка; повече с Premium</span></li>
-            <li><span data-l="bg">При слизане музиката спира сама</span></li>
+            <li>Работи и при заключен телефон</li>
+            <li>Едно устройство безплатно – кола, слушалки или колонка; повече с Premium</li>
+            <li>При слизане музиката спира сама</li>
           </ul>
+          <a class="try-link" href="/radio-v-kolata/">Как се настройва →</a>
         </div>
         <div class="row-media">
-          <div class="shot"><img src="/img/new-cover.jpg" width="1800" height="810" loading="lazy" alt="Drive Radio с новия облик"></div>
+          <div class="shot"><img src="/img/new-cover.jpg" width="1800" height="810" loading="lazy" alt="Drive Radio с голяма обложка на песента, часовник и големи бутони"></div>
         </div>
       </div>
 
       <!-- Row 2: add stations -->
-      <div class="row flip" id="stancii">
+      <div class="row flip" id="stations">
         <div class="row-text">
           <span class="k">STREAM</span>
-          <h3><span data-l="bg">Добавяш своите станции, както ти е удобно</span></h3>
+          <h3>Добавяш своите станции, както ти е удобно</h3>
           <p>
-            <span data-l="bg">Търсиш радио по име в каталог с хиляди станции от цял свят и филтрираш по държава. Ако станцията я няма, отваряш сайта ѝ във вградения браузър и натискаш Play: потокът се улавя автоматично. Можеш да поставиш и адреса на потока или цял списък наведнъж.</span>
+            Търсиш радио по име в каталог с хиляди станции от цял свят и филтрираш по държава. Ако станцията я няма, отваряш сайта ѝ във вградения браузър и натискаш Play: потокът се улавя автоматично. Можеш да поставиш и адреса на потока или цял списък наведнъж.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Без ограничение на любимите</span></li>
-            <li><span data-l="bg">Подреждаш ги, както искаш</span></li>
-            <li><span data-l="bg">Списък с адреси или M3U файл</span></li>
+            <li>Без ограничение на любимите</li>
+            <li>Подреждаш ги, както искаш</li>
+            <li>Списък с адреси или M3U файл</li>
           </ul>
         </div>
         <div class="row-media phones-2">
-          <div class="shot"><img data-l="bg" src="/img/phone-search.jpg" width="600" height="1278" loading="lazy" alt="Searching radio stations by name and country"></div>
-          <div class="shot"><img data-l="bg" src="/img/phone-caught.jpg" width="600" height="1278" loading="lazy" alt="Сайтът на радиото в Drive Radio: потокът е намерен, бутони Добави и Добави и пусни"></div>
+          <div class="shot"><img src="/img/phone-search.jpg" width="600" height="1278" loading="lazy" alt="Searching radio stations by name and country"></div>
+          <div class="shot"><img src="/img/phone-caught.jpg" width="600" height="1278" loading="lazy" alt="Сайтът на радиото в Drive Radio: потокът е намерен, бутони Добави и Добави и пусни"></div>
         </div>
       </div>
 
       <!-- Row 3: song and cover -->
-      <div class="row" id="pesen">
+      <div class="row" id="song">
         <div class="row-text">
           <span class="k">NOW PLAYING</span>
-          <h3><span data-l="bg">Знаеш какво звучи и го намираш с едно докосване</span></h3>
+          <h3>Знаеш какво звучи и го намираш с едно докосване</h3>
           <p>
-            <span data-l="bg">Под станцията виждаш изпълнителя, песента и обложката. Хареса ли ти, докосваш бутона и песента се отваря в любимата ти музикална платформа, където можеш да продължиш да я слушаш. Не успя да я видиш? Drive Radio помни всяка песен, която си слушал. Докосваш малкия часовник пред името на станцията и я намираш в историята.</span>
+            Под станцията виждаш изпълнителя, песента и обложката. Хареса ли ти, докосваш бутона и песента се отваря в любимата ти музикална платформа, където можеш да продължиш да я слушаш. Не успя да я видиш? Drive Radio помни всяка песен, която си слушал. Докосваш малкия часовник пред името на станцията и я намираш в историята.
             
           </p>
           <ul class="ticks">
             <li>Spotify, YouTube Music, YouTube, Apple Music, Deezer, Tidal</li>
-            <li><span data-l="bg">Избираш платформата веднъж в настройките</span></li>
-            <li><span data-l="bg">История: последните 3 песни безплатно, цялата история с търсене – с Premium</span></li>
+            <li>Избираш платформата веднъж в настройките</li>
+            <li>История: последните 3 песни безплатно, цялата история с търсене – с Premium</li>
           </ul>
         </div>
         <div class="row-media phones-2">
-          <div class="shot"><img src="/img/new-portrait.jpg" width="700" height="1556" loading="lazy" alt="Drive Radio с новия облик"></div>
-          <div class="shot"><img data-l="bg" src="/img/phone-platforms.jpg" width="600" height="1278" loading="lazy" alt="Choosing the music platform for the song button"></div>
+          <div class="shot"><img src="/img/new-portrait.jpg" width="700" height="1556" loading="lazy" alt="Плеърът: песен, обложка и списъкът с любими станции"></div>
+          <div class="shot"><img src="/img/phone-platforms.jpg" width="600" height="1278" loading="lazy" alt="Choosing the music platform for the song button"></div>
         </div>
       </div>
 
       <!-- Row 4: Car Mode -->
-      <div class="row flip" id="kola">
+      <div class="row flip" id="car-screen">
         <div class="row-text">
           <span class="k">CAR MODE</span>
-          <h3><span data-l="bg">Екран, направен за колата</span></h3>
+          <h3>Екран, направен за колата</h3>
           <p>
-            <span data-l="bg">Сложиш ли телефона хоризонтално на стойката, Drive Radio показва голям часовник, температурата навън и големи бутони, които се натискат лесно в движение. Любимите станции са до плеъра, а с Premium, докато си свързан с колата, имаш и бързи бутони за навигация, музика и телефон.</span>
+            Сложиш ли телефона хоризонтално на стойката, Drive Radio показва голям часовник, температурата навън и големи бутони, които се натискат лесно в движение. Любимите станции са до плеъра, а с Premium, докато си свързан с колата, имаш и бързи бутони за навигация, музика и телефон.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Станциите се сменят и от бутоните на волана</span></li>
-            <li><span data-l="bg">Голямата обложка се показва и на легнал, и на изправен телефон</span></li>
+            <li>Станциите се сменят и от бутоните на волана</li>
+            <li>Голямата обложка се показва и на легнал, и на изправен телефон</li>
           </ul>
         </div>
         <div class="row-media stack">
-          <div class="shot"><img src="/img/new-list.jpg" width="1800" height="810" loading="lazy" alt="Drive Radio с новия облик"></div>
+          <div class="shot"><img src="/img/new-list.jpg" width="1800" height="810" loading="lazy" alt="Обложката на песента и любимите радиостанции една до друга"></div>
         </div>
       </div>
-
       
       <div class="row" id="android-auto">
         <div class="row-text">
           <span class="k">ANDROID AUTO</span>
-          <h3>На екрана на колата</h3>
+          <h3>Онлайн радио с Android Auto</h3>
           <p>Ако колата ти има Android Auto, Drive Radio е на нейния екран, до навигацията. Виждаш песента и обложката и сменяш станциите от екрана или от волана.</p>
-          <ul class="ticks"><li>Безплатно</li><li>Любимите станции са и на екрана на колата</li></ul>
+          <ul class="ticks">
+            <li>Безплатно</li>
+            <li>Любимите станции са и на екрана на колата</li>
+          </ul>
+          <a class="try-link" href="/android-auto-radio/">Повече за Android Auto →</a>
         </div>
-        <div class="row-media"><div class="shot"><img src="/img/android-auto-ford.jpg" width="1600" height="970" loading="lazy" alt="Drive Radio в Android Auto до Waze"></div></div>
+        <div class="row-media"><div class="shot"><img src="/img/android-auto-ford.jpg" width="1600" height="970" loading="lazy" alt="Drive Radio в Android Auto на екрана на колата, до навигацията"></div></div>
       </div>
 
-      <div class="row flip" id="budilnik">
+      <div class="row flip" id="alarm">
         <div class="row-text">
-          <span class="k">БУДИЛНИК · PREMIUM</span>
+          <span class="k">ALARM · PREMIUM</span>
           <h3>Събуждаш се с любимата си станция</h3>
           <p>Избираш час, дни и станция и сутринта те буди радиото, като звукът се усилва плавно. Ако няма интернет, звъни мелодията на телефона.</p>
-          <ul class="ticks"><li>Няколко будилника: за всеки ден или еднократно</li><li>„Още 10 минути“ с едно докосване</li><li>Имаш еднократен будилник? Приложението предлага да прескочи обичайния</li></ul>
+          <ul class="ticks">
+            <li>Няколко будилника: за всеки ден или еднократно</li>
+            <li>Още 10 минути с едно докосване</li>
+            <li>Имаш еднократен будилник? Приложението предлага да прескочи обичайния</li>
+          </ul>
         </div>
-        <div class="row-media one-phone"><div class="shot"><img src="/img/new-alarm-phone.jpg" width="700" height="1556" loading="lazy" alt="Будилникът звъни: час, станция и бутони Още 10 минути и Стоп"></div></div>
+        <div class="row-media one-phone"><div class="shot"><img src="/img/new-alarm-phone.jpg" width="700" height="1556" loading="lazy" alt="Радио будилникът звъни с любимата станция"></div></div>
       </div>
 
-      <div class="row" id="uidzheti">
+      <div class="row" id="widgets">
         <div class="row-text">
-          <span class="k">УИДЖЕТИ · PREMIUM</span>
+          <span class="k">WIDGETS · PREMIUM</span>
           <h3>Радиото на началния екран</h3>
           <p>Пускаш, спираш и сменяш станцията от началния екран, без да отваряш приложението.</p>
-          <ul class="ticks"><li>Три размера и пет скина</li><li>Любимите станции са направо в уиджета</li><li>Виждаш песента и обложката</li></ul>
+          <ul class="ticks">
+            <li>Три размера и пет скина</li>
+            <li>Любимите станции са направо в уиджета</li>
+            <li>Виждаш песента и обложката</li>
+          </ul>
         </div>
-        <div class="row-media"><div class="shot"><img src="/img/new-widgets.jpg" width="1200" height="900" loading="lazy" alt="Трите размера на уиджета"></div></div>
+        <div class="row-media"><div class="shot"><img src="/img/new-widgets.jpg" width="1200" height="900" loading="lazy" alt="Уиджетите на Drive Radio за началния екран в три размера"></div></div>
       </div>
 
-      <!-- Row 5: trip + floating control over navigation -->
-      <div class="row flip" id="zapis">
+      <!-- Row 5: trip recording + floating control over navigation -->
+      <div class="row flip" id="recording">
         <div class="row-text">
           <span class="k">RECORDING · PREMIUM</span>
-          <h3><span data-l="bg">Слушаш и записваш пътя</span></h3>
+          <h3>Слушаш и записваш пътя</h3>
           <p>
-            <span data-l="bg">Drive Radio може да записва пътя с камерата на телефона, докато свири радиото. Отвориш ли навигацията, над картата остават малкият бутон с песента и броячът REC. Управляваш музиката, без да излизаш от картата, а двете можеш да преместиш с пръст където ти е удобно, за да не закриват пътя.</span>
+            Drive Radio може да записва пътя с камерата на телефона, докато свири радиото. Отвориш ли навигацията, над картата остават малкият бутон с песента и броячът REC. Управляваш музиката, без да излизаш от картата, а двете можеш да преместиш с пръст където ти е удобно, за да не закриват пътя.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Пауза и следваща станция от плаващия бутон</span></li>
-            <li><span data-l="bg">Записът може да стартира автоматично, щом телефонът се свърже с колата</span></li>
-            <li><span data-l="bg">При силен удар клипът се запазва сам</span></li>
+            <li>Пауза и следваща станция от плаващия бутон</li>
+            <li>Записът може да стартира автоматично, щом телефонът се свърже с колата</li>
+            <li>При силен удар клипът се запазва сам</li>
           </ul>
         </div>
         <div class="row-media stack">
@@ -597,30 +587,30 @@
       <div class="web-band" id="web">
         <div>
           <span class="k">WEB PLAYER</span>
-          <h3><span data-l="bg">Слушай и на компютъра, телевизора и iPhone</span></h3>
+          <h3>Слушай и на компютъра, телевизора и iPhone</h3>
           <p>
-            <span data-l="bg">На работа или вкъщи отваряш уеб плеъра в браузъра и слушаш същите станции. Търсиш по име, държава или стил, или поставяш адреса на потока. Работи на компютър, на телевизора през браузъра му и на телефон, включително iPhone, с бутони и на заключения екран.</span>
+            На работа или вкъщи отваряш уеб плеъра в браузъра и слушаш същите станции. Търсиш по име, държава или стил, или поставяш адреса на потока. Работи на компютър, на телевизора през браузъра му и на телефон, включително iPhone, с бутони и на заключения екран.
             
           </p>
-          <a class="btn btn-primary" href="https://player.driveradio.app/?lang=bg"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#ff8c1a"/></svg><span data-l="bg">Пробвай уеб плеъра</span></a>
-          <p class="try-note"><span data-l="bg">Безплатно е – влизаш с Google или с имейл и слушаш.</span></p>
+          <a class="btn btn-primary" href="https://player.driveradio.app/?lang=bg"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#ff8c1a"/></svg>Пробвай уеб плеъра</a>
+          <p class="try-note">Безплатно е – влизаш с Google или с имейл и слушаш.</p>
         </div>
         <ul class="ticks">
-          <li><span data-l="bg">Слушането е безплатно, а любимите се пазят в браузъра</span></li>
-          <li><span data-l="bg">С Premium списъкът е общ с телефона: добавиш станция на едното място и тя се появява и на другото</span></li>
-          <li><span data-l="bg">Виждаш песента и обложката, а с Premium и историята на слушаните песни</span></li>
-          <li><span data-l="bg">Влизаш със същия профил като в приложението</span></li>
+          <li>Слушането е безплатно, а любимите се пазят в браузъра</li>
+          <li>С Premium списъкът е общ с телефона: добавиш станция на едното място и тя се появява и на другото</li>
+          <li>Виждаш песента и обложката, а с Premium и историята на слушаните песни</li>
+          <li>Влизаш със същия профил като в приложението</li>
         </ul>
       </div>
       <div class="web-media">
         <div class="web-media-main">
           <div class="shot">
-            <img data-l="bg" src="/img/web-player-bg.webp" width="1400" height="630" loading="lazy" alt="Уеб плеърът на Drive Radio в браузъра: станцията, песента и любимите">
+            <img src="/img/web-player-bg.webp" width="1400" height="630" loading="lazy" alt="Уеб плеърът на Drive Radio в браузъра: станцията, песента и любимите">
             
           </div>
           <figure class="tv">
             <div class="shot"><video src="/img/web-player-tv.mp4" poster="/img/web-player-tv.webp" width="1280" height="720" autoplay muted loop playsinline preload="none" aria-label="Drive Radio web player on a TV"></video></div>
-            <figcaption class="shot-cap"><span data-l="bg">На телевизора – през браузъра му. Станциите сменяш с бутоните за канали на дистанционното, без мишка.</span></figcaption>
+            <figcaption class="shot-cap">На телевизора – през браузъра му. Станциите сменяш с бутоните за канали на дистанционното, без мишка.</figcaption>
           </figure>
         </div>
         <figure class="web-media-phone">
@@ -630,7 +620,7 @@
               <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
             </button>
           </div>
-          <figcaption class="shot-cap"><span data-l="bg">iPhone + Apple Watch: не е в App Store – отваряш го в Safari</span></figcaption>
+          <figcaption class="shot-cap">iPhone + Apple Watch: не е в App Store – отваряш го в Safari</figcaption>
         </figure>
       </div>
 
@@ -638,56 +628,56 @@
       <div class="features extras">
         <div class="feature">
           <span class="k">SLEEP · EQ</span>
-          <h3><span data-l="bg">Таймер и еквалайзер</span></h3>
-          <p><span data-l="bg">Таймер за сън и еквалайзер с готови настройки за звука.</span></p>
+          <h3>Таймер и еквалайзер</h3>
+          <p>Таймер за сън и еквалайзер с готови настройки за звука.</p>
         </div>
         <div class="feature">
           <span class="k">PREMIUM</span>
-          <h3><span data-l="bg">История и синхронизация</span></h3>
-          <p><span data-l="bg">Цялата история на чутите песни и любимите на всичките ти устройства и в уеб плеъра.</span></p>
-          <a class="try-link" href="https://player.driveradio.app/?lang=bg"><span data-l="bg">Пробвай уеб плеъра →</span></a>
+          <h3>История и синхронизация</h3>
+          <p>Цялата история на чутите песни и любимите на всичките ти устройства и в уеб плеъра.</p>
+          <a class="try-link" href="https://player.driveradio.app/?lang=bg">Пробвай уеб плеъра →</a>
         </div>
         <div class="feature">
           <span class="k">9 LANGUAGES</span>
-          <h3><span data-l="bg">На твоя език</span></h3>
-          <p><span data-l="bg">Български, английски, гръцки, румънски, сръбски, италиански, турски, руски и украински.</span></p>
+          <h3>На твоя език</h3>
+          <p>Български, английски, гръцки, румънски, сръбски, италиански, турски, руски и украински.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="divider" id="planove">
+  <section class="divider" id="plans">
     <div class="wrap">
       <h2>
-        <span data-l="bg">Безплатно и Premium</span>
+        Безплатно и Premium
         
       </h2>
       <p class="lead">
-        <span data-l="bg">Слушането никога не е платено. Premium е за тези, които искат колата да прави още повече сама.</span>
+        Слушането никога не е платено. Premium е за тези, които искат колата да прави още повече сама.
         
       </p>
       <div class="plans">
         <div class="plan">
-          <h3><span class="brand-inline">Drive <b>Radio</b></span> <span class="tag"><span data-l="bg">Безплатно</span></span></h3>
+          <h3><span class="brand-inline">Drive <b>Radio</b></span> <span class="tag">Безплатно</span></h3>
           <ul>
-            <li><span data-l="bg">Твоите станции, без ограничение</span></li>
-            <li><span data-l="bg">Автоматичен старт с едно Bluetooth устройство</span></li>
-            <li><span data-l="bg">Песен, обложка и бутони за Spotify, YouTube и други</span></li>
-            <li><span data-l="bg">Car Mode, Android Auto и бутони на волана</span></li>
-            <li><span data-l="bg">Таймер за сън и еквалайзер</span></li>
-            <li><span data-l="bg">История на песните – виждаш последните 3, които си слушал</span></li>
+            <li>Твоите станции, без ограничение</li>
+            <li>Автоматичен старт с едно Bluetooth устройство</li>
+            <li>Песен, обложка и бутони за Spotify, YouTube и други</li>
+            <li>Car Mode, Android Auto и бутони на волана</li>
+            <li>Таймер за сън и еквалайзер</li>
+            <li>История на песните – виждаш последните 3, които си слушал</li>
           </ul>
         </div>
         <div class="plan premium">
-          <h3><span class="brand-inline">Drive <b>Radio</b></span> <span class="tag">Premium</span></h3>
+          <h3><span class="brand-inline">Drive <b>Radio</b></span> <span class="tag" lang="en">Premium</span></h3>
           <ul>
-            <li><span data-l="bg">Повече от едно Bluetooth устройство</span></li>
-            <li><span data-l="bg">Навигацията се отваря сама при качване</span></li>
-            <li><span data-l="bg">Плаващ контрол над навигацията</span></li>
-            <li><span data-l="bg">Записване на пътя с видео</span></li>
-            <li><span data-l="bg">Любимите на всички устройства и в уеб плеъра</span></li>
-            <li><span data-l="bg">Цялата история на песните, които си слушал, с търсене</span></li>
-            <li><span data-l="bg">Собствени настройки на еквалайзера</span></li>
+            <li>Повече от едно Bluetooth устройство</li>
+            <li>Навигацията се отваря сама при качване</li>
+            <li>Плаващ контрол над навигацията</li>
+            <li>Записване на пътя с видео</li>
+            <li>Любимите на всички устройства и в уеб плеъра</li>
+            <li>Цялата история на песните, които си слушал, с търсене</li>
+            <li>Собствени настройки на еквалайзера</li>
             <li>Будилник с радио</li>
             <li>Уиджети за началния екран</li>
           </ul>
@@ -702,24 +692,24 @@
   <section class="dashcam" id="dashcam">
     <div class="wrap">
       <div class="dash-intro">
-        <span class="soon"><span data-l="bg">Ново в Google Play</span></span>
+        <span class="soon">Ново в Google Play</span>
         <p class="brand-name">Drive <b>Dashcam</b></p>
         <h2>
-          <span data-l="bg">Видеорегистратор в телефона</span>
+          Видеорегистратор в телефона
           
         </h2>
         <p class="lead">
-          <span data-l="bg">Видеорегистратор, който стартира автоматично, щом се качиш в колата. Без реклами, а видеото остава на телефона ти.</span>
+          Видеорегистратор, който стартира автоматично, щом се качиш в колата. Без реклами, а видеото остава на телефона ти.
           
         </p>
         <div class="actions">
-          <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_bg">
-            <img data-l="bg" src="/img/gplay-bg.png" width="646" height="192" alt="Изтеглете Drive Dashcam от Google Play">
+          <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dfeatures_bg">
+            <img src="/img/gplay-bg.png" width="646" height="192" alt="Изтеглете Drive Dashcam от Google Play">
             
           </a>
         </div>
         <p class="dash-guides">
-          <span data-l="bg">Как работи: <a href="/videoregistrator-v-telefona/">стартира автоматично в колата</a> · <a href="/videoregistrator-s-gps/">всяко пътуване на картата</a></span>
+          Как работи: <a href="/videoregistrator-v-telefona/">стартира автоматично в колата</a> · <a href="/videoregistrator-s-gps/">всяко пътуване на картата</a>
           
         </p>
       </div>
@@ -728,15 +718,15 @@
       <div class="row">
         <div class="row-text">
           <span class="k">RECORDING</span>
-          <h3><span data-l="bg">Всичко важно е върху видеото</span></h3>
+          <h3>Всичко важно е върху видеото</h3>
           <p>
-            <span data-l="bg">Телефонът става видеорегистратор, който записва пътя на кратки клипове. Върху всеки кадър се виждат скоростта, датата, часът, координатите и улицата. Когато мястото свърши, най-старите клипове се изтриват сами, а колко място да заемат записите избираш ти. Ако телефонът започне да се затопля, качеството се намалява само, за да продължи записът.</span>
+            Телефонът става видеорегистратор, който записва пътя на кратки клипове. Върху всеки кадър се виждат скоростта, датата, часът, координатите и улицата. Когато мястото свърши, най-старите клипове се изтриват сами, а колко място да заемат записите избираш ти. Ако телефонът започне да се затопля, качеството се намалява само, за да продължи записът.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Хоризонтално или вертикално – екранът се завърта с телефона</span></li>
-            <li><span data-l="bg">Бърза снимка и изключване на микрофона с едно докосване</span></li>
-            <li><span data-l="bg">Пауза, когато колата стои дълго, и продължава, щом потеглиш</span></li>
+            <li>Хоризонтално или вертикално – екранът се завърта с телефона</li>
+            <li>Бърза снимка и изключване на микрофона с едно докосване</li>
+            <li>Пауза, когато колата стои дълго, и продължава, щом потеглиш</li>
           </ul>
         </div>
         <div class="row-media stack">
@@ -750,24 +740,24 @@
       <div class="row flip">
         <div class="row-text">
           <span class="k">BLUETOOTH</span>
-          <h3><span data-l="bg">Качваш се и записът стартира</span></h3>
+          <h3>Качваш се и записът стартира</h3>
           <p>
-            <span data-l="bg">Избираш колата веднъж от списъка с Bluetooth устройства. Щом телефонът се свърже с нея, записът започва, а когато слезеш, изчаква 5, 15 или 30 секунди и спира. Кратко прекъсване на Bluetooth не спира записа. С Premium при свързване се отварят и навигацията, и музиката – ти избираш кое приложение е на екрана и кое остава във фона.</span>
+            Избираш колата веднъж от списъка с Bluetooth устройства. Щом телефонът се свърже с нея, записът започва, а когато слезеш, изчаква 5, 15 или 30 секунди и спира. Кратко прекъсване на Bluetooth не спира записа. С Premium при свързване се отварят и навигацията, и музиката – ти избираш кое приложение е на екрана и кое остава във фона.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Сила на звука по твой избор при свързване (Premium)</span></li>
-            <li><span data-l="bg">Екранът не гасне, докато си свързан с колата (Premium)</span></li>
-            <li><span data-l="bg">При слизане музиката спира и приложенията се затварят</span></li>
+            <li>Сила на звука по твой избор при свързване (Premium)</li>
+            <li>Екранът не гасне, докато си свързан с колата (Premium)</li>
+            <li>При слизане музиката спира и приложенията се затварят</li>
           </ul>
         </div>
         <div class="row-media phones-2">
           <div class="shot">
-            <img data-l="bg" src="/img/dash-auto-bg.jpg" width="600" height="1278" loading="lazy" alt="Настройки на колата: запис, навигация на екрана, музика във фона">
+            <img src="/img/dash-auto-bg.jpg" width="600" height="1278" loading="lazy" alt="Настройки на колата: запис, навигация на екрана, музика във фона">
             
           </div>
           <div class="shot">
-            <img data-l="bg" src="/img/dash-extras-bg.jpg" width="600" height="1278" loading="lazy" alt="Сила на звука, буден екран и действия при слизане">
+            <img src="/img/dash-extras-bg.jpg" width="600" height="1278" loading="lazy" alt="Сила на звука, буден екран и действия при слизане">
             
           </div>
         </div>
@@ -777,15 +767,15 @@
       <div class="row">
         <div class="row-text">
           <span class="k">PROTECTION</span>
-          <h3><span data-l="bg">Важният клип остава</span></h3>
+          <h3>Важният клип остава</h3>
           <p>
-            <span data-l="bg">При силен удар клипът се запазва сам, заедно със следващия, за да не се изгуби нищо от случилото се. Ако видиш нещо, което искаш да пазиш, докосваш щита и клипът е защитен. Защитените клипове не се изтриват при презаписване – само ти можеш да ги махнеш.</span>
+            При силен удар клипът се запазва сам, заедно със следващия, за да не се изгуби нищо от случилото се. Ако видиш нещо, което искаш да пазиш, докосваш щита и клипът е защитен. Защитените клипове не се изтриват при презаписване – само ти можеш да ги махнеш.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Чувствителност на удара: ниска, средна или висока</span></li>
-            <li><span data-l="bg">Кратка вибрация, когато клипът е защитен</span></li>
-            <li><span data-l="bg">Защитените клипове са отбелязани в записите</span></li>
+            <li>Чувствителност на удара: ниска, средна или висока</li>
+            <li>Кратка вибрация, когато клипът е защитен</li>
+            <li>Защитените клипове са отбелязани в записите</li>
           </ul>
         </div>
         <div class="row-media single-phone">
@@ -797,25 +787,25 @@
       <div class="row flip">
         <div class="row-text">
           <span class="k">NAVIGATION</span>
-          <h3><span data-l="bg">Записва, докато ползваш навигация</span></h3>
+          <h3>Записва, докато ползваш навигация</h3>
           <p>
-            <span data-l="bg">Отвориш ли Waze или Google Maps, записът продължава. Ти избираш как да виждаш, че тече: малък брояч REC над навигацията, малко прозорче с картината или камерата да остане на екрана. С Drive Radio управляваш музиката от плаващия ѝ бутон, без да напускаш записа.</span>
+            Отвориш ли Waze или Google Maps, записът продължава. Ти избираш как да виждаш, че тече: малък брояч REC над навигацията, малко прозорче с картината или камерата да остане на екрана. С Drive Radio управляваш музиката от плаващия ѝ бутон, без да напускаш записа.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Брояч над всичко или прозорче – по твой избор</span></li>
-            <li><span data-l="bg">Работи с Drive Radio, Spotify и други плейъри</span></li>
-            <li><span data-l="bg">Видеото остава на телефона – нищо не се качва</span></li>
+            <li>Брояч над всичко или прозорче – по твой избор</li>
+            <li>Работи с Drive Radio, Spotify и други плейъри</li>
+            <li>Видеото остава на телефона – нищо не се качва</li>
           </ul>
         </div>
         <div class="row-media stack">
           <figure>
             <div class="shot"><img src="/img/nav-pip.jpg" width="1600" height="800" loading="lazy" alt="Waze on full screen with the Drive Dashcam recording in a small window in the corner"></div>
-            <figcaption><span data-l="bg">Малко прозорче – виждаш пътя, докато навигацията е на целия екран.</span></figcaption>
+            <figcaption>Малко прозорче – виждаш пътя, докато навигацията е на целия екран.</figcaption>
           </figure>
           <figure>
             <div class="shot"><img src="/img/nav-counter.jpg" width="1200" height="496" loading="lazy" alt="Waze map with a small Drive Dashcam REC counter floating on top"></div>
-            <figcaption><span data-l="bg">Малък брояч REC – навигацията остава цялата, а ти знаеш, че записът тече.</span></figcaption>
+            <figcaption>Малък брояч REC – навигацията остава цялата, а ти знаеш, че записът тече.</figcaption>
           </figure>
         </div>
       </div>
@@ -824,15 +814,15 @@
       <div class="row">
         <div class="row-text">
           <span class="k">TRIPS</span>
-          <h3><span data-l="bg">Всяко пътуване на картата</span></h3>
+          <h3>Всяко пътуване на картата</h3>
           <p>
-            <span data-l="bg">Клиповете се подреждат по пътувания – с разстояние, средна и максимална скорост. Маршрутът е на картата, оцветен по скорост, а отдолу има графика. Докосваш място от пътя и клипът стартира точно от тази секунда, а цялото пътуване върви като едно видео.</span>
+            Клиповете се подреждат по пътувания – с разстояние, средна и максимална скорост. Маршрутът е на картата, оцветен по скорост, а отдолу има графика. Докосваш място от пътя и клипът стартира точно от тази секунда, а цялото пътуване върви като едно видео.
             
           </p>
           <ul class="ticks">
-            <li><span data-l="bg">Споделяш клип или го запазваш в галерията</span></li>
-            <li><span data-l="bg">Изрязваш само важните секунди (Premium)</span></li>
-            <li><span data-l="bg">Дневник на пробега за Excel и маршрут за Google Earth и Strava (Premium)</span></li>
+            <li>Споделяш клип или го запазваш в галерията</li>
+            <li>Изрязваш само важните секунди (Premium)</li>
+            <li>Дневник на пробега за Excel и маршрут за Google Earth и Strava (Premium)</li>
           </ul>
         </div>
         <div class="row-media single-phone">
@@ -841,29 +831,29 @@
       </div>
 
       <h3 class="plans-head">
-        <span data-l="bg">Записът и защитата са безплатни. Premium прави колата още по-самостоятелна.</span>
+        Записът и защитата са безплатни. Premium прави колата още по-самостоятелна.
         
       </h3>
       <div class="plans">
         <div class="plan">
-          <h3><span class="brand-inline">Drive <b>Dashcam</b></span> <span class="tag"><span data-l="bg">Безплатно</span></span></h3>
+          <h3><span class="brand-inline">Drive <b>Dashcam</b></span> <span class="tag">Безплатно</span></h3>
           <ul>
-            <li><span data-l="bg">Стартира автоматично – при свързване с колата по Bluetooth записът започва, при слизане спира.</span></li>
-            <li><span data-l="bg">Пази важното – при удар или с едно докосване клипът се запазва и не се изтрива.</span></li>
-            <li><span data-l="bg">Скорост, час и място върху видеото.</span></li>
-            <li><span data-l="bg">Всяко пътуване на картата – докоснеш място и клипът стартира оттам.</span></li>
-            <li><span data-l="bg">Не ти пречи – докато ползваш навигация, записва в малко прозорче или като малък брояч.</span></li>
-            <li><span data-l="bg">Записва непрекъснато – най-старите клипове се изтриват сами, когато мястото свърши.</span></li>
+            <li>Стартира автоматично – при свързване с колата по Bluetooth записът започва, при слизане спира.</li>
+            <li>Пази важното – при удар или с едно докосване клипът се запазва и не се изтрива.</li>
+            <li>Скорост, час и място върху видеото.</li>
+            <li>Всяко пътуване на картата – докоснеш място и клипът стартира оттам.</li>
+            <li>Не ти пречи – докато ползваш навигация, записва в малко прозорче или като малък брояч.</li>
+            <li>Записва непрекъснато – най-старите клипове се изтриват сами, когато мястото свърши.</li>
           </ul>
         </div>
         <div class="plan premium">
-          <h3><span class="brand-inline">Drive <b>Dashcam</b></span> <span class="tag">Premium</span></h3>
+          <h3><span class="brand-inline">Drive <b>Dashcam</b></span> <span class="tag" lang="en">Premium</span></h3>
           <ul>
-            <li><span data-l="bg">Отваря сам музиката и навигацията при свързване, със сила на звука</span></li>
-            <li><span data-l="bg">Повече от една кола</span></li>
-            <li><span data-l="bg">Изрязваш и споделяш само важните секунди</span></li>
-            <li><span data-l="bg">Дневник на пробега с износ за Excel и маршрут за Google Earth и Strava</span></li>
-            <li><span data-l="bg">Свой надпис върху видеото, например номера на колата</span></li>
+            <li>Отваря сам музиката и навигацията при свързване, със сила на звука</li>
+            <li>Повече от една кола</li>
+            <li>Изрязваш и споделяш само важните секунди</li>
+            <li>Дневник на пробега с износ за Excel и маршрут за Google Earth и Strava</li>
+            <li>Свой надпис върху видеото, например номера на колата</li>
           </ul>
         </div>
       </div>
@@ -877,40 +867,38 @@
     <div>
       <a class="mark" href="/">Drive <b>Studio</b></a>
       <p>
-        <span data-l="bg">Приложения за колата, които стартират автоматично и не ти пречат.</span>
+        Приложения за колата, които стартират автоматично и не ти пречат.
         
       </p>
       <p><a href="mailto:info.driveradio@gmail.com">info.driveradio@gmail.com</a></p>
     </div>
     <div>
-      <h4 class="brand-inline">Drive <b>Radio</b></h4>
+      <h4 lang="en" class="brand-inline">Drive <b>Radio</b></h4>
       <ul>
-        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_bg">Google Play</a></li>
-        <li><a href="https://player.driveradio.app/?lang=bg"><span data-l="bg">Уеб плеър</span></a></li>
-        <li><a href="https://player.driveradio.app/privacy-policy.html"><span data-l="bg">Поверителност</span></a></li>
-        <li><a href="https://player.driveradio.app/terms.html"><span data-l="bg">Условия</span></a></li>
-        <li><a href="https://player.driveradio.app/privacy-policy.html#delete"><span data-l="bg">Изтриване на профила</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dfeatures_bg">Google Play</a></li>
+        <li><a href="/vsichki-funkcii/">Всички функции</a></li>
+        <li><a href="https://player.driveradio.app/?lang=bg">Уеб плеър</a></li>
+        <li><a href="https://player.driveradio.app/privacy-policy.html">Поверителност</a></li>
+        <li><a href="https://player.driveradio.app/terms.html">Условия</a></li>
+        <li><a href="https://player.driveradio.app/privacy-policy.html#delete">Изтриване на профила</a></li>
       </ul>
     </div>
     <div>
-      <h4 class="brand-inline dash-foot">Drive <b>Dashcam</b></h4>
+      <h4 lang="en" class="brand-inline dash-foot">Drive <b>Dashcam</b></h4>
       <ul class="dash-foot">
-        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_bg">Google Play</a></li>
-        <li><a href="https://player.driveradio.app/dashcam/privacy-policy.html"><span data-l="bg">Поверителност</span></a></li>
-        <li><a href="https://player.driveradio.app/dashcam/terms.html"><span data-l="bg">Условия</span></a></li>
-        <li><a href="https://player.driveradio.app/dashcam/delete-account.html"><span data-l="bg">Изтриване на профила</span></a></li>
-        <li data-l="bg"><a href="/videoregistrator-v-telefona/">Видеорегистратор в телефона</a></li>
-        <li data-l="bg"><a href="/videoregistrator-s-gps/">Видеорегистратор с GPS</a></li>
-        
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dfeatures_bg">Google Play</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/privacy-policy.html">Поверителност</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/terms.html">Условия</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/delete-account.html">Изтриване на профила</a></li>
+        <li><a href="/videoregistrator-v-telefona/">Видеорегистратор в телефона</a></li>
+        <li><a href="/videoregistrator-s-gps/">Видеорегистратор с GPS</a></li>
         
       </ul>
-      <h4><span data-l="bg">Полезно</span></h4>
+      <h4>Полезно</h4>
       <ul>
-        <li data-l="bg"><a href="/radio-v-kolata/">Радиото да стартира автоматично в колата</a></li>
-        <li data-l="bg"><a href="/android-auto-radio/">Интернет радио с Android Auto</a></li>
-        <li data-l="bg"><a href="/bulgarski-radia/">Български радиа онлайн в колата</a></li>
-        
-        
+        <li><a href="/radio-v-kolata/">Радиото да стартира автоматично в колата</a></li>
+        <li><a href="/android-auto-radio/">Интернет радио с Android Auto</a></li>
+        <li><a href="/bulgarski-radia/">Български радиа онлайн в колата</a></li>
         
       </ul>
       <p style="margin-top:22px">© 2026 Drive Studio</p>
@@ -918,7 +906,7 @@
   </div>
   <div class="wrap">
     <p class="rights">
-      <span data-l="bg">Имената и логата на радиостанциите принадлежат на съответните им правоносители. Drive Radio е независимо приложение и не е официално свързано с радиостанциите, освен ако не е посочено друго. За въпроси относно съдържание, права или искания за премахване: <a href="mailto:info.driveradio@gmail.com">info.driveradio@gmail.com</a></span>
+      Имената и логата на радиостанциите принадлежат на съответните им правоносители. Drive Radio е независимо приложение и не е официално свързано с радиостанциите, освен ако не е посочено друго. За въпроси относно съдържание, права или искания за премахване: <a href="mailto:info.driveradio@gmail.com">info.driveradio@gmail.com</a>
       
     </p>
   </div>
@@ -934,6 +922,7 @@
       f.title = b.getAttribute('aria-label');
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
+      var c = b.closest('.car'); if (c) c.classList.add('on');  // the video is upright
       b.replaceWith(f);
     });
   });
@@ -941,10 +930,7 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('.web-media video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
   }
-  // The Christmas gift banner disappears by itself after its deadline.
-  var gift = document.getElementById('gift-banner');
-  if (gift && Date.now() >= Date.parse(gift.getAttribute('data-until'))) gift.remove();
-  // "Back to top" appears once the visitor has scrolled past the two app cards.
+  // "Back to top" appears after some scrolling.
   var toTop = document.getElementById('to-top');
   if (toTop) {
     var showTop = function () { toTop.classList.toggle('show', window.scrollY > 900); };

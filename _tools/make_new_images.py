@@ -74,3 +74,8 @@ im = Image.open(RAW / 'iphone_cover_ava.png').convert('RGB')
 k = im.width / 900
 im = im.crop([round(v * k) for v in (38, 4, 862, 390)])
 save(im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS), 'new-hero.jpg')
+
+# Alarm for the other languages: only the clock and the station, no Bulgarian buttons
+s = stage()
+put(s, scaled('alarm_ringing.jpg', 760, (0, 560, 1220, 1380)), 220, 150, 70, 6)
+save(s, 'new-alarm-intl.jpg')

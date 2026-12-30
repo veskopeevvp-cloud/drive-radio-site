@@ -1,0 +1,35 @@
+<script>
+  // The YouTube player (youtube-nocookie) loads only when the visitor presses play,
+  // so the page stays fast and nothing from YouTube loads for people who don't watch.
+  document.querySelectorAll('.yt-facade').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&playsinline=1&rel=0';
+      f.title = b.getAttribute('aria-label');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      var c = b.closest('.car'); if (c) c.classList.add('on');  // the video is upright
+      b.replaceWith(f);
+    });
+  });
+  // The silent TV loop stays still for visitors who asked for less motion.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.web-media video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  }
+  // "Back to top" appears after some scrolling.
+  var toTop = document.getElementById('to-top');
+  if (toTop) {
+    var showTop = function () { toTop.classList.toggle('show', window.scrollY > 900); };
+    window.addEventListener('scroll', showTop, { passive: true });
+    showTop();
+  }
+  // Close the language menu on a click outside it or on Escape.
+  var menu = document.querySelector('.lang-menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+  }
+</script>
+
