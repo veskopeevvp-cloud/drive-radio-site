@@ -294,3 +294,4 @@
   .faq p { color: #c9ccd0; margin: 8px 0 0; }
   .back { text-align: center; margin: 0; padding: 8px 0 44px; }
   @media (min-width: 820px) { .f-head .f-grid { grid-template-columns: repeat(5, 1fr); gap: 32px 20px; } .f-head .f-card strong { font-size: 1.05rem; } }
+  .lang-menu ul { max-height: min(70vh, 520px); overflow-y: auto; overscroll-behavior: contain; }

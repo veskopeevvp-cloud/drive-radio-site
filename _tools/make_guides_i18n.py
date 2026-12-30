@@ -20,12 +20,15 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://driveradio.app'
 I18N = ROOT / '_tools' / 'i18n' / 'guides'
-TODAY = '2026-11-30'
+TODAY = '2026-12-30'
 
-LANGS = [('bg', 'Български'), ('en', 'English'), ('el', 'Ελληνικά'), ('it', 'Italiano'),
-         ('ro', 'Română'), ('sr', 'Srpski'), ('tr', 'Türkçe'), ('ru', 'Русский'), ('uk', 'Українська')]
+LANGS = [('bg', 'Български'), ('en', 'English'), ('de', 'Deutsch'), ('fr', 'Français'), ('es', 'Español'),
+         ('it', 'Italiano'), ('pt', 'Português'), ('nl', 'Nederlands'), ('pl', 'Polski'), ('cs', 'Čeština'),
+         ('sk', 'Slovenčina'), ('hu', 'Magyar'), ('sl', 'Slovenščina'), ('hr', 'Hrvatski'), ('sr', 'Srpski'),
+         ('mk', 'Македонски'), ('ro', 'Română'), ('el', 'Ελληνικά'), ('tr', 'Türkçe'), ('ru', 'Русский'), ('uk', 'Українська')]
 EXTRA = ['el', 'it', 'ro', 'sr', 'tr', 'ru', 'uk']
-FLAG = {'bg': 'bg', 'en': 'gb', 'el': 'gr', 'it': 'it', 'ro': 'ro', 'sr': 'rs', 'tr': 'tr', 'ru': 'ru', 'uk': 'ua'}
+FLAG = {code: code for code, _ in LANGS}
+FLAG.update(en='gb', cs='cz', sl='si', sr='rs', el='gr', uk='ua')
 
 GUIDES = [
     {'slug': 'radio-starts-automatically-in-car', 'bg': '/radio-v-kolata/', 'campaign': 'guide_autostart'},
@@ -89,6 +92,13 @@ def with_menu_and_hreflang(html, guide, code):
 keys = json.loads((I18N / '_keys.json').read_text(encoding='utf-8'))
 order = sorted(range(len(keys)), key=lambda i: -len(keys[i]))   # longest first
 
+# The radio alarm guide is written in BG and EN; the other 19 languages have the
+# short page from make_home.py at the same address.
+alarm = {'slug': 'radio-alarm-clock-app', 'bg': '/budilnik-s-radio/'}
+for code in ('bg', 'en'):
+    p = ROOT / path_of(alarm, code).strip('/') / 'index.html'
+    p.write_text(with_menu_and_hreflang(p.read_text(encoding='utf-8'), alarm, code), encoding='utf-8')
+
 for guide in GUIDES:
     en_path = ROOT / 'en' / guide['slug'] / 'index.html'
     en_html = en_path.read_text(encoding='utf-8')
@@ -97,7 +107,7 @@ for guide in GUIDES:
     # BG and EN pages: 9-language menu + full hreflang (text untouched).
     for code in ('bg', 'en'):
         p = ROOT / path_of(guide, code).strip('/') / 'index.html'
-        p.write_text(with_menu_and_hreflang(p.read_text(encoding='utf-8'), guide, code), encoding='utf-8', newline='\n')
+        p.write_text(with_menu_and_hreflang(p.read_text(encoding='utf-8'), guide, code), encoding='utf-8')
     en_html = (ROOT / 'en' / guide['slug'] / 'index.html').read_text(encoding='utf-8')
 
     for code in EXTRA:
@@ -113,6 +123,7 @@ for guide in GUIDES:
         html = html.replace('<html lang="en">', '<html lang="%s">' % ('sr-Latn' if code == 'sr' else code), 1)
         html = html.replace(SITE + '/en/' + guide['slug'] + '/', SITE + path_of(guide, code))
         html = html.replace('href="/en/"', 'href="/%s/"' % code)
+        html = html.replace('href="/en/features/"', 'href="/%s/features/"' % code)
         html = html.replace('href="/en/%s/"' % other['slug'], 'href="%s"' % path_of(other, code))
         html = html.replace('utm_campaign%3D' + guide['campaign'] + '_en', 'utm_campaign%3D' + guide['campaign'] + '_' + code)
         html = html.replace('player.driveradio.app/?lang=en', 'player.driveradio.app/?lang=' + code)
@@ -120,7 +131,7 @@ for guide in GUIDES:
         html = with_menu_and_hreflang(html, guide, code)
         out = ROOT / code / guide['slug'] / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(html, encoding='utf-8', newline='\n')
+        out.write_text(html, encoding='utf-8')
         print('wrote', out.relative_to(ROOT))
 
 # sitemap.xml: one entry per language for both guides, all with full alternates.
@@ -137,5 +148,5 @@ for g in GUIDES:
     for c, _ in LANGS:
         blocks += '  <url>\n    <loc>%s%s</loc><lastmod>%s</lastmod>\n%s  </url>\n' % (SITE, path_of(g, c), TODAY, alt)
 sitemap = sitemap.replace('</urlset>', blocks + '</urlset>')
-sitemap_path.write_text(sitemap, encoding='utf-8', newline='\n')
+sitemap_path.write_text(sitemap, encoding='utf-8')
 print('updated sitemap.xml guide entries')

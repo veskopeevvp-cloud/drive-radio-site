@@ -1,16 +1,15 @@
-# Builds the homepage and the "All features" page in all 9 languages (2026-12-30).
+# Builds the homepage and the "All features" page in all 21 languages (2026-12-30).
 #
-#   _tools/home.src.html      ->  index.html, en/index.html, el/ it/ ro/ sr/ tr/ ru/ uk/
+#   _tools/home.src.html      ->  index.html, en/index.html, de/ fr/ es/ ...
 #   _tools/pages.src.html     ->  one short page per feature
 #   _tools/features.src.html  ->  vsichki-funkcii/ (Bulgarian), <lang>/features/ (the others)
 #   shared: site.css, footer.part.html, scripts.part.html
 #
 # The sources carry every text in Bulgarian and English:
 #   <span data-l="bg">..</span><span data-l="en">..</span>   and   alt="[[bg||en]]"
-# Every built page holds ONE language only. The other seven are the English page
+# Every built page holds ONE language only. The other 19 are the English page
 # with the texts replaced from _tools/i18n/<lang>.json (key = the English text).
-# <!-- DASH --> blocks, the Drive Dashcam section and its footer are BG/EN only
-# until the Dashcam texts are translated.
+# The two Drive Dashcam guides exist in BG and EN only.
 #
 # Edit the sources (and the json files when an English text changes), then run:
 #   python3 _tools/make_home.py          (all languages)
@@ -35,11 +34,14 @@ def play(campaign, base=PLAY):
 
 
 # Menu order: Bulgarian and English first, then the app's other languages.
-LANGS = [('bg', 'Български'), ('en', 'English'), ('el', 'Ελληνικά'), ('it', 'Italiano'),
-         ('ro', 'Română'), ('sr', 'Srpski'), ('tr', 'Türkçe'), ('ru', 'Русский'), ('uk', 'Українська')]
+LANGS = [('bg', 'Български'), ('en', 'English'), ('de', 'Deutsch'), ('fr', 'Français'), ('es', 'Español'),
+         ('it', 'Italiano'), ('pt', 'Português'), ('nl', 'Nederlands'), ('pl', 'Polski'), ('cs', 'Čeština'),
+         ('sk', 'Slovenčina'), ('hu', 'Magyar'), ('sl', 'Slovenščina'), ('hr', 'Hrvatski'), ('sr', 'Srpski'),
+         ('mk', 'Македонски'), ('ro', 'Română'), ('el', 'Ελληνικά'), ('tr', 'Türkçe'), ('ru', 'Русский'), ('uk', 'Українська')]
 EXTRA = [code for code, _ in LANGS if code not in ('bg', 'en')]
 # Flag shown next to each language (img/flag-*.svg)
-FLAG = {'bg': 'bg', 'en': 'gb', 'el': 'gr', 'it': 'it', 'ro': 'ro', 'sr': 'rs', 'tr': 'tr', 'ru': 'ru', 'uk': 'ua'}
+FLAG = {code: code for code, _ in LANGS}
+FLAG.update(en='gb', cs='cz', sl='si', sr='rs', el='gr', uk='ua')
 
 
 def flag(code):
@@ -64,7 +66,6 @@ for pid, bg, slug, tb, te, db, de, body in re.findall(
 # Languages where a longer guide already is the page of this feature
 NINE = ('bg', 'en', 'el', 'it', 'ro', 'sr', 'tr', 'ru', 'uk')
 GUIDE = {'auto-start': NINE, 'android-auto': NINE, 'alarm': ('bg', 'en')}
-DASH_ONLY = ('bg', 'en')  # the Dashcam page is not translated yet
 # What to show at the end of each page
 NEXT = {'stations': ('song', 'web', 'auto-start'), 'song': ('stations', 'widgets', 'alarm'), 'car-screen': ('auto-start', 'recording', 'android-auto'),
         'widgets': ('alarm', 'song', 'stations'), 'recording': ('car-screen', 'auto-start', 'android-auto'), 'web': ('stations', 'song', 'widgets'),
@@ -209,7 +210,8 @@ for code in EXTRA:
     STRINGS[code] = strings
     PAGES[code] = dict(PAGES['en'], **{k: v for k, v in meta.items() if k != 'NAME'})
     PAGES[code]['LANG'] = 'sr-Latn' if code == 'sr' else code
-    PAGES[code]['PLAYER'] = 'https://player.driveradio.app/?lang=' + code
+    # The web player itself speaks 9 languages; the others open it in English
+    PAGES[code]['PLAYER'] = 'https://player.driveradio.app/?lang=' + (code if code in NINE else 'en')
 
 
 def jsonld(kind, code, page, path):
@@ -234,16 +236,25 @@ def jsonld(kind, code, page, path):
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=1)
 
 
+def picture_text(before, english):
+    """An untranslated picture text becomes the title it stands under, in the page's language."""
+    if 'Google Play' in english:
+        return 'Google Play'
+    titles = re.findall(r'<h[1-3][^>]*>(.*?)</h[1-3]>', before, re.S)
+    return ' '.join(re.sub(r'<[^>]+>', ' ', titles[-1]).split()).replace('"', '&quot;') if titles else 'Drive Radio'
+
+
 def one_language(html, code):
     """Leaves only the texts of this language."""
     if code in EXTRA:
-        html = re.sub(r'<!-- DASH -->.*?<!-- /DASH -->', '', html, flags=re.S)
-        html, a = re.subn(r'\s*<h4 lang="en" class="brand-inline dash-foot">.*?</h4>\s*<ul class="dash-foot">.*?</ul>', '', html, flags=re.S)
-        assert a == 1
-    if code in EXTRA:  # the alarm guide is BG/EN only
-        html = re.sub(r'<!-- G_ALARM -->.*?<!-- /G_ALARM -->', '', html, flags=re.S)
+        # the Dashcam guides and the small English labels over the titles are BG/EN only
+        html = re.sub(r'\s*<p class="dash-guides">.*?</p>', '', html, flags=re.S)
+        html = re.sub(r'\s*<li data-l="en"><a href="/en/dash-cam-app[^>]*>.*?</a></li>', '', html)
+        html = re.sub(r'\s*<span class="k">[A-Z ]+</span>', '', html)
     html = re.sub(r'<!-- /?G_ALARM -->', '', html)
     html = html.replace('<!-- DASH -->', '').replace('<!-- /DASH -->', '')
+    if code != 'en':  # picture texts written only in English: marked here, see picture_text
+        html = re.sub(r'(<img[^>]*? alt=")(?=[A-Z])([^"]*")', lambda m: m.group(0) if re.search('[а-я]', m.group(2)) else m.group(1) + '@@' + m.group(2), html)
     mine, other = ('bg', 'en') if code == 'bg' else ('en', 'bg')
     html = re.sub(r'<(span|li) data-l="%s">.*?</\1>|<img data-l="%s"[^>]*>' % (other, other), '', html, flags=re.S)
     missing = []
@@ -259,10 +270,12 @@ def one_language(html, code):
                   lambda m: '<li>' + text(m.group(2)) + '</li>' if m.group(1) == 'li' else text(m.group(2)), html, flags=re.S)
     html = re.sub(r'\[\[((?:(?!\]\]).)*?)\|\|(.*?)\]\]',
                   lambda m: m.group(1) if code == 'bg' else text(m.group(2)).replace('"', '&quot;'), html)
+    html = re.sub(r'\s*<li></li>', '', html)  # a link this language does not have
     html = html.replace('<img data-l="%s" ' % mine, '<img ')
     if missing:
         raise SystemExit('%s: %d untranslated, first: %s' % (code, len(missing), missing[0][:80]))
     assert 'data-l=' not in html
+    html = re.sub(r'alt="@@([^"]*)"', lambda m: 'alt="%s"' % picture_text(html[:m.start()], m.group(1)), html)
     return re.sub(r'\n[ \t]*(?=\n[ \t]*\n)', '', html)
 
 
@@ -311,8 +324,6 @@ CODES = [c for c, _ in LANGS]
 
 def codes_of(kind):
     """Languages for which this builder makes the page (guides are made elsewhere)."""
-    if kind == 'dashcam':
-        return list(DASH_ONLY)
     return [c for c in CODES if c not in GUIDE.get(kind, ())]
 
 
@@ -330,7 +341,7 @@ for kind, path, main in KINDS:
             v.update(TITLE='[[%s||%s]]' % t, DESCRIPTION='[[%s||%s]]' % d)
         if kind != 'home':
             v.update(OG_TITLE=v['TITLE'], OG_DESCRIPTION=v['DESCRIPTION'])
-        menu = [x for x in LANGS if kind != 'dashcam' or x[0] in DASH_ONLY]
+        menu = LANGS
         v.update(NAV=NAV['home' if kind == 'home' else 'features'], CSS=read('site.css'), JSONLD=jsonld(kind, code, v, path),
                  HREFLANG=hreflang(path, menu), URL=SITE + path(code), LANG_MENU=lang_menu(code, path, menu),
                  HOME=home_path(code), FEATURES=features_path(code),

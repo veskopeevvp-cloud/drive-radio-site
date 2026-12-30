@@ -3,15 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drive Radio – radio online care pornește singur în mașină</title>
-<meta name="description" content="Cu Drive Radio, radioul tău online pornește singur imediat ce telefonul se conectează la mașină prin Bluetooth. Funcționează și cu telefonul blocat, cu Android Auto și cu butoanele de pe volan. Ascultarea este gratuită.">
+<title>Drive Radio – aplicație radio pentru mașină, pornește automat</title>
+<meta name="description" content="Aplicație gratuită de radio online pentru mașină. Postul tău preferat pornește automat prin Bluetooth sau cu Android Auto, chiar și cu telefonul blocat. Fără reclame în aplicație.">
 <link rel="canonical" href="https://driveradio.app/ro/">
 <link rel="alternate" hreflang="bg" href="https://driveradio.app/">
 <link rel="alternate" hreflang="en" href="https://driveradio.app/en/">
-<link rel="alternate" hreflang="el" href="https://driveradio.app/el/">
+<link rel="alternate" hreflang="de" href="https://driveradio.app/de/">
+<link rel="alternate" hreflang="fr" href="https://driveradio.app/fr/">
+<link rel="alternate" hreflang="es" href="https://driveradio.app/es/">
 <link rel="alternate" hreflang="it" href="https://driveradio.app/it/">
-<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/">
+<link rel="alternate" hreflang="pt" href="https://driveradio.app/pt/">
+<link rel="alternate" hreflang="nl" href="https://driveradio.app/nl/">
+<link rel="alternate" hreflang="pl" href="https://driveradio.app/pl/">
+<link rel="alternate" hreflang="cs" href="https://driveradio.app/cs/">
+<link rel="alternate" hreflang="sk" href="https://driveradio.app/sk/">
+<link rel="alternate" hreflang="hu" href="https://driveradio.app/hu/">
+<link rel="alternate" hreflang="sl" href="https://driveradio.app/sl/">
+<link rel="alternate" hreflang="hr" href="https://driveradio.app/hr/">
 <link rel="alternate" hreflang="sr" href="https://driveradio.app/sr/">
+<link rel="alternate" hreflang="mk" href="https://driveradio.app/mk/">
+<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/">
+<link rel="alternate" hreflang="el" href="https://driveradio.app/el/">
 <link rel="alternate" hreflang="tr" href="https://driveradio.app/tr/">
 <link rel="alternate" hreflang="ru" href="https://driveradio.app/ru/">
 <link rel="alternate" hreflang="uk" href="https://driveradio.app/uk/">
@@ -36,7 +48,7 @@
    "operatingSystem": "Android",
    "applicationCategory": "MultimediaApplication",
    "inLanguage": "ro",
-   "description": "Cu Drive Radio, radioul tău online pornește singur imediat ce telefonul se conectează la mașină prin Bluetooth. Funcționează și cu telefonul blocat, cu Android Auto și cu butoanele de pe volan. Ascultarea este gratuită.",
+   "description": "Aplicație gratuită de radio online pentru mașină. Postul tău preferat pornește automat prin Bluetooth sau cu Android Auto, chiar și cu telefonul blocat. Fără reclame în aplicație.",
    "url": "https://driveradio.app/ro/",
    "installUrl": "https://play.google.com/store/apps/details?id=bg.driveradio.app",
    "image": "https://driveradio.app/img/icon.png",
@@ -333,13 +345,43 @@
   .s-two .s-item:only-child { grid-column: 1 / -1; max-width: 640px; margin-inline: auto; }
   footer ul + h4 { margin-top: 24px; }
   .s-two .s-pic img { aspect-ratio: 1400 / 630; object-fit: cover; }
-  /* ---- all functions ---- */
-  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .toc a { padding: 9px 15px; border-radius: 999px; border: 1px solid #33363b; color: var(--text); text-decoration: none; font-size: 0.93rem; }
-  .toc a:hover { border-color: var(--orange); }
-  .row, .web-band, #dashcam, #planove { scroll-margin-top: 24px; }
+  /* ---- all features: pictures to choose from ---- */
+  .f-head { padding-top: 36px; padding-bottom: 56px; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 30px; }
+  @media (min-width: 820px) { .f-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 26px; } }
+  .f-card { color: var(--text); text-decoration: none; }
+  .f-card .s-pic { display: block; margin-bottom: 10px; aspect-ratio: 4 / 3; transition: border-color 0.15s; }
+  .f-card .s-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .f-card:hover .s-pic { border-color: var(--orange); }
+  .f-card strong { display: block; font-size: 1.02rem; line-height: 1.3; font-weight: 600; }
+  @media (min-width: 820px) { .f-card strong { font-size: 1.2rem; } }
+  .f-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  /* ---- one feature = one page ---- */
+  .page { padding-bottom: 48px; }
+  .crumb { margin: 0; padding-top: 22px; }
+  .crumb a { display: inline-block; padding: 8px 0; color: var(--dim); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  .page > .row, .page > .web-band { margin-top: 20px; }
+  .page > section { padding: 20px 0 0; background: none; border: 0; }
+  .page > section > .wrap { padding: 0; }
+  .page .row-text h1, .page .web-band h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 16px; }
+  .page h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 48px; }
+  .get p { margin: 0; color: var(--dim); }
+  .more { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+  .more h2 { font-size: 1.2rem; }
+  .more .f-grid { margin-top: 20px; }
+  @media (max-width: 819px) { .more .f-card:nth-child(3) { display: none; } }
   .row-media.one-phone { max-width: 300px; justify-self: center; width: 100%; }
   .row-media.one-phone .shot { border-radius: 22px; }
+  h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: var(--text); margin-bottom: 0.5em; }
+  .s-all p a { color: var(--text); }
+  .faq { display: grid; gap: 30px 48px; margin-top: 32px; }
+  @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+  .faq p { color: #c9ccd0; margin: 8px 0 0; }
+  .back { text-align: center; margin: 0; padding: 8px 0 44px; }
+  @media (min-width: 820px) { .f-head .f-grid { grid-template-columns: repeat(5, 1fr); gap: 32px 20px; } .f-head .f-card strong { font-size: 1.05rem; } }
+  .lang-menu ul { max-height: min(70vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
 </style>
 </head>
 <body>
@@ -349,16 +391,28 @@
     <a class="mark" href="/ro/">Drive <b>Studio</b></a>
     <nav aria-label="Main">
       <a href="/ro/features/">Toate funcțiile</a>
-      
+      <a href="/ro/drive-dashcam/">Drive Dashcam</a>
       <details class="lang-menu">
         <summary aria-label="Language: Română"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt=""><span>Română</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul>
           <li><a href="/" hreflang="bg" lang="bg"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt="">Български</a></li>
           <li><a href="/en/" hreflang="en" lang="en"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt="">English</a></li>
-          <li><a href="/el/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
+          <li><a href="/de/" hreflang="de" lang="de"><img class="flag" src="/img/flag-de.svg" width="18" height="12" alt="">Deutsch</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr"><img class="flag" src="/img/flag-fr.svg" width="18" height="12" alt="">Français</a></li>
+          <li><a href="/es/" hreflang="es" lang="es"><img class="flag" src="/img/flag-es.svg" width="18" height="12" alt="">Español</a></li>
           <li><a href="/it/" hreflang="it" lang="it"><img class="flag" src="/img/flag-it.svg" width="18" height="12" alt="">Italiano</a></li>
-          <li><a href="/ro/" hreflang="ro" lang="ro" aria-current="true"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/pt/" hreflang="pt" lang="pt"><img class="flag" src="/img/flag-pt.svg" width="18" height="12" alt="">Português</a></li>
+          <li><a href="/nl/" hreflang="nl" lang="nl"><img class="flag" src="/img/flag-nl.svg" width="18" height="12" alt="">Nederlands</a></li>
+          <li><a href="/pl/" hreflang="pl" lang="pl"><img class="flag" src="/img/flag-pl.svg" width="18" height="12" alt="">Polski</a></li>
+          <li><a href="/cs/" hreflang="cs" lang="cs"><img class="flag" src="/img/flag-cz.svg" width="18" height="12" alt="">Čeština</a></li>
+          <li><a href="/sk/" hreflang="sk" lang="sk"><img class="flag" src="/img/flag-sk.svg" width="18" height="12" alt="">Slovenčina</a></li>
+          <li><a href="/hu/" hreflang="hu" lang="hu"><img class="flag" src="/img/flag-hu.svg" width="18" height="12" alt="">Magyar</a></li>
+          <li><a href="/sl/" hreflang="sl" lang="sl"><img class="flag" src="/img/flag-si.svg" width="18" height="12" alt="">Slovenščina</a></li>
+          <li><a href="/hr/" hreflang="hr" lang="hr"><img class="flag" src="/img/flag-hr.svg" width="18" height="12" alt="">Hrvatski</a></li>
           <li><a href="/sr/" hreflang="sr" lang="sr"><img class="flag" src="/img/flag-rs.svg" width="18" height="12" alt="">Srpski</a></li>
+          <li><a href="/mk/" hreflang="mk" lang="mk"><img class="flag" src="/img/flag-mk.svg" width="18" height="12" alt="">Македонски</a></li>
+          <li><a href="/ro/" hreflang="ro" lang="ro" aria-current="true"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/el/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
           <li><a href="/tr/" hreflang="tr" lang="tr"><img class="flag" src="/img/flag-tr.svg" width="18" height="12" alt="">Türkçe</a></li>
           <li><a href="/ru/" hreflang="ru" lang="ru"><img class="flag" src="/img/flag-ru.svg" width="18" height="12" alt="">Русский</a></li>
           <li><a href="/uk/" hreflang="uk" lang="uk"><img class="flag" src="/img/flag-ua.svg" width="18" height="12" alt="">Українська</a></li>
@@ -371,15 +425,15 @@
 <main id="top">
   <div class="wrap s-hero" id="radio">
     <p class="brand-name">Drive <b>Radio</b></p>
-    <h1>Fără atingeri. Doar condu.</h1>
-    <p class="lead">Radio online pentru mașină. Te urci și postul tău preferat pornește singur.</p>
+    <h1><small>Radio online pentru mașina ta</small> Fără atingeri. Doar condu.</h1>
+    <p class="lead">Urci în mașină, telefonul se conectează prin Bluetooth, iar postul tău de radio preferat pornește automat.</p>
     <div class="actions">
       <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_ro">
         
-        <img src="/img/gplay-en.png" width="564" height="168" alt="Get it on Google Play">
+        <img src="/img/gplay-en.png" width="564" height="168" alt="Google Play">
       </a>
     </div>
-    <p class="note">Ascultarea este gratuită.</p>
+    <p class="note">Aplicație gratuită pentru Android, fără reclame.</p>
     <div class="device"><img src="/img/new-hero.jpg" width="1800" height="843" fetchpriority="high" alt="Drive Radio cu coperta mare a melodiei, ceas și butoane mari"></div>
   </div>
 
@@ -391,45 +445,45 @@
         <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button></div>
       <div>
-        <h2>Pornește singur</h2>
-        <p>Telefonul se conectează la mașină prin Bluetooth și radioul pornește. Chiar dacă e blocat în buzunar.</p>
-        <a class="how" href="/ro/features/#auto-start">Vezi cum funcționează →</a>
+        <h2>Radioul pornește automat</h2>
+        <p>Imediat ce telefonul se conectează la Bluetooth-ul mașinii, se aude postul tău. Telefonul poate rămâne blocat în buzunar.</p>
+        <a class="how" href="/ro/radio-starts-automatically-in-car/">Vezi cum funcționează →</a>
       </div>
     </article>
 
     <article class="s-item wide flip">
-      <div class="s-pic"><img src="/img/new-list.jpg" width="1800" height="810" loading="lazy" alt="Coperta melodiei lângă posturile de radio preferate"></div>
+      <div class="s-pic"><img src="/img/new-list-en.jpg" width="1800" height="810" loading="lazy" alt="Coperta melodiei lângă posturile de radio preferate"></div>
       <div>
-        <h2>Copertă mare</h2>
-        <p>Vezi ce melodie se aude, iar posturile tale preferate sunt la o atingere distanță.</p>
-        <a class="how" href="/ro/features/#song">Vezi cum funcționează →</a>
+        <h2>Melodia cu coperta mare</h2>
+        <p>Vezi ce melodie se aude și o deschizi în Spotify sau YouTube Music. Posturile tale preferate sunt chiar lângă ea.</p>
+        <a class="how" href="/ro/what-song-is-playing/">Vezi cum funcționează →</a>
       </div>
     </article>
 
     <article class="s-item">
-      <div class="s-pic"><img src="/img/new-alarm-intl.jpg" width="1200" height="900" loading="lazy" alt="Alarma cu radio sună cu un post preferat"></div>
+      <div class="s-pic"><img src="/img/new-alarm-en.jpg" width="1200" height="900" loading="lazy" alt="Alarma cu radio sună cu un post preferat"></div>
       <div>
         <h2>Alarmă cu radio <span class="s-prem" lang="en">Premium</span></h2>
-        <p>Trezește-te cu postul tău preferat.</p>
-        <a class="how" href="/ro/features/#alarm">Vezi cum funcționează →</a>
+        <p>Trezește-te cu postul tău preferat, nu cu o sonerie obișnuită.</p>
+        <a class="how" href="/ro/radio-alarm-clock-app/">Vezi cum funcționează →</a>
       </div>
     </article>
 
     <article class="s-item">
-      <div class="s-pic"><img src="/img/new-widgets.jpg" width="1200" height="900" loading="lazy" alt="Widgeturile Drive Radio pentru ecranul principal în trei mărimi"></div>
+      <div class="s-pic"><img src="/img/new-widgets-en.jpg" width="1200" height="900" loading="lazy" alt="Widgeturile Drive Radio pentru ecranul principal în trei mărimi"></div>
       <div>
-        <h2>Widgeturi <span class="s-prem" lang="en">Premium</span></h2>
-        <p>Radioul pe ecranul principal, în trei mărimi.</p>
-        <a class="how" href="/ro/features/#widgets">Vezi cum funcționează →</a>
+        <h2>Widgeturi radio <span class="s-prem" lang="en">Premium</span></h2>
+        <p>Pornești și schimbi posturile de pe ecranul principal al telefonului.</p>
+        <a class="how" href="/ro/radio-widget/">Vezi cum funcționează →</a>
       </div>
     </article>
 
     <article class="s-item">
       <div class="s-pic"><img src="/img/new-android-auto.jpg" width="1200" height="900" loading="lazy" alt="Drive Radio în Android Auto pe ecranul mașinii, lângă navigație"></div>
       <div>
-        <h2>Android Auto</h2>
-        <p>Radio pe internet pe ecranul mașinii, lângă navigație.</p>
-        <a class="how" href="/ro/features/#android-auto">Vezi cum funcționează →</a>
+        <h2>Radio pentru Android Auto</h2>
+        <p>Radio online pe ecranul mașinii, lângă navigație. Schimbi posturile și de pe volan.</p>
+        <a class="how" href="/ro/internet-radio-android-auto/">Vezi cum funcționează →</a>
       </div>
     </article>
 
@@ -437,7 +491,7 @@
 
   <section class="divider s-all">
     <div class="wrap">
-      <p>Mai sunt și altele: posturi de radio din toată lumea, înregistrarea drumului, egalizator, temporizator de somn.</p>
+      <p>Mii de posturi de radio din toată lumea, înregistrarea drumului, egalizator și cronometru de oprire.</p>
       <a class="btn btn-ghost" href="/ro/features/">Toate funcțiile</a>
     </div>
   </section>
@@ -447,8 +501,15 @@
       <article class="s-item">
         <div class="s-pic"><img src="/img/web-player-en.webp" width="1400" height="637" loading="lazy" alt="Playerul web Drive Radio în browser"></div>
         <h2>Ascultă și acasă</h2>
-        <p>Pe calculator, televizor și iPhone, direct în browser.</p>
+        <p>Ascultă radio online pe calculator, televizor și iPhone, direct în browser.</p>
         <a class="how" href="https://player.driveradio.app/?lang=ro">Deschide playerul web →</a>
+      </article>
+      
+      <article class="s-item" id="dashcam">
+        <div class="s-pic"><img src="/img/dashcam-winter.jpg" width="1600" height="720" loading="lazy" alt="Drive Dashcam înregistrează drumul cu viteza, ora și locul"></div>
+        <h2><span class="brand-inline">Drive <b>Dashcam</b></span></h2>
+        <p>Cealaltă aplicație a noastră: o cameră auto în telefon, care pornește automat.</p>
+        <a class="how" href="/ro/drive-dashcam/">Vezi Drive Dashcam →</a>
       </article>
       
     </div>
@@ -477,11 +538,20 @@
       </ul>
     </div>
     <div>
+      <h4 lang="en" class="brand-inline dash-foot">Drive <b>Dashcam</b></h4>
+      <ul class="dash-foot">
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_ro">Google Play</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/privacy-policy.html">Confidențialitate</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/terms.html">Termeni</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/delete-account.html">Ștergerea contului</a></li>
+        
+      </ul>
       <h4>Ghiduri</h4>
       <ul>
         
         <li><a href="/ro/radio-starts-automatically-in-car/">Radio care pornește singur în mașină</a></li>
         <li><a href="/ro/internet-radio-android-auto/">Radio pe internet cu Android Auto</a></li>
+        <li><a href="/ro/radio-alarm-clock-app/">Alarmă cu radio pentru Android</a></li>
         <li><a href="/en/bulgarian-radio-online-in-car/" hreflang="en">Posturi de radio bulgărești online în mașină (în engleză)</a></li>
       </ul>
       <p style="margin-top:22px">© 2026 Drive Studio</p>

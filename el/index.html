@@ -3,15 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drive Radio – online ραδιόφωνο που ξεκινά μόνο του στο αυτοκίνητο</title>
-<meta name="description" content="Με το Drive Radio το online ραδιόφωνό σας ξεκινά μόνο του μόλις το τηλέφωνο συνδεθεί με το αυτοκίνητο μέσω Bluetooth. Λειτουργεί με κλειδωμένο τηλέφωνο, με Android Auto και τα κουμπιά του τιμονιού. Η ακρόαση είναι δωρεάν.">
+<title>Drive Radio – ράδιο για το αυτοκίνητο που ξεκινά αυτόματα</title>
+<meta name="description" content="Δωρεάν εφαρμογή για online ράδιο στο αυτοκίνητο. Ο αγαπημένος σου σταθμός ξεκινά αυτόματα με Bluetooth ή στο Android Auto, ακόμα και με κλειδωμένο κινητό. Χωρίς διαφημίσεις στην εφαρμογή.">
 <link rel="canonical" href="https://driveradio.app/el/">
 <link rel="alternate" hreflang="bg" href="https://driveradio.app/">
 <link rel="alternate" hreflang="en" href="https://driveradio.app/en/">
-<link rel="alternate" hreflang="el" href="https://driveradio.app/el/">
+<link rel="alternate" hreflang="de" href="https://driveradio.app/de/">
+<link rel="alternate" hreflang="fr" href="https://driveradio.app/fr/">
+<link rel="alternate" hreflang="es" href="https://driveradio.app/es/">
 <link rel="alternate" hreflang="it" href="https://driveradio.app/it/">
-<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/">
+<link rel="alternate" hreflang="pt" href="https://driveradio.app/pt/">
+<link rel="alternate" hreflang="nl" href="https://driveradio.app/nl/">
+<link rel="alternate" hreflang="pl" href="https://driveradio.app/pl/">
+<link rel="alternate" hreflang="cs" href="https://driveradio.app/cs/">
+<link rel="alternate" hreflang="sk" href="https://driveradio.app/sk/">
+<link rel="alternate" hreflang="hu" href="https://driveradio.app/hu/">
+<link rel="alternate" hreflang="sl" href="https://driveradio.app/sl/">
+<link rel="alternate" hreflang="hr" href="https://driveradio.app/hr/">
 <link rel="alternate" hreflang="sr" href="https://driveradio.app/sr/">
+<link rel="alternate" hreflang="mk" href="https://driveradio.app/mk/">
+<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/">
+<link rel="alternate" hreflang="el" href="https://driveradio.app/el/">
 <link rel="alternate" hreflang="tr" href="https://driveradio.app/tr/">
 <link rel="alternate" hreflang="ru" href="https://driveradio.app/ru/">
 <link rel="alternate" hreflang="uk" href="https://driveradio.app/uk/">
@@ -36,7 +48,7 @@
    "operatingSystem": "Android",
    "applicationCategory": "MultimediaApplication",
    "inLanguage": "el",
-   "description": "Με το Drive Radio το online ραδιόφωνό σας ξεκινά μόνο του μόλις το τηλέφωνο συνδεθεί με το αυτοκίνητο μέσω Bluetooth. Λειτουργεί με κλειδωμένο τηλέφωνο, με Android Auto και τα κουμπιά του τιμονιού. Η ακρόαση είναι δωρεάν.",
+   "description": "Δωρεάν εφαρμογή για online ράδιο στο αυτοκίνητο. Ο αγαπημένος σου σταθμός ξεκινά αυτόματα με Bluetooth ή στο Android Auto, ακόμα και με κλειδωμένο κινητό. Χωρίς διαφημίσεις στην εφαρμογή.",
    "url": "https://driveradio.app/el/",
    "installUrl": "https://play.google.com/store/apps/details?id=bg.driveradio.app",
    "image": "https://driveradio.app/img/icon.png",
@@ -333,13 +345,43 @@
   .s-two .s-item:only-child { grid-column: 1 / -1; max-width: 640px; margin-inline: auto; }
   footer ul + h4 { margin-top: 24px; }
   .s-two .s-pic img { aspect-ratio: 1400 / 630; object-fit: cover; }
-  /* ---- all functions ---- */
-  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .toc a { padding: 9px 15px; border-radius: 999px; border: 1px solid #33363b; color: var(--text); text-decoration: none; font-size: 0.93rem; }
-  .toc a:hover { border-color: var(--orange); }
-  .row, .web-band, #dashcam, #planove { scroll-margin-top: 24px; }
+  /* ---- all features: pictures to choose from ---- */
+  .f-head { padding-top: 36px; padding-bottom: 56px; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 30px; }
+  @media (min-width: 820px) { .f-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 26px; } }
+  .f-card { color: var(--text); text-decoration: none; }
+  .f-card .s-pic { display: block; margin-bottom: 10px; aspect-ratio: 4 / 3; transition: border-color 0.15s; }
+  .f-card .s-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .f-card:hover .s-pic { border-color: var(--orange); }
+  .f-card strong { display: block; font-size: 1.02rem; line-height: 1.3; font-weight: 600; }
+  @media (min-width: 820px) { .f-card strong { font-size: 1.2rem; } }
+  .f-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  /* ---- one feature = one page ---- */
+  .page { padding-bottom: 48px; }
+  .crumb { margin: 0; padding-top: 22px; }
+  .crumb a { display: inline-block; padding: 8px 0; color: var(--dim); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  .page > .row, .page > .web-band { margin-top: 20px; }
+  .page > section { padding: 20px 0 0; background: none; border: 0; }
+  .page > section > .wrap { padding: 0; }
+  .page .row-text h1, .page .web-band h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 16px; }
+  .page h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 48px; }
+  .get p { margin: 0; color: var(--dim); }
+  .more { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+  .more h2 { font-size: 1.2rem; }
+  .more .f-grid { margin-top: 20px; }
+  @media (max-width: 819px) { .more .f-card:nth-child(3) { display: none; } }
   .row-media.one-phone { max-width: 300px; justify-self: center; width: 100%; }
   .row-media.one-phone .shot { border-radius: 22px; }
+  h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: var(--text); margin-bottom: 0.5em; }
+  .s-all p a { color: var(--text); }
+  .faq { display: grid; gap: 30px 48px; margin-top: 32px; }
+  @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+  .faq p { color: #c9ccd0; margin: 8px 0 0; }
+  .back { text-align: center; margin: 0; padding: 8px 0 44px; }
+  @media (min-width: 820px) { .f-head .f-grid { grid-template-columns: repeat(5, 1fr); gap: 32px 20px; } .f-head .f-card strong { font-size: 1.05rem; } }
+  .lang-menu ul { max-height: min(70vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
 </style>
 </head>
 <body>
@@ -349,16 +391,28 @@
     <a class="mark" href="/el/">Drive <b>Studio</b></a>
     <nav aria-label="Main">
       <a href="/el/features/">Όλες οι λειτουργίες</a>
-      
+      <a href="/el/drive-dashcam/">Drive Dashcam</a>
       <details class="lang-menu">
         <summary aria-label="Language: Ελληνικά"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt=""><span>Ελληνικά</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul>
           <li><a href="/" hreflang="bg" lang="bg"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt="">Български</a></li>
           <li><a href="/en/" hreflang="en" lang="en"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt="">English</a></li>
-          <li><a href="/el/" hreflang="el" lang="el" aria-current="true"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
+          <li><a href="/de/" hreflang="de" lang="de"><img class="flag" src="/img/flag-de.svg" width="18" height="12" alt="">Deutsch</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr"><img class="flag" src="/img/flag-fr.svg" width="18" height="12" alt="">Français</a></li>
+          <li><a href="/es/" hreflang="es" lang="es"><img class="flag" src="/img/flag-es.svg" width="18" height="12" alt="">Español</a></li>
           <li><a href="/it/" hreflang="it" lang="it"><img class="flag" src="/img/flag-it.svg" width="18" height="12" alt="">Italiano</a></li>
-          <li><a href="/ro/" hreflang="ro" lang="ro"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/pt/" hreflang="pt" lang="pt"><img class="flag" src="/img/flag-pt.svg" width="18" height="12" alt="">Português</a></li>
+          <li><a href="/nl/" hreflang="nl" lang="nl"><img class="flag" src="/img/flag-nl.svg" width="18" height="12" alt="">Nederlands</a></li>
+          <li><a href="/pl/" hreflang="pl" lang="pl"><img class="flag" src="/img/flag-pl.svg" width="18" height="12" alt="">Polski</a></li>
+          <li><a href="/cs/" hreflang="cs" lang="cs"><img class="flag" src="/img/flag-cz.svg" width="18" height="12" alt="">Čeština</a></li>
+          <li><a href="/sk/" hreflang="sk" lang="sk"><img class="flag" src="/img/flag-sk.svg" width="18" height="12" alt="">Slovenčina</a></li>
+          <li><a href="/hu/" hreflang="hu" lang="hu"><img class="flag" src="/img/flag-hu.svg" width="18" height="12" alt="">Magyar</a></li>
+          <li><a href="/sl/" hreflang="sl" lang="sl"><img class="flag" src="/img/flag-si.svg" width="18" height="12" alt="">Slovenščina</a></li>
+          <li><a href="/hr/" hreflang="hr" lang="hr"><img class="flag" src="/img/flag-hr.svg" width="18" height="12" alt="">Hrvatski</a></li>
           <li><a href="/sr/" hreflang="sr" lang="sr"><img class="flag" src="/img/flag-rs.svg" width="18" height="12" alt="">Srpski</a></li>
+          <li><a href="/mk/" hreflang="mk" lang="mk"><img class="flag" src="/img/flag-mk.svg" width="18" height="12" alt="">Македонски</a></li>
+          <li><a href="/ro/" hreflang="ro" lang="ro"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/el/" hreflang="el" lang="el" aria-current="true"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
           <li><a href="/tr/" hreflang="tr" lang="tr"><img class="flag" src="/img/flag-tr.svg" width="18" height="12" alt="">Türkçe</a></li>
           <li><a href="/ru/" hreflang="ru" lang="ru"><img class="flag" src="/img/flag-ru.svg" width="18" height="12" alt="">Русский</a></li>
           <li><a href="/uk/" hreflang="uk" lang="uk"><img class="flag" src="/img/flag-ua.svg" width="18" height="12" alt="">Українська</a></li>
@@ -371,15 +425,15 @@
 <main id="top">
   <div class="wrap s-hero" id="radio">
     <p class="brand-name">Drive <b>Radio</b></p>
-    <h1>Χωρίς αγγίγματα. Απλώς οδήγα.</h1>
-    <p class="lead">Διαδικτυακό ραδιόφωνο για το αυτοκίνητο. Μπαίνεις και ο αγαπημένος σου σταθμός ξεκινά μόνος του.</p>
+    <h1><small>Online ράδιο για το αυτοκίνητό σου</small> Χωρίς αγγίγματα. Απλώς οδήγα.</h1>
+    <p class="lead">Μπαίνεις στο αυτοκίνητο, το κινητό συνδέεται με Bluetooth και ο αγαπημένος σου σταθμός ξεκινά αυτόματα.</p>
     <div class="actions">
       <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_el">
         
-        <img src="/img/gplay-en.png" width="564" height="168" alt="Get it on Google Play">
+        <img src="/img/gplay-en.png" width="564" height="168" alt="Google Play">
       </a>
     </div>
-    <p class="note">Η ακρόαση είναι δωρεάν.</p>
+    <p class="note">Δωρεάν εφαρμογή για Android, χωρίς διαφημίσεις.</p>
     <div class="device"><img src="/img/new-hero.jpg" width="1800" height="843" fetchpriority="high" alt="Το Drive Radio με το μεγάλο εξώφυλλο του τραγουδιού, ρολόι και μεγάλα κουμπιά"></div>
   </div>
 
@@ -391,45 +445,45 @@
         <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button></div>
       <div>
-        <h2>Ξεκινά μόνο του</h2>
-        <p>Το τηλέφωνο συνδέεται με το αυτοκίνητο μέσω Bluetooth και το ραδιόφωνο ξεκινά. Ακόμα κι αν είναι κλειδωμένο στην τσέπη σου.</p>
-        <a class="how" href="/el/features/#auto-start">Δες πώς λειτουργεί →</a>
+        <h2>Το ράδιο ξεκινά αυτόματα</h2>
+        <p>Μόλις το κινητό συνδεθεί στο Bluetooth του αυτοκινήτου, ακούς τον σταθμό σου. Το κινητό μπορεί να μείνει κλειδωμένο στην τσέπη.</p>
+        <a class="how" href="/el/radio-starts-automatically-in-car/">Δες πώς λειτουργεί →</a>
       </div>
     </article>
 
     <article class="s-item wide flip">
-      <div class="s-pic"><img src="/img/new-list.jpg" width="1800" height="810" loading="lazy" alt="Το εξώφυλλο του τραγουδιού δίπλα στους αγαπημένους ραδιοφωνικούς σταθμούς"></div>
+      <div class="s-pic"><img src="/img/new-list-en.jpg" width="1800" height="810" loading="lazy" alt="Το εξώφυλλο του τραγουδιού δίπλα στους αγαπημένους ραδιοφωνικούς σταθμούς"></div>
       <div>
-        <h2>Μεγάλο εξώφυλλο</h2>
-        <p>Βλέπεις ποιο τραγούδι παίζει και έχεις τους αγαπημένους σου σταθμούς με ένα άγγιγμα.</p>
-        <a class="how" href="/el/features/#song">Δες πώς λειτουργεί →</a>
+        <h2>Το τραγούδι με μεγάλο εξώφυλλο</h2>
+        <p>Βλέπεις ποιο τραγούδι παίζει και το ανοίγεις στο Spotify ή στο YouTube Music. Οι αγαπημένοι σου σταθμοί είναι ακριβώς δίπλα.</p>
+        <a class="how" href="/el/what-song-is-playing/">Δες πώς λειτουργεί →</a>
       </div>
     </article>
 
     <article class="s-item">
-      <div class="s-pic"><img src="/img/new-alarm-intl.jpg" width="1200" height="900" loading="lazy" alt="Το ξυπνητήρι χτυπά με έναν αγαπημένο σταθμό"></div>
+      <div class="s-pic"><img src="/img/new-alarm-en.jpg" width="1200" height="900" loading="lazy" alt="Το ξυπνητήρι χτυπά με έναν αγαπημένο σταθμό"></div>
       <div>
         <h2>Ξυπνητήρι με ράδιο <span class="s-prem" lang="en">Premium</span></h2>
-        <p>Ξύπνα με τον αγαπημένο σου σταθμό.</p>
-        <a class="how" href="/el/features/#alarm">Δες πώς λειτουργεί →</a>
+        <p>Ξύπνα με τον αγαπημένο σου σταθμό και όχι με έναν ήχο κλήσης.</p>
+        <a class="how" href="/el/radio-alarm-clock-app/">Δες πώς λειτουργεί →</a>
       </div>
     </article>
 
     <article class="s-item">
-      <div class="s-pic"><img src="/img/new-widgets.jpg" width="1200" height="900" loading="lazy" alt="Τα widget του Drive Radio για την αρχική οθόνη σε τρία μεγέθη"></div>
+      <div class="s-pic"><img src="/img/new-widgets-en.jpg" width="1200" height="900" loading="lazy" alt="Τα widget του Drive Radio για την αρχική οθόνη σε τρία μεγέθη"></div>
       <div>
-        <h2>Widget <span class="s-prem" lang="en">Premium</span></h2>
-        <p>Το ραδιόφωνο στην αρχική οθόνη, σε τρία μεγέθη.</p>
-        <a class="how" href="/el/features/#widgets">Δες πώς λειτουργεί →</a>
+        <h2>Widget με ράδιο <span class="s-prem" lang="en">Premium</span></h2>
+        <p>Ξεκινάς και αλλάζεις σταθμούς από την αρχική οθόνη του κινητού.</p>
+        <a class="how" href="/el/radio-widget/">Δες πώς λειτουργεί →</a>
       </div>
     </article>
 
     <article class="s-item">
       <div class="s-pic"><img src="/img/new-android-auto.jpg" width="1200" height="900" loading="lazy" alt="Το Drive Radio στο Android Auto, στην οθόνη του αυτοκινήτου δίπλα στην πλοήγηση"></div>
       <div>
-        <h2>Android Auto</h2>
-        <p>Ραδιόφωνο μέσω ίντερνετ στην οθόνη του αυτοκινήτου, δίπλα στην πλοήγηση.</p>
-        <a class="how" href="/el/features/#android-auto">Δες πώς λειτουργεί →</a>
+        <h2>Ράδιο για Android Auto</h2>
+        <p>Ίντερνετ ράδιο στην οθόνη του αυτοκινήτου, δίπλα στην πλοήγηση. Αλλάζεις σταθμό και από το τιμόνι.</p>
+        <a class="how" href="/el/internet-radio-android-auto/">Δες πώς λειτουργεί →</a>
       </div>
     </article>
 
@@ -437,7 +491,7 @@
 
   <section class="divider s-all">
     <div class="wrap">
-      <p>Υπάρχουν κι άλλα: ραδιοφωνικοί σταθμοί από όλο τον κόσμο, καταγραφή του δρόμου, ισοσταθμιστής, χρονοδιακόπτης ύπνου.</p>
+      <p>Χιλιάδες ραδιοφωνικοί σταθμοί από όλο τον κόσμο, εγγραφή της διαδρομής, ισοσταθμιστής και χρονοδιακόπτης ύπνου.</p>
       <a class="btn btn-ghost" href="/el/features/">Όλες οι λειτουργίες</a>
     </div>
   </section>
@@ -447,8 +501,15 @@
       <article class="s-item">
         <div class="s-pic"><img src="/img/web-player-en.webp" width="1400" height="637" loading="lazy" alt="Το web player του Drive Radio στον browser"></div>
         <h2>Άκου και στο σπίτι</h2>
-        <p>Στον υπολογιστή, την τηλεόραση και το iPhone, κατευθείαν στον browser.</p>
+        <p>Άκου ράδιο online στον υπολογιστή, στην τηλεόραση και στο iPhone, κατευθείαν από τον browser.</p>
         <a class="how" href="https://player.driveradio.app/?lang=el">Άνοιξε το web player →</a>
+      </article>
+      
+      <article class="s-item" id="dashcam">
+        <div class="s-pic"><img src="/img/dashcam-winter.jpg" width="1600" height="720" loading="lazy" alt="Το Drive Dashcam γράφει τον δρόμο με ταχύτητα, ώρα και τοποθεσία"></div>
+        <h2><span class="brand-inline">Drive <b>Dashcam</b></span></h2>
+        <p>Η άλλη μας εφαρμογή: μια κάμερα αυτοκινήτου στο κινητό που ξεκινά αυτόματα.</p>
+        <a class="how" href="/el/drive-dashcam/">Δες το Drive Dashcam →</a>
       </article>
       
     </div>
@@ -477,11 +538,20 @@
       </ul>
     </div>
     <div>
+      <h4 lang="en" class="brand-inline dash-foot">Drive <b>Dashcam</b></h4>
+      <ul class="dash-foot">
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_el">Google Play</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/privacy-policy.html">Απόρρητο</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/terms.html">Όροι</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/delete-account.html">Διαγραφή λογαριασμού</a></li>
+        
+      </ul>
       <h4>Οδηγοί</h4>
       <ul>
         
         <li><a href="/el/radio-starts-automatically-in-car/">Ραδιόφωνο που ξεκινά μόνο του στο αυτοκίνητο</a></li>
         <li><a href="/el/internet-radio-android-auto/">Internet ραδιόφωνο με Android Auto</a></li>
+        <li><a href="/el/radio-alarm-clock-app/">Ξυπνητήρι με ράδιο για Android</a></li>
         <li><a href="/en/bulgarian-radio-online-in-car/" hreflang="en">Βουλγαρικοί ραδιοφωνικοί σταθμοί online στο αυτοκίνητο (στα αγγλικά)</a></li>
       </ul>
       <p style="margin-top:22px">© 2026 Drive Studio</p>

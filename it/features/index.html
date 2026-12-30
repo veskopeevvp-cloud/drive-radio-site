@@ -8,10 +8,22 @@
 <link rel="canonical" href="https://driveradio.app/it/features/">
 <link rel="alternate" hreflang="bg" href="https://driveradio.app/vsichki-funkcii/">
 <link rel="alternate" hreflang="en" href="https://driveradio.app/en/features/">
-<link rel="alternate" hreflang="el" href="https://driveradio.app/el/features/">
+<link rel="alternate" hreflang="de" href="https://driveradio.app/de/features/">
+<link rel="alternate" hreflang="fr" href="https://driveradio.app/fr/features/">
+<link rel="alternate" hreflang="es" href="https://driveradio.app/es/features/">
 <link rel="alternate" hreflang="it" href="https://driveradio.app/it/features/">
-<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/features/">
+<link rel="alternate" hreflang="pt" href="https://driveradio.app/pt/features/">
+<link rel="alternate" hreflang="nl" href="https://driveradio.app/nl/features/">
+<link rel="alternate" hreflang="pl" href="https://driveradio.app/pl/features/">
+<link rel="alternate" hreflang="cs" href="https://driveradio.app/cs/features/">
+<link rel="alternate" hreflang="sk" href="https://driveradio.app/sk/features/">
+<link rel="alternate" hreflang="hu" href="https://driveradio.app/hu/features/">
+<link rel="alternate" hreflang="sl" href="https://driveradio.app/sl/features/">
+<link rel="alternate" hreflang="hr" href="https://driveradio.app/hr/features/">
 <link rel="alternate" hreflang="sr" href="https://driveradio.app/sr/features/">
+<link rel="alternate" hreflang="mk" href="https://driveradio.app/mk/features/">
+<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/features/">
+<link rel="alternate" hreflang="el" href="https://driveradio.app/el/features/">
 <link rel="alternate" hreflang="tr" href="https://driveradio.app/tr/features/">
 <link rel="alternate" hreflang="ru" href="https://driveradio.app/ru/features/">
 <link rel="alternate" hreflang="uk" href="https://driveradio.app/uk/features/">
@@ -317,13 +329,43 @@
   .s-two .s-item:only-child { grid-column: 1 / -1; max-width: 640px; margin-inline: auto; }
   footer ul + h4 { margin-top: 24px; }
   .s-two .s-pic img { aspect-ratio: 1400 / 630; object-fit: cover; }
-  /* ---- all functions ---- */
-  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .toc a { padding: 9px 15px; border-radius: 999px; border: 1px solid #33363b; color: var(--text); text-decoration: none; font-size: 0.93rem; }
-  .toc a:hover { border-color: var(--orange); }
-  .row, .web-band, #dashcam, #planove { scroll-margin-top: 24px; }
+  /* ---- all features: pictures to choose from ---- */
+  .f-head { padding-top: 36px; padding-bottom: 56px; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 30px; }
+  @media (min-width: 820px) { .f-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 26px; } }
+  .f-card { color: var(--text); text-decoration: none; }
+  .f-card .s-pic { display: block; margin-bottom: 10px; aspect-ratio: 4 / 3; transition: border-color 0.15s; }
+  .f-card .s-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .f-card:hover .s-pic { border-color: var(--orange); }
+  .f-card strong { display: block; font-size: 1.02rem; line-height: 1.3; font-weight: 600; }
+  @media (min-width: 820px) { .f-card strong { font-size: 1.2rem; } }
+  .f-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  /* ---- one feature = one page ---- */
+  .page { padding-bottom: 48px; }
+  .crumb { margin: 0; padding-top: 22px; }
+  .crumb a { display: inline-block; padding: 8px 0; color: var(--dim); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  .page > .row, .page > .web-band { margin-top: 20px; }
+  .page > section { padding: 20px 0 0; background: none; border: 0; }
+  .page > section > .wrap { padding: 0; }
+  .page .row-text h1, .page .web-band h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 16px; }
+  .page h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 48px; }
+  .get p { margin: 0; color: var(--dim); }
+  .more { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+  .more h2 { font-size: 1.2rem; }
+  .more .f-grid { margin-top: 20px; }
+  @media (max-width: 819px) { .more .f-card:nth-child(3) { display: none; } }
   .row-media.one-phone { max-width: 300px; justify-self: center; width: 100%; }
   .row-media.one-phone .shot { border-radius: 22px; }
+  h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: var(--text); margin-bottom: 0.5em; }
+  .s-all p a { color: var(--text); }
+  .faq { display: grid; gap: 30px 48px; margin-top: 32px; }
+  @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+  .faq p { color: #c9ccd0; margin: 8px 0 0; }
+  .back { text-align: center; margin: 0; padding: 8px 0 44px; }
+  @media (min-width: 820px) { .f-head .f-grid { grid-template-columns: repeat(5, 1fr); gap: 32px 20px; } .f-head .f-card strong { font-size: 1.05rem; } }
+  .lang-menu ul { max-height: min(70vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
 </style>
 </head>
 <body>
@@ -333,16 +375,28 @@
     <a class="mark" href="/it/">Drive <b>Studio</b></a>
     <nav aria-label="Main">
       <a href="/it/">Home</a>
-      
+      <a href="/it/drive-dashcam/">Drive Dashcam</a>
       <details class="lang-menu">
         <summary aria-label="Language: Italiano"><img class="flag" src="/img/flag-it.svg" width="18" height="12" alt=""><span>Italiano</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul>
           <li><a href="/vsichki-funkcii/" hreflang="bg" lang="bg"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt="">Български</a></li>
           <li><a href="/en/features/" hreflang="en" lang="en"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt="">English</a></li>
-          <li><a href="/el/features/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
+          <li><a href="/de/features/" hreflang="de" lang="de"><img class="flag" src="/img/flag-de.svg" width="18" height="12" alt="">Deutsch</a></li>
+          <li><a href="/fr/features/" hreflang="fr" lang="fr"><img class="flag" src="/img/flag-fr.svg" width="18" height="12" alt="">Français</a></li>
+          <li><a href="/es/features/" hreflang="es" lang="es"><img class="flag" src="/img/flag-es.svg" width="18" height="12" alt="">Español</a></li>
           <li><a href="/it/features/" hreflang="it" lang="it" aria-current="true"><img class="flag" src="/img/flag-it.svg" width="18" height="12" alt="">Italiano</a></li>
-          <li><a href="/ro/features/" hreflang="ro" lang="ro"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/pt/features/" hreflang="pt" lang="pt"><img class="flag" src="/img/flag-pt.svg" width="18" height="12" alt="">Português</a></li>
+          <li><a href="/nl/features/" hreflang="nl" lang="nl"><img class="flag" src="/img/flag-nl.svg" width="18" height="12" alt="">Nederlands</a></li>
+          <li><a href="/pl/features/" hreflang="pl" lang="pl"><img class="flag" src="/img/flag-pl.svg" width="18" height="12" alt="">Polski</a></li>
+          <li><a href="/cs/features/" hreflang="cs" lang="cs"><img class="flag" src="/img/flag-cz.svg" width="18" height="12" alt="">Čeština</a></li>
+          <li><a href="/sk/features/" hreflang="sk" lang="sk"><img class="flag" src="/img/flag-sk.svg" width="18" height="12" alt="">Slovenčina</a></li>
+          <li><a href="/hu/features/" hreflang="hu" lang="hu"><img class="flag" src="/img/flag-hu.svg" width="18" height="12" alt="">Magyar</a></li>
+          <li><a href="/sl/features/" hreflang="sl" lang="sl"><img class="flag" src="/img/flag-si.svg" width="18" height="12" alt="">Slovenščina</a></li>
+          <li><a href="/hr/features/" hreflang="hr" lang="hr"><img class="flag" src="/img/flag-hr.svg" width="18" height="12" alt="">Hrvatski</a></li>
           <li><a href="/sr/features/" hreflang="sr" lang="sr"><img class="flag" src="/img/flag-rs.svg" width="18" height="12" alt="">Srpski</a></li>
+          <li><a href="/mk/features/" hreflang="mk" lang="mk"><img class="flag" src="/img/flag-mk.svg" width="18" height="12" alt="">Македонски</a></li>
+          <li><a href="/ro/features/" hreflang="ro" lang="ro"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/el/features/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
           <li><a href="/tr/features/" hreflang="tr" lang="tr"><img class="flag" src="/img/flag-tr.svg" width="18" height="12" alt="">Türkçe</a></li>
           <li><a href="/ru/features/" hreflang="ru" lang="ru"><img class="flag" src="/img/flag-ru.svg" width="18" height="12" alt="">Русский</a></li>
           <li><a href="/uk/features/" hreflang="uk" lang="uk"><img class="flag" src="/img/flag-ua.svg" width="18" height="12" alt="">Українська</a></li>
@@ -353,52 +407,44 @@
 </header>
 
 <main id="top">
-
-  <a class="to-top" id="to-top" href="#top"><span aria-hidden="true">↑</span><span class="sr">Torna su</span></a>
-
-  <!-- ============ DRIVE RADIO ============ -->
-  <div class="wrap" id="radio" style="padding-top:48px;padding-bottom:48px">
+  <div class="wrap f-head">
     <p class="brand-name">Drive <b>Radio</b></p>
     <h1>Tutte le funzioni</h1>
-    <p class="lead">Radio online per l'auto, radiosveglia, widget e altro. Scegli cosa ti interessa.</p>
-    <div class="toc">
-      <a href="#auto-start">Avvio automatico</a>
-      <a href="#stations">Aggiungere stazioni</a>
-      <a href="#song">Brano e copertina</a>
-      <a href="#car-screen">Schermo per l'auto</a>
-      <a href="#android-auto">Android Auto</a>
-      <a href="#alarm">Radiosveglia</a>
-      <a href="#widgets">Widget</a>
-      <a href="#recording">Registrazione della strada</a>
-      <a href="#web">Web player</a>
-      <a href="#plans">Gratis e Premium</a>
-      
+    <p class="lead">Scegli cosa ti interessa.</p>
+    <div class="f-grid">
+      <a class="f-card" href="/it/radio-starts-automatically-in-car/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:50% 45%" src="/img/short-opel-bg.jpg"></span><strong>Avvio automatico in auto</strong></a>
+      <a class="f-card" href="/it/internet-radio-android-auto/"><span class="s-pic"><img loading="lazy" alt="" src="/img/new-android-auto.jpg"></span><strong>Android Auto</strong></a>
+      <a class="f-card" href="/it/what-song-is-playing/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:100% 50%" src="/img/new-hero.jpg"></span><strong>Brano e copertina</strong></a>
+      <a class="f-card" href="/it/add-radio-stations/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:50% 12%" src="/img/phone-search-en.jpg"></span><strong>Ricerca delle stazioni</strong></a>
+      <a class="f-card" href="/it/radio-alarm-clock-app/"><span class="s-pic"><img loading="lazy" alt="" src="/img/new-alarm-en.jpg"></span><strong>Radiosveglia</strong></a>
+      <a class="f-card" href="/it/radio-widget/"><span class="s-pic"><img loading="lazy" alt="" src="/img/new-widgets-en.jpg"></span><strong>Widget</strong></a>
+      <a class="f-card" href="/it/car-mode/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:20% 50%" src="/img/new-list-en.jpg"></span><strong>Schermo per l'auto</strong></a>
+      <a class="f-card" href="/it/record-the-road/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:60% 50%" src="/img/radio-waze-wide.jpg"></span><strong>Registrazione della strada</strong></a>
+      <a class="f-card" href="/it/web-radio-player/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:25% 50%" src="/img/web-player-en.webp"></span><strong>Web player</strong></a>
+      <a class="f-card" href="/it/drive-dashcam/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:0% 50%" src="/img/dashcam-winter.jpg"></span><strong>Drive Dashcam</strong></a>
     </div>
+    <div class="f-links">
+      <a class="btn btn-ghost" href="/it/free-and-premium/">Gratis e Premium</a>
+      <a class="btn btn-ghost" href="/it/questions/">Domande e risposte</a>
+    </div>
+    <div class="features extras">
+        <div class="feature">
+          <span class="k">SLEEP · EQ</span>
+          <h3>Timer ed equalizzatore</h3>
+          <p>Un timer per lo spegnimento e un equalizzatore con impostazioni audio pronte.</p>
+        </div>
+        <div class="feature">
+          <h3>Cronologia e sincronizzazione</h3>
+          <p>Tutta la cronologia dei brani ascoltati e i preferiti su tutti i tuoi dispositivi e nel web player.</p>
+          <a class="try-link" href="/it/web-radio-player/">Scopri il web player →</a>
+        </div>
+        <div class="feature">
+          <span class="k">21 LANGUAGES</span>
+          <h3>Nella tua lingua</h3>
+          <p>L'app parla 21 lingue: inglese, tedesco, francese, spagnolo, italiano, portoghese, olandese, polacco, ceco, slovacco, ungherese, sloveno, croato, serbo, macedone, bulgaro, rumeno, greco, turco, russo e ucraino.</p>
+        </div>
+      </div>
   </div>
-
-  <section class="divider" id="video" >
-    <div class="wrap real-car">
-      <div>
-        <h2>
-          
-          Guardalo in un'auto vera
-        </h2>
-        <p class="lead">
-          
-          Girato con un telefono, niente accelerato. Metti il telefono sul cruscotto, accendi l'auto e la radio si avvia da sola, poi anche il navigatore. Quando parcheggi e spegni il motore, tutto si ferma da solo. Senza un solo tocco.
-        </p>
-        <p class="note">
-          <a href="https://youtube.com/shorts/EGB0Udueyl4" target="_blank" rel="noopener">Guarda su YouTube ↗</a>
-        </p>
-      </div>
-      <div class="yt-wrap">
-        <button type="button" class="yt-facade" data-yt="EGB0Udueyl4" aria-label="Guarda il video: Drive Radio in un'auto vera">
-          <img src="/img/short-opel-en.jpg" width="540" height="960" loading="lazy" alt="">
-          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-        </button>
-      </div>
-    </div>
-  </section>
 
   <section class="divider" id="tour" >
     <div class="wrap real-car">
@@ -423,269 +469,6 @@
       </div>
     </div>
   </section>
-
-  <section class="divider">
-    <div class="wrap">
-      <h2>
-        
-        Le tue stazioni, nella tua auto
-      </h2>
-      <p class="lead">
-        
-        Drive Radio è fatta per una cosa sola: ascoltare le tue stazioni preferite in auto senza toccare il telefono. Ecco come.
-      </p>
-
-      <!-- Row 1: auto-start -->
-      <div class="row" id="auto-start">
-        <div class="row-text">
-          <span class="k">BLUETOOTH</span>
-          <h3>Sali in auto e la radio si avvia da sola</h3>
-          <p>
-            
-            Configuri l'auto una volta sola e, appena il telefono si collega via Bluetooth, Drive Radio fa ciò che hai scelto e riproduce l'ultima stazione ascoltata. Senza sbloccare il telefono, senza cercare l'app, senza premere Play.
-          </p>
-          <ul class="ticks">
-            <li>Funziona anche con il telefono bloccato</li>
-            <li>Un dispositivo gratis – auto, cuffie o cassa; di più con Premium</li>
-            <li>Quando scendi, la musica si ferma da sola</li>
-          </ul>
-          <a class="try-link" href="/it/radio-starts-automatically-in-car/">Come si configura →</a>
-        </div>
-        <div class="row-media">
-          <div class="shot"><img src="/img/new-cover.jpg" width="1800" height="810" loading="lazy" alt="Drive Radio con la copertina grande del brano, l'orologio e pulsanti grandi"></div>
-        </div>
-      </div>
-
-      <!-- Row 2: add stations -->
-      <div class="row flip" id="stations">
-        <div class="row-text">
-          <span class="k">STREAM</span>
-          <h3>Aggiungi le stazioni come preferisci</h3>
-          <p>
-            
-            Cerca per nome in un catalogo di migliaia di stazioni da tutto il mondo e filtra per paese. Se una stazione manca, apri il suo sito nel browser integrato e premi Play: lo stream viene rilevato automaticamente. Puoi anche incollare l'indirizzo dello stream o un'intera lista in una volta.
-          </p>
-          <ul class="ticks">
-            <li>Preferiti senza limiti</li>
-            <li>Ordinali come vuoi</li>
-            <li>Una lista di indirizzi o un file M3U</li>
-          </ul>
-        </div>
-        <div class="row-media phones-2">
-          <div class="shot"><img src="/img/phone-search-en.jpg" width="600" height="1278" loading="lazy" alt="Searching radio stations by name and country"></div>
-          <div class="shot"><img src="/img/phone-caught-en.jpg" width="600" height="1278" loading="lazy" alt="A radio website inside Drive Radio: stream found, with Add and Add and play buttons"></div>
-        </div>
-      </div>
-
-      <!-- Row 3: song and cover -->
-      <div class="row" id="song">
-        <div class="row-text">
-          <span class="k">NOW PLAYING</span>
-          <h3>Sai cosa sta suonando e lo trovi con un tocco</h3>
-          <p>
-            
-            Sotto la stazione vedi l'artista, il brano e la copertina. Ti piace? Tocca il pulsante e il brano si apre nella tua piattaforma musicale preferita, dove puoi continuare ad ascoltarlo. Te lo sei perso? Drive Radio ricorda ogni brano che hai ascoltato. Tocca il piccolo orologio davanti al nome della stazione e ritrovalo nella cronologia.
-          </p>
-          <ul class="ticks">
-            <li>Spotify, YouTube Music, YouTube, Apple Music, Deezer, Tidal</li>
-            <li>Scegli la piattaforma una volta nelle impostazioni</li>
-            <li>Cronologia: gli ultimi 3 brani gratis, tutta la cronologia con ricerca con Premium</li>
-          </ul>
-        </div>
-        <div class="row-media phones-2">
-          <div class="shot"><img src="/img/phone-player-en.jpg" width="600" height="1278" loading="lazy" alt="Player showing the song, the cover and the list of favorites"></div>
-          <div class="shot"><img src="/img/phone-platforms-en.jpg" width="600" height="1278" loading="lazy" alt="Choosing the music platform for the song button"></div>
-        </div>
-      </div>
-
-      <!-- Row 4: Car Mode -->
-      <div class="row flip" id="car-screen">
-        <div class="row-text">
-          <span class="k">CAR MODE</span>
-          <h3>Uno schermo fatto per l'auto</h3>
-          <p>
-            
-            Metti il telefono in orizzontale sul supporto e Drive Radio mostra un grande orologio, la temperatura esterna e pulsanti grandi, facili da premere alla guida. I preferiti sono accanto al player e, con Premium, mentre sei collegato all'auto hai anche pulsanti rapidi per navigazione, musica e telefono.
-          </p>
-          <ul class="ticks">
-            <li>Cambi stazione anche dai comandi al volante</li>
-            <li>La copertina grande si vede con il telefono sia in orizzontale sia in verticale</li>
-          </ul>
-        </div>
-        <div class="row-media stack">
-          <div class="shot"><img src="/img/new-list.jpg" width="1800" height="810" loading="lazy" alt="La copertina del brano accanto alle stazioni radio preferite"></div>
-        </div>
-      </div>
-      
-      <div class="row" id="android-auto">
-        <div class="row-text">
-          <span class="k">ANDROID AUTO</span>
-          <h3>Radio online con Android Auto</h3>
-          <p>Se la tua auto ha Android Auto, Drive Radio è sul suo schermo, accanto al navigatore. Vedi il brano e la copertina e cambi stazione dallo schermo o dal volante.</p>
-          <ul class="ticks">
-            <li>Gratis</li>
-            <li>I preferiti sono anche sullo schermo dell'auto</li>
-          </ul>
-          <a class="try-link" href="/it/internet-radio-android-auto/">Scopri di più su Android Auto →</a>
-        </div>
-        <div class="row-media"><div class="shot"><img src="/img/android-auto-ford.jpg" width="1600" height="970" loading="lazy" alt="Drive Radio in Android Auto sullo schermo dell'auto, accanto al navigatore"></div></div>
-      </div>
-
-      <div class="row flip" id="alarm">
-        <div class="row-text">
-          <span class="k">ALARM · PREMIUM</span>
-          <h3>Svegliati con la tua stazione preferita</h3>
-          <p>Scegli l'ora, i giorni e la stazione: al mattino ti sveglia la radio, con il volume che sale gradualmente. Se non c'è internet, suona la melodia del telefono.</p>
-          <ul class="ticks">
-            <li>Più sveglie: per tutti i giorni o una volta sola</li>
-            <li>Altri dieci minuti con un tocco</li>
-            <li>Hai una sveglia per una volta sola? L'app ti propone di saltare quella abituale</li>
-          </ul>
-        </div>
-        <div class="row-media one-phone"><div class="shot"><img src="/img/new-alarm-intl.jpg" width="1200" height="900" loading="lazy" alt="La radiosveglia che suona con una stazione preferita"></div></div>
-      </div>
-
-      <div class="row" id="widgets">
-        <div class="row-text">
-          <span class="k">WIDGETS · PREMIUM</span>
-          <h3>La radio nella schermata Home</h3>
-          <p>Avvii, fermi e cambi stazione dalla schermata Home, senza aprire l'app.</p>
-          <ul class="ticks">
-            <li>Tre dimensioni e cinque aspetti</li>
-            <li>Le stazioni preferite sono direttamente nel widget</li>
-            <li>Vedi il brano e la copertina</li>
-          </ul>
-        </div>
-        <div class="row-media"><div class="shot"><img src="/img/new-widgets.jpg" width="1200" height="900" loading="lazy" alt="I widget di Drive Radio per la schermata Home in tre dimensioni"></div></div>
-      </div>
-
-      <!-- Row 5: trip recording + floating control over navigation -->
-      <div class="row flip" id="recording">
-        <div class="row-text">
-          <span class="k">RECORDING · PREMIUM</span>
-          <h3>Ascolta e registra la strada</h3>
-          <p>
-            
-            Drive Radio può registrare la strada con la fotocamera del telefono mentre suona la radio. Apri il navigatore e sopra la mappa restano un piccolo controllo del brano e un contatore REC. Controlli la musica senza lasciare la mappa e puoi trascinare entrambi con il dito dove ti è più comodo, così non coprono la strada.
-          </p>
-          <ul class="ticks">
-            <li>Pausa e stazione successiva dal controllo flottante</li>
-            <li>La registrazione può avviarsi da sola appena il telefono si collega all'auto</li>
-            <li>Dopo un urto forte, la clip viene salvata da sola</li>
-          </ul>
-        </div>
-        <div class="row-media stack">
-          <div class="shot"><img src="/img/radio-rec-preview.jpg" width="1600" height="720" loading="lazy" alt="Drive Radio playing with a small live window of the road recording in the corner"></div>
-          <div class="row-media nav-pair">
-          <div class="shot"><img src="/img/radio-waze-wide.jpg" width="1600" height="719" loading="lazy" alt="Waze in landscape with the Drive Radio song control and REC counter on top"></div>
-          <div class="shot"><img src="/img/radio-waze-tall.jpg" width="600" height="1278" loading="lazy" alt="Waze upright with the Drive Radio song control and REC counter on top"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Web player -->
-      <div class="web-band" id="web">
-        <div>
-          <span class="k">WEB PLAYER</span>
-          <h3>Ascolta anche dal computer, dalla TV e dall'iPhone</h3>
-          <p>
-            
-            Al lavoro o a casa, apri il web player nel browser e ascolta le stesse stazioni. Cerca per nome, paese o genere, oppure incolla l'indirizzo dello stream. Funziona su computer, sulla TV nel suo browser e su telefono, iPhone compreso, con i comandi anche sulla schermata di blocco.
-          </p>
-          <a class="btn btn-primary" href="https://player.driveradio.app/?lang=it"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#ff8c1a"/></svg>Prova il web player</a>
-          <p class="try-note">È gratis – accedi con Google o con l'e-mail e ascolta.</p>
-        </div>
-        <ul class="ticks">
-          <li>L'ascolto è gratuito e i preferiti restano nel browser</li>
-          <li>Con Premium la lista è condivisa con il telefono: aggiungi una stazione da una parte e compare anche dall'altra</li>
-          <li>Vedi il brano e la copertina e, con Premium, la cronologia di ciò che hai ascoltato</li>
-          <li>Accedi con lo stesso account dell'app</li>
-        </ul>
-      </div>
-      <div class="web-media">
-        <div class="web-media-main">
-          <div class="shot">
-            
-            <img src="/img/web-player-en.webp" width="1400" height="637" loading="lazy" alt="The Drive Radio web player in a browser: station, song and favorites">
-          </div>
-          <figure class="tv">
-            <div class="shot"><video src="/img/web-player-tv.mp4" poster="/img/web-player-tv.webp" width="1280" height="720" autoplay muted loop playsinline preload="none" aria-label="Drive Radio web player on a TV"></video></div>
-            <figcaption class="shot-cap">Sulla TV – nel suo browser. Cambi stazione con i tasti dei canali del telecomando, senza mouse.</figcaption>
-          </figure>
-        </div>
-        <figure class="web-media-phone">
-          <div class="yt-wrap">
-            <button type="button" class="yt-facade" data-yt="4NLhzy4KKBc" aria-label="Play the video: Drive Radio on iPhone + Apple Watch">
-              <img src="/img/iphone-watch-en.webp" width="540" height="960" loading="lazy" alt="">
-              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-          </div>
-          <figcaption class="shot-cap">iPhone + Apple Watch: non è nell'App Store – aprilo in Safari</figcaption>
-        </figure>
-      </div>
-
-      <!-- Small extras -->
-      <div class="features extras">
-        <div class="feature">
-          <span class="k">SLEEP · EQ</span>
-          <h3>Timer ed equalizzatore</h3>
-          <p>Un timer per lo spegnimento e un equalizzatore con impostazioni audio pronte.</p>
-        </div>
-        <div class="feature">
-          <span class="k">PREMIUM</span>
-          <h3>Cronologia e sincronizzazione</h3>
-          <p>Tutta la cronologia dei brani ascoltati e i preferiti su tutti i tuoi dispositivi e nel web player.</p>
-          <a class="try-link" href="https://player.driveradio.app/?lang=it">Prova il web player →</a>
-        </div>
-        <div class="feature">
-          <span class="k">9 LANGUAGES</span>
-          <h3>Nella tua lingua</h3>
-          <p>Bulgaro, inglese, greco, rumeno, serbo, italiano, turco, russo e ucraino.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="divider" id="plans">
-    <div class="wrap">
-      <h2>
-        
-        Gratis e Premium
-      </h2>
-      <p class="lead">
-        
-        L'ascolto non è mai a pagamento. Premium è per chi vuole che l'auto faccia ancora di più da sola.
-      </p>
-      <div class="plans">
-        <div class="plan">
-          <h3><span class="brand-inline">Drive <b>Radio</b></span> <span class="tag">Gratis</span></h3>
-          <ul>
-            <li>Le tue stazioni, senza limiti</li>
-            <li>Avvio automatico con un dispositivo Bluetooth</li>
-            <li>Brano, copertina e pulsanti per Spotify, YouTube e altri</li>
-            <li>Car Mode, Android Auto e comandi al volante</li>
-            <li>Timer per lo spegnimento ed equalizzatore</li>
-            <li>Cronologia dei brani – vedi gli ultimi 3 che hai ascoltato</li>
-          </ul>
-        </div>
-        <div class="plan premium">
-          <h3><span class="brand-inline">Drive <b>Radio</b></span> <span class="tag" lang="en">Premium</span></h3>
-          <ul>
-            <li>Più di un dispositivo Bluetooth</li>
-            <li>Il navigatore si apre da solo quando sali in auto</li>
-            <li>Controllo flottante sopra il navigatore</li>
-            <li>Registrazione viaggio con video</li>
-            <li>Preferiti su tutti i dispositivi e nel web player</li>
-            <li>Tutta la cronologia dei brani ascoltati, con ricerca</li>
-            <li>Le tue impostazioni dell'equalizzatore</li>
-            <li>Radiosveglia</li>
-            <li>Widget per la schermata Home</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer>
@@ -710,11 +493,20 @@
       </ul>
     </div>
     <div>
+      <h4 lang="en" class="brand-inline dash-foot">Drive <b>Dashcam</b></h4>
+      <ul class="dash-foot">
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dfeatures_it">Google Play</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/privacy-policy.html">Privacy</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/terms.html">Termini</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/delete-account.html">Elimina account</a></li>
+        
+      </ul>
       <h4>Guide</h4>
       <ul>
         
         <li><a href="/it/radio-starts-automatically-in-car/">La radio che si avvia da sola in auto</a></li>
         <li><a href="/it/internet-radio-android-auto/">Radio internet con Android Auto</a></li>
+        <li><a href="/it/radio-alarm-clock-app/">App radiosveglia</a></li>
         <li><a href="/en/bulgarian-radio-online-in-car/" hreflang="en">Stazioni radio bulgare online in auto (in inglese)</a></li>
       </ul>
       <p style="margin-top:22px">© 2026 Drive Studio</p>

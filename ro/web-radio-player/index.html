@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascultă radio online pe calculator, televizor și iPhone</title>
+<meta name="description" content="Player web gratuit pentru radio online: cauți un post și asculți în browser pe calculator, televizor sau iPhone.">
+<link rel="canonical" href="https://driveradio.app/ro/web-radio-player/">
+<link rel="alternate" hreflang="bg" href="https://driveradio.app/radio-online/">
+<link rel="alternate" hreflang="en" href="https://driveradio.app/en/web-radio-player/">
+<link rel="alternate" hreflang="de" href="https://driveradio.app/de/web-radio-player/">
+<link rel="alternate" hreflang="fr" href="https://driveradio.app/fr/web-radio-player/">
+<link rel="alternate" hreflang="es" href="https://driveradio.app/es/web-radio-player/">
+<link rel="alternate" hreflang="it" href="https://driveradio.app/it/web-radio-player/">
+<link rel="alternate" hreflang="pt" href="https://driveradio.app/pt/web-radio-player/">
+<link rel="alternate" hreflang="nl" href="https://driveradio.app/nl/web-radio-player/">
+<link rel="alternate" hreflang="pl" href="https://driveradio.app/pl/web-radio-player/">
+<link rel="alternate" hreflang="cs" href="https://driveradio.app/cs/web-radio-player/">
+<link rel="alternate" hreflang="sk" href="https://driveradio.app/sk/web-radio-player/">
+<link rel="alternate" hreflang="hu" href="https://driveradio.app/hu/web-radio-player/">
+<link rel="alternate" hreflang="sl" href="https://driveradio.app/sl/web-radio-player/">
+<link rel="alternate" hreflang="hr" href="https://driveradio.app/hr/web-radio-player/">
+<link rel="alternate" hreflang="sr" href="https://driveradio.app/sr/web-radio-player/">
+<link rel="alternate" hreflang="mk" href="https://driveradio.app/mk/web-radio-player/">
+<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/web-radio-player/">
+<link rel="alternate" hreflang="el" href="https://driveradio.app/el/web-radio-player/">
+<link rel="alternate" hreflang="tr" href="https://driveradio.app/tr/web-radio-player/">
+<link rel="alternate" hreflang="ru" href="https://driveradio.app/ru/web-radio-player/">
+<link rel="alternate" hreflang="uk" href="https://driveradio.app/uk/web-radio-player/">
+<link rel="alternate" hreflang="x-default" href="https://driveradio.app/en/web-radio-player/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Drive Radio",
+     "item": "https://driveradio.app/ro/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Funcțiile Drive Radio: radio în mașină, alarmă, Android Auto",
+     "item": "https://driveradio.app/ro/features/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Ascultă radio online pe calculator, televizor și iPhone",
+     "item": "https://driveradio.app/ro/web-radio-player/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="/img/icon.png">
+<!-- Link previews (Viber, Messenger, Facebook...): our icon, not a random screenshot -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:url" content="https://driveradio.app/ro/web-radio-player/">
+<meta property="og:site_name" content="Drive Studio">
+<meta property="og:title" content="Ascultă radio online pe calculator, televizor și iPhone">
+<meta property="og:description" content="Player web gratuit pentru radio online: cauți un post și asculți în browser pe calculator, televizor sau iPhone.">
+<meta property="og:image" content="https://driveradio.app/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drive Radio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+<style>
+  :root {
+    --bg: #050505;
+    --panel: #0e0f11;
+    --line: #1d1f23;
+    --text: #f2f2f2;
+    --dim: #a0a3a8;
+    --orange: #ff8c1a;
+    --orange-ink: #1a0d00;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--orange); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  .dash-auto-intro { margin-top: 80px; max-width: 40em; }
+  @media (min-width: 620px) { .phones.three { grid-template-columns: repeat(3, 1fr); max-width: 900px; } }
+
+  header { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .mark { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em; text-decoration: none; color: var(--orange); }
+  .mark b { color: var(--text); }
+  nav { display: flex; align-items: center; gap: 22px; }
+  nav a { color: var(--dim); text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { color: var(--text); }
+  /* Language menu: the current language as a pill, the other eight in a drop-down */
+  .lang-menu { position: relative; }
+  .lang-menu summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 10px;
+    color: var(--text); font-size: 0.85rem; font-weight: 600;
+  }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-menu summary:hover { border-color: #33363b; }
+  .lang-menu summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .lang-menu summary svg { width: 16px; height: 16px; flex: none; }
+  .lang-menu .flag { display: block; width: 18px; height: 12px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+  .lang-menu .caret { color: var(--dim); transition: transform 0.15s; }
+  .lang-menu[open] .caret { transform: rotate(180deg); }
+  .lang-menu ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; margin: 0; padding: 6px; list-style: none;
+    min-width: 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+  .lang-menu li a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: 0.93rem; }
+  .lang-menu li a:hover { background: #1a1c20; color: var(--text); }
+  .lang-menu li a[aria-current="true"] { color: var(--orange); font-weight: 600; }
+  @media (max-width: 640px) { nav > a { display: none; } }
+
+  .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); margin: 0 0 12px; }
+  /* App names like the Drive Studio mark: "Drive" orange, name white */
+  .brand-name { margin: 0 0 12px; font-size: 1.25rem; font-weight: 800; color: var(--orange); letter-spacing: 0.01em; }
+  .brand-name b { color: var(--text); font-weight: 800; }
+  .brand-inline { color: var(--orange); }
+  .brand-inline b { color: var(--text); font-weight: inherit; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.015em; }
+  h3 { font-size: 1.1rem; font-weight: 600; }
+  .lead { color: var(--dim); font-size: 1.15rem; max-width: 34em; margin: 18px 0 0; }
+
+  .hero { padding-top: 64px; padding-bottom: 40px; display: grid; gap: 40px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 0.9fr 1.1fr; padding-top: 88px; padding-bottom: 56px; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; font-size: 1rem;
+  }
+  .btn-primary { background: var(--orange); color: var(--orange-ink); }
+  .btn-primary:hover { background: #ffa04a; }
+  .btn-ghost { border: 1px solid #33363b; color: var(--text); }
+  .btn-ghost:hover { border-color: var(--dim); }
+  /* Web player: orange outline + play icon, same height as the Play badge */
+  .btn-web { height: 52px; padding: 0 22px 0 14px; border: 1.5px solid var(--orange); color: var(--text); }
+  .btn-web .btn-icon { width: 26px; height: 26px; color: var(--orange); flex: none; }
+  .btn-web:hover { background: rgba(255, 140, 26, 0.12); }
+  .btn-primary .btn-icon { width: 22px; height: 22px; color: var(--orange-ink); flex: none; }
+  .try-note { color: var(--dim) !important; font-size: 0.88rem; margin: 12px 0 0 !important; }
+  .try-link { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  .try-link:hover { text-decoration: underline; }
+  .gplay { display: inline-flex; align-items: center; border-radius: 10px; }
+  .gplay img { height: 52px; width: auto; }
+  .btn-soon { border: 1px dashed #4a4d52; color: var(--dim); cursor: default; }
+  .note { color: var(--dim); font-size: 0.85rem; margin-top: 14px; }
+
+  .shot { border-radius: var(--radius); border: 1px solid var(--line); background: #000; overflow: hidden; }
+  .shot img { width: 100%; height: auto; }
+
+  /* Real-car video: a still with a play button; the YouTube player loads only on click */
+  .real-car { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .real-car { grid-template-columns: 1.2fr 0.8fr; } }
+  .real-car .note a { font-weight: 600; text-decoration: none; }
+  .real-car .note a:hover { text-decoration: underline; }
+  .yt-wrap { width: 100%; max-width: 340px; aspect-ratio: 9 / 16; justify-self: center; position: relative;
+    border-radius: var(--radius); border: 1px solid var(--line); background: #000; overflow: hidden; }
+  .yt-facade { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+  .yt-facade img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .yt-facade .play { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%;
+    background: var(--orange); display: grid; place-items: center; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); transition: transform 0.15s; }
+  .yt-facade .play svg { width: 34px; height: 34px; margin-left: 5px; fill: var(--orange-ink); }
+  .yt-facade:hover .play, .yt-facade:focus-visible .play { transform: scale(1.08); }
+  .yt-facade:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+  .yt-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+  section { padding: 56px 0; }
+  .divider { border-top: 1px solid var(--line); }
+
+  .features { display: grid; gap: 28px 40px; grid-template-columns: 1fr; margin-top: 36px; }
+  @media (min-width: 720px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  .feature h3 { margin-bottom: 6px; }
+  .feature p { margin: 0; color: var(--dim); font-size: 0.98rem; }
+  .feature .k { display: block; font-variant-numeric: tabular-nums; color: var(--orange); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; margin-bottom: 8px; }
+
+  .gallery { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 36px; }
+  @media (min-width: 820px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  /* Feature rows: text beside a large screenshot, alternating sides */
+  .row { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: center; margin-top: 72px; }
+  @media (min-width: 900px) {
+    .row { grid-template-columns: 0.9fr 1.1fr; gap: 56px; margin-top: 96px; }
+    .row.flip .row-text { order: 2; }
+  }
+  .row-text h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .row-text p { color: #c9ccd0; margin: 0; max-width: 34em; }
+  .row-text .k { display: block; color: var(--orange); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 10px; }
+  .ticks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
+  .ticks li { position: relative; padding-left: 26px; color: var(--dim); font-size: 0.97rem; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.45em; width: 11px; height: 6px; border-left: 2px solid var(--orange); border-bottom: 2px solid var(--orange); transform: rotate(-45deg); }
+  .row-media.phones-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 560px; justify-self: center; width: 100%; }
+  .row-media.phones-2 .shot { border-radius: 22px; }
+  .row-media.stack { display: grid; gap: 16px; }
+  .shot-cap { color: var(--dim); font-size: 0.85rem; margin: 8px 2px 0; }
+  /* Landscape navigation shot beside the same screen upright */
+  .row-media.nav-pair { display: grid; grid-template-columns: 1fr 0.36fr; gap: 16px; align-items: center; }
+  .row-media.nav-pair .shot:last-child { border-radius: 22px; }
+  .web-band {
+    margin-top: 96px; padding: 36px; border-radius: var(--radius);
+    background: var(--panel); border: 1px solid rgba(255, 140, 26, 0.35);
+    display: grid; gap: 28px 48px; grid-template-columns: 1fr; align-items: center;
+  }
+  @media (min-width: 900px) { .web-band { grid-template-columns: 1.1fr 0.9fr; padding: 44px 48px; } }
+  .web-band .k { display: block; color: var(--orange); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 10px; }
+  .web-band h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; margin-bottom: 14px; }
+  .web-band p { color: #c9ccd0; margin: 0 0 24px; }
+  .web-band .ticks { margin: 0; }
+  .web-media { display: grid; gap: 18px; margin-top: 18px; }
+  .web-media-main { display: grid; gap: 18px; align-content: start; }
+  .web-media figure { margin: 0; }
+  .web-media video { display: block; width: 100%; height: auto; }
+  .web-media-phone .yt-wrap { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+  .web-media-phone .shot-cap { text-align: center; max-width: 340px; margin-inline: auto; }
+  @media (min-width: 900px) { .web-media { grid-template-columns: 1fr 300px; align-items: start; } }
+  .extras { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--line); }
+  .phones { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
+  @media (min-width: 820px) { .phones { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+  .phones .shot { border-radius: 22px; }
+  figure { margin: 0; }
+  figcaption { color: var(--dim); font-size: 0.88rem; margin-top: 10px; }
+
+  .plans { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 36px; }
+  @media (min-width: 820px) { .plans { grid-template-columns: 1fr 1fr; } }
+  .plan { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .plan.premium { border-color: rgba(255, 140, 26, 0.45); }
+  .plan h3 { font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #1c1e22; color: var(--dim); }
+  .premium .tag { background: rgba(255, 140, 26, 0.15); color: var(--orange); }
+  .plan ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+  .plan li { padding-left: 24px; position: relative; color: #d6d8db; font-size: 0.97rem; }
+  .plan li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 10px; height: 2px; background: var(--orange); }
+
+  .dashcam { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .soon { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(255,140,26,0.5); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px; }
+  .dash-grid { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .dash-grid { grid-template-columns: 0.85fr 1.15fr; } }
+  .dash-intro { max-width: 40em; }
+  .dash-guides { margin: 16px 0 0; font-size: 15px; color: var(--dim); }
+  .dash-guides a { color: var(--orange); text-decoration: none; }
+  .dash-guides a:hover { text-decoration: underline; }
+  .row-media.single-phone { max-width: 300px; justify-self: center; width: 100%; }
+  .row-media.single-phone .shot { border-radius: 22px; }
+  .plans-head { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 800; margin-top: 72px; max-width: 36em; }
+  .dashcam .plan { background: var(--bg); }
+  .dash-features { display: grid; gap: 20px 32px; grid-template-columns: 1fr; margin-top: 30px; }
+  @media (min-width: 620px) and (max-width: 899px) { .dash-features { grid-template-columns: 1fr 1fr; } }
+  .dash-features .feature p { font-size: 0.95rem; }
+  /* Portrait shot beside two stacked landscape shots; column widths make the
+     portrait as tall as the stack (portrait 600x1333, landscapes 1800x810). */
+  .dash-shots { display: grid; gap: 16px; grid-template-columns: 0.405fr 1fr; grid-template-rows: auto auto; }
+  .dash-shots .portrait { grid-row: span 2; border-radius: 22px; }
+  @media (max-width: 619px) {
+    .dash-shots { grid-template-columns: 1fr; }
+    .dash-shots .portrait { grid-row: auto; width: 62%; justify-self: center; }
+  }
+
+  /* Back to top */
+  .to-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--panel); border: 1px solid #33363b;
+    color: var(--text); text-decoration: none; font-size: 1.25rem;
+    opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s;
+  }
+  .to-top.show { opacity: 1; visibility: visible; }
+  .to-top:hover { border-color: var(--orange); color: var(--orange); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+
+  footer { padding: 40px 0 56px; color: var(--dim); font-size: 0.9rem; }
+  .foot { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .foot { grid-template-columns: 1.2fr 1fr 1fr; } }
+  footer h4 { color: var(--text); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 10px; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  footer a { color: var(--dim); }
+  footer a:hover { color: var(--text); }
+  footer .rights { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8rem; line-height: 1.55; max-width: 60em; }
+  /* ---- short homepage ---- */
+  .s-hero { padding-top: 40px; padding-bottom: 24px; text-align: center; }
+  .s-hero .brand-name { font-size: 1.35rem; }
+  .s-hero .lead { margin-inline: auto; max-width: 31em; }
+  .s-hero .actions { justify-content: center; margin-top: 24px; }
+  .device { margin: 36px auto 0; max-width: 980px; padding: 9px; border-radius: 40px; background: #17181b; border: 1px solid #34373c; box-shadow: 0 30px 90px rgba(255, 140, 26, 0.16); }
+  .device img { width: 100%; height: auto; border-radius: 32px; }
+  @media (max-width: 640px) { .device { padding: 5px; border-radius: 21px; margin-top: 28px; } .device img { border-radius: 16px; } .s-hero { padding-top: 28px; } }
+  .s-list { display: grid; gap: 52px; grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 64px; }
+  .s-item h2 { font-size: clamp(1.4rem, 2.4vw, 1.7rem); }
+  .s-item p { color: #c9ccd0; margin: 8px 0 0; }
+  .s-item .how { display: inline-block; padding: 10px 0; font-weight: 600; text-decoration: none; }
+  .s-item .how:hover { text-decoration: underline; }
+  .s-pic { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); margin-bottom: 18px; background: #000; }
+  .s-pic img { width: 100%; height: auto; }
+  .s-pic.car { aspect-ratio: 4 / 3; position: relative; }
+  .s-pic.car .yt-facade img { height: 100%; object-position: 50% 45%; }
+  .s-pic.car.on { aspect-ratio: 9 / 16; max-width: 340px; margin-inline: auto; }
+  .s-pic.car iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .s-prem { display: inline-block; vertical-align: 0.25em; margin-left: 8px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(255, 140, 26, 0.15); color: var(--orange); line-height: 1.4; }
+  @media (min-width: 820px) {
+    .s-list { grid-template-columns: repeat(6, 1fr); gap: 72px 28px; padding-top: 72px; padding-bottom: 88px; }
+    .s-item { grid-column: span 2; }
+    .s-item.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 52px; align-items: center; }
+    .s-item.wide .s-pic { margin: 0; }
+    .s-item.wide.flip .s-pic { order: 2; }
+    .s-item.wide.flip { grid-template-columns: 1fr 1.6fr; }
+    .s-item.wide h2 { font-size: 2.1rem; }
+  }
+  .s-all { text-align: center; padding: 44px 0; }
+  .s-all p { color: var(--dim); margin: 0 0 20px; }
+  .s-two { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .s-two { grid-template-columns: 1fr 1fr; gap: 40px; } }
+  .s-two .s-item { grid-column: auto; }
+  .s-two .s-item:only-child { grid-column: 1 / -1; max-width: 640px; margin-inline: auto; }
+  footer ul + h4 { margin-top: 24px; }
+  .s-two .s-pic img { aspect-ratio: 1400 / 630; object-fit: cover; }
+  /* ---- all features: pictures to choose from ---- */
+  .f-head { padding-top: 36px; padding-bottom: 56px; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 30px; }
+  @media (min-width: 820px) { .f-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 26px; } }
+  .f-card { color: var(--text); text-decoration: none; }
+  .f-card .s-pic { display: block; margin-bottom: 10px; aspect-ratio: 4 / 3; transition: border-color 0.15s; }
+  .f-card .s-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .f-card:hover .s-pic { border-color: var(--orange); }
+  .f-card strong { display: block; font-size: 1.02rem; line-height: 1.3; font-weight: 600; }
+  @media (min-width: 820px) { .f-card strong { font-size: 1.2rem; } }
+  .f-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  /* ---- one feature = one page ---- */
+  .page { padding-bottom: 48px; }
+  .crumb { margin: 0; padding-top: 22px; }
+  .crumb a { display: inline-block; padding: 8px 0; color: var(--dim); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  .page > .row, .page > .web-band { margin-top: 20px; }
+  .page > section { padding: 20px 0 0; background: none; border: 0; }
+  .page > section > .wrap { padding: 0; }
+  .page .row-text h1, .page .web-band h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 16px; }
+  .page h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 48px; }
+  .get p { margin: 0; color: var(--dim); }
+  .more { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+  .more h2 { font-size: 1.2rem; }
+  .more .f-grid { margin-top: 20px; }
+  @media (max-width: 819px) { .more .f-card:nth-child(3) { display: none; } }
+  .row-media.one-phone { max-width: 300px; justify-self: center; width: 100%; }
+  .row-media.one-phone .shot { border-radius: 22px; }
+  h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: var(--text); margin-bottom: 0.5em; }
+  .s-all p a { color: var(--text); }
+  .faq { display: grid; gap: 30px 48px; margin-top: 32px; }
+  @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+  .faq p { color: #c9ccd0; margin: 8px 0 0; }
+  .back { text-align: center; margin: 0; padding: 8px 0 44px; }
+  @media (min-width: 820px) { .f-head .f-grid { grid-template-columns: repeat(5, 1fr); gap: 32px 20px; } .f-head .f-card strong { font-size: 1.05rem; } }
+  .lang-menu ul { max-height: min(70vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="/ro/">Drive <b>Studio</b></a>
+    <nav aria-label="Main">
+      <a href="/ro/">Acasă</a>
+      <a href="/ro/drive-dashcam/">Drive Dashcam</a>
+      <details class="lang-menu">
+        <summary aria-label="Language: Română"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt=""><span>Română</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul>
+          <li><a href="/radio-online/" hreflang="bg" lang="bg"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt="">Български</a></li>
+          <li><a href="/en/web-radio-player/" hreflang="en" lang="en"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt="">English</a></li>
+          <li><a href="/de/web-radio-player/" hreflang="de" lang="de"><img class="flag" src="/img/flag-de.svg" width="18" height="12" alt="">Deutsch</a></li>
+          <li><a href="/fr/web-radio-player/" hreflang="fr" lang="fr"><img class="flag" src="/img/flag-fr.svg" width="18" height="12" alt="">Français</a></li>
+          <li><a href="/es/web-radio-player/" hreflang="es" lang="es"><img class="flag" src="/img/flag-es.svg" width="18" height="12" alt="">Español</a></li>
+          <li><a href="/it/web-radio-player/" hreflang="it" lang="it"><img class="flag" src="/img/flag-it.svg" width="18" height="12" alt="">Italiano</a></li>
+          <li><a href="/pt/web-radio-player/" hreflang="pt" lang="pt"><img class="flag" src="/img/flag-pt.svg" width="18" height="12" alt="">Português</a></li>
+          <li><a href="/nl/web-radio-player/" hreflang="nl" lang="nl"><img class="flag" src="/img/flag-nl.svg" width="18" height="12" alt="">Nederlands</a></li>
+          <li><a href="/pl/web-radio-player/" hreflang="pl" lang="pl"><img class="flag" src="/img/flag-pl.svg" width="18" height="12" alt="">Polski</a></li>
+          <li><a href="/cs/web-radio-player/" hreflang="cs" lang="cs"><img class="flag" src="/img/flag-cz.svg" width="18" height="12" alt="">Čeština</a></li>
+          <li><a href="/sk/web-radio-player/" hreflang="sk" lang="sk"><img class="flag" src="/img/flag-sk.svg" width="18" height="12" alt="">Slovenčina</a></li>
+          <li><a href="/hu/web-radio-player/" hreflang="hu" lang="hu"><img class="flag" src="/img/flag-hu.svg" width="18" height="12" alt="">Magyar</a></li>
+          <li><a href="/sl/web-radio-player/" hreflang="sl" lang="sl"><img class="flag" src="/img/flag-si.svg" width="18" height="12" alt="">Slovenščina</a></li>
+          <li><a href="/hr/web-radio-player/" hreflang="hr" lang="hr"><img class="flag" src="/img/flag-hr.svg" width="18" height="12" alt="">Hrvatski</a></li>
+          <li><a href="/sr/web-radio-player/" hreflang="sr" lang="sr"><img class="flag" src="/img/flag-rs.svg" width="18" height="12" alt="">Srpski</a></li>
+          <li><a href="/mk/web-radio-player/" hreflang="mk" lang="mk"><img class="flag" src="/img/flag-mk.svg" width="18" height="12" alt="">Македонски</a></li>
+          <li><a href="/ro/web-radio-player/" hreflang="ro" lang="ro" aria-current="true"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/el/web-radio-player/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
+          <li><a href="/tr/web-radio-player/" hreflang="tr" lang="tr"><img class="flag" src="/img/flag-tr.svg" width="18" height="12" alt="">Türkçe</a></li>
+          <li><a href="/ru/web-radio-player/" hreflang="ru" lang="ru"><img class="flag" src="/img/flag-ru.svg" width="18" height="12" alt="">Русский</a></li>
+          <li><a href="/uk/web-radio-player/" hreflang="uk" lang="uk"><img class="flag" src="/img/flag-ua.svg" width="18" height="12" alt="">Українська</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap page">
+    <p class="crumb"><a href="/ro/features/">← Toate funcțiile</a></p>
+    <div class="web-band">
+        <div>
+          <h1>Ascultă și pe calculator, televizor și iPhone</h1>
+          <p>
+            
+            La serviciu sau acasă, deschide playerul web în browser și ascultă aceleași posturi. Caută după nume, țară sau stil, ori lipește adresa fluxului. Funcționează pe calculator, pe televizor în browserul lui și pe telefon, inclusiv pe iPhone, cu butoane și pe ecranul de blocare.
+          </p>
+          <a class="btn btn-primary" href="https://player.driveradio.app/?lang=ro"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#ff8c1a"/></svg>Încearcă playerul web</a>
+          <p class="try-note">Este gratuit – te conectezi cu Google sau cu e-mail și asculți.</p>
+        </div>
+        <ul class="ticks">
+          <li>Ascultarea este gratuită, iar favoritele rămân în browser</li>
+          <li>Cu Premium lista este comună cu telefonul: adaugi un post într-un loc și apare și în celălalt</li>
+          <li>Vezi piesa și coperta, iar cu Premium și istoricul a ce ai ascultat</li>
+          <li>Te conectezi cu același cont ca în aplicație</li>
+        </ul>
+      </div>
+      <div class="web-media">
+        <div class="web-media-main">
+          <div class="shot">
+            
+            <img src="/img/web-player-en.webp" width="1400" height="637" loading="lazy" alt="Ascultă și pe calculator, televizor și iPhone">
+          </div>
+          <figure class="tv">
+            <div class="shot"><video src="/img/web-player-tv.mp4" poster="/img/web-player-tv.webp" width="1280" height="720" autoplay muted loop playsinline preload="none" aria-label="Drive Radio web player on a TV"></video></div>
+            <figcaption class="shot-cap">Pe televizor – în browserul lui. Schimbi postul cu butoanele de canale ale telecomenzii, fără mouse.</figcaption>
+          </figure>
+        </div>
+        <figure class="web-media-phone">
+          <div class="yt-wrap">
+            <button type="button" class="yt-facade" data-yt="4NLhzy4KKBc" aria-label="Play the video: Drive Radio on iPhone + Apple Watch">
+              <img src="/img/iphone-watch-en.webp" width="540" height="960" loading="lazy" alt="">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+          </div>
+          <figcaption class="shot-cap">iPhone + Apple Watch: nu e în App Store – deschide-l în Safari</figcaption>
+        </figure>
+      </div>
+    <div class="get">
+      <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_ro"><img src="/img/gplay-en.png" width="564" height="168" alt="Google Play"></a>
+      <p>Aplicație gratuită pentru Android, fără reclame.</p>
+    </div>
+  </div>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>Vezi și</h2>
+      <div class="f-grid">
+      <a class="f-card" href="/ro/add-radio-stations/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:50% 12%" src="/img/phone-search-en.jpg"></span><strong>Căutarea posturilor</strong></a>
+      <a class="f-card" href="/ro/what-song-is-playing/"><span class="s-pic"><img loading="lazy" alt="" style="object-position:100% 50%" src="/img/new-hero.jpg"></span><strong>Melodie și copertă</strong></a>
+      <a class="f-card" href="/ro/radio-widget/"><span class="s-pic"><img loading="lazy" alt="" src="/img/new-widgets-en.jpg"></span><strong>Widgeturi</strong></a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <p class="back"><a class="btn btn-ghost" href="/ro/features/">← Toate funcțiile</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="mark" href="/ro/">Drive <b>Studio</b></a>
+      <p>
+        
+        Aplicații pentru mașină care pornesc singure și nu te încurcă.
+      </p>
+      <p><a href="mailto:info.driveradio@gmail.com">info.driveradio@gmail.com</a></p>
+    </div>
+    <div>
+      <h4 lang="en" class="brand-inline">Drive <b>Radio</b></h4>
+      <ul>
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_ro">Google Play</a></li>
+        <li><a href="/ro/features/">Toate funcțiile</a></li>
+        <li><a href="https://player.driveradio.app/?lang=ro">Player web</a></li>
+        <li><a href="https://player.driveradio.app/privacy-policy.html">Confidențialitate</a></li>
+        <li><a href="https://player.driveradio.app/terms.html">Termeni</a></li>
+        <li><a href="https://player.driveradio.app/privacy-policy.html#delete">Ștergerea contului</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 lang="en" class="brand-inline dash-foot">Drive <b>Dashcam</b></h4>
+      <ul class="dash-foot">
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_ro">Google Play</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/privacy-policy.html">Confidențialitate</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/terms.html">Termeni</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/delete-account.html">Ștergerea contului</a></li>
+        
+      </ul>
+      <h4>Ghiduri</h4>
+      <ul>
+        
+        <li><a href="/ro/radio-starts-automatically-in-car/">Radio care pornește singur în mașină</a></li>
+        <li><a href="/ro/internet-radio-android-auto/">Radio pe internet cu Android Auto</a></li>
+        <li><a href="/ro/radio-alarm-clock-app/">Alarmă cu radio pentru Android</a></li>
+        <li><a href="/en/bulgarian-radio-online-in-car/" hreflang="en">Posturi de radio bulgărești online în mașină (în engleză)</a></li>
+      </ul>
+      <p style="margin-top:22px">© 2026 Drive Studio</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="rights">
+      
+      Numele și siglele posturilor de radio aparțin deținătorilor drepturilor respective. Drive Radio este o aplicație independentă și nu este afiliată oficial posturilor, dacă nu se precizează altfel. Pentru întrebări despre conținut, drepturi sau cereri de eliminare: <a href="mailto:info.driveradio@gmail.com">info.driveradio@gmail.com</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // The YouTube player (youtube-nocookie) loads only when the visitor presses play,
+  // so the page stays fast and nothing from YouTube loads for people who don't watch.
+  document.querySelectorAll('.yt-facade').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&playsinline=1&rel=0';
+      f.title = b.getAttribute('aria-label');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      var c = b.closest('.car'); if (c) c.classList.add('on');  // the video is upright
+      b.replaceWith(f);
+    });
+  });
+  // The silent TV loop stays still for visitors who asked for less motion.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.web-media video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  }
+  // "Back to top" appears after some scrolling.
+  var toTop = document.getElementById('to-top');
+  if (toTop) {
+    var showTop = function () { toTop.classList.toggle('show', window.scrollY > 900); };
+    window.addEventListener('scroll', showTop, { passive: true });
+    showTop();
+  }
+  // Close the language menu on a click outside it or on Escape.
+  var menu = document.querySelector('.lang-menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+  }
+</script>
+
+</body>
+</html>

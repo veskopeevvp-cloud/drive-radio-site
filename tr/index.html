@@ -3,15 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drive Radio – arabada kendiliğinden başlayan online radyo</title>
-<meta name="description" content="Drive Radio ile telefonunuz arabaya Bluetooth ile bağlandığında online radyonuz kendiliğinden başlar. Telefon kilitliyken, Android Auto ve direksiyon kumandalarıyla çalışır. Dinlemek ücretsizdir.">
+<title>Drive Radio – otomatik başlayan araba radyosu uygulaması</title>
+<meta name="description" content="Araban için ücretsiz internet radyosu uygulaması. Favori istasyonun Bluetooth ile ya da Android Auto'da otomatik başlar, telefon kilitliyken bile. Uygulamada reklam yok.">
 <link rel="canonical" href="https://driveradio.app/tr/">
 <link rel="alternate" hreflang="bg" href="https://driveradio.app/">
 <link rel="alternate" hreflang="en" href="https://driveradio.app/en/">
-<link rel="alternate" hreflang="el" href="https://driveradio.app/el/">
+<link rel="alternate" hreflang="de" href="https://driveradio.app/de/">
+<link rel="alternate" hreflang="fr" href="https://driveradio.app/fr/">
+<link rel="alternate" hreflang="es" href="https://driveradio.app/es/">
 <link rel="alternate" hreflang="it" href="https://driveradio.app/it/">
-<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/">
+<link rel="alternate" hreflang="pt" href="https://driveradio.app/pt/">
+<link rel="alternate" hreflang="nl" href="https://driveradio.app/nl/">
+<link rel="alternate" hreflang="pl" href="https://driveradio.app/pl/">
+<link rel="alternate" hreflang="cs" href="https://driveradio.app/cs/">
+<link rel="alternate" hreflang="sk" href="https://driveradio.app/sk/">
+<link rel="alternate" hreflang="hu" href="https://driveradio.app/hu/">
+<link rel="alternate" hreflang="sl" href="https://driveradio.app/sl/">
+<link rel="alternate" hreflang="hr" href="https://driveradio.app/hr/">
 <link rel="alternate" hreflang="sr" href="https://driveradio.app/sr/">
+<link rel="alternate" hreflang="mk" href="https://driveradio.app/mk/">
+<link rel="alternate" hreflang="ro" href="https://driveradio.app/ro/">
+<link rel="alternate" hreflang="el" href="https://driveradio.app/el/">
 <link rel="alternate" hreflang="tr" href="https://driveradio.app/tr/">
 <link rel="alternate" hreflang="ru" href="https://driveradio.app/ru/">
 <link rel="alternate" hreflang="uk" href="https://driveradio.app/uk/">
@@ -36,7 +48,7 @@
    "operatingSystem": "Android",
    "applicationCategory": "MultimediaApplication",
    "inLanguage": "tr",
-   "description": "Drive Radio ile telefonunuz arabaya Bluetooth ile bağlandığında online radyonuz kendiliğinden başlar. Telefon kilitliyken, Android Auto ve direksiyon kumandalarıyla çalışır. Dinlemek ücretsizdir.",
+   "description": "Araban için ücretsiz internet radyosu uygulaması. Favori istasyonun Bluetooth ile ya da Android Auto'da otomatik başlar, telefon kilitliyken bile. Uygulamada reklam yok.",
    "url": "https://driveradio.app/tr/",
    "installUrl": "https://play.google.com/store/apps/details?id=bg.driveradio.app",
    "image": "https://driveradio.app/img/icon.png",
@@ -333,13 +345,43 @@
   .s-two .s-item:only-child { grid-column: 1 / -1; max-width: 640px; margin-inline: auto; }
   footer ul + h4 { margin-top: 24px; }
   .s-two .s-pic img { aspect-ratio: 1400 / 630; object-fit: cover; }
-  /* ---- all functions ---- */
-  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .toc a { padding: 9px 15px; border-radius: 999px; border: 1px solid #33363b; color: var(--text); text-decoration: none; font-size: 0.93rem; }
-  .toc a:hover { border-color: var(--orange); }
-  .row, .web-band, #dashcam, #planove { scroll-margin-top: 24px; }
+  /* ---- all features: pictures to choose from ---- */
+  .f-head { padding-top: 36px; padding-bottom: 56px; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 30px; }
+  @media (min-width: 820px) { .f-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 26px; } }
+  .f-card { color: var(--text); text-decoration: none; }
+  .f-card .s-pic { display: block; margin-bottom: 10px; aspect-ratio: 4 / 3; transition: border-color 0.15s; }
+  .f-card .s-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .f-card:hover .s-pic { border-color: var(--orange); }
+  .f-card strong { display: block; font-size: 1.02rem; line-height: 1.3; font-weight: 600; }
+  @media (min-width: 820px) { .f-card strong { font-size: 1.2rem; } }
+  .f-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  /* ---- one feature = one page ---- */
+  .page { padding-bottom: 48px; }
+  .crumb { margin: 0; padding-top: 22px; }
+  .crumb a { display: inline-block; padding: 8px 0; color: var(--dim); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  .page > .row, .page > .web-band { margin-top: 20px; }
+  .page > section { padding: 20px 0 0; background: none; border: 0; }
+  .page > section > .wrap { padding: 0; }
+  .page .row-text h1, .page .web-band h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 16px; }
+  .page h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 48px; }
+  .get p { margin: 0; color: var(--dim); }
+  .more { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+  .more h2 { font-size: 1.2rem; }
+  .more .f-grid { margin-top: 20px; }
+  @media (max-width: 819px) { .more .f-card:nth-child(3) { display: none; } }
   .row-media.one-phone { max-width: 300px; justify-self: center; width: 100%; }
   .row-media.one-phone .shot { border-radius: 22px; }
+  h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: var(--text); margin-bottom: 0.5em; }
+  .s-all p a { color: var(--text); }
+  .faq { display: grid; gap: 30px 48px; margin-top: 32px; }
+  @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+  .faq p { color: #c9ccd0; margin: 8px 0 0; }
+  .back { text-align: center; margin: 0; padding: 8px 0 44px; }
+  @media (min-width: 820px) { .f-head .f-grid { grid-template-columns: repeat(5, 1fr); gap: 32px 20px; } .f-head .f-card strong { font-size: 1.05rem; } }
+  .lang-menu ul { max-height: min(70vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
 </style>
 </head>
 <body>
@@ -349,16 +391,28 @@
     <a class="mark" href="/tr/">Drive <b>Studio</b></a>
     <nav aria-label="Main">
       <a href="/tr/features/">Tüm özellikler</a>
-      
+      <a href="/tr/drive-dashcam/">Drive Dashcam</a>
       <details class="lang-menu">
         <summary aria-label="Language: Türkçe"><img class="flag" src="/img/flag-tr.svg" width="18" height="12" alt=""><span>Türkçe</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul>
           <li><a href="/" hreflang="bg" lang="bg"><img class="flag" src="/img/flag-bg.svg" width="18" height="12" alt="">Български</a></li>
           <li><a href="/en/" hreflang="en" lang="en"><img class="flag" src="/img/flag-gb.svg" width="18" height="12" alt="">English</a></li>
-          <li><a href="/el/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
+          <li><a href="/de/" hreflang="de" lang="de"><img class="flag" src="/img/flag-de.svg" width="18" height="12" alt="">Deutsch</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr"><img class="flag" src="/img/flag-fr.svg" width="18" height="12" alt="">Français</a></li>
+          <li><a href="/es/" hreflang="es" lang="es"><img class="flag" src="/img/flag-es.svg" width="18" height="12" alt="">Español</a></li>
           <li><a href="/it/" hreflang="it" lang="it"><img class="flag" src="/img/flag-it.svg" width="18" height="12" alt="">Italiano</a></li>
-          <li><a href="/ro/" hreflang="ro" lang="ro"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/pt/" hreflang="pt" lang="pt"><img class="flag" src="/img/flag-pt.svg" width="18" height="12" alt="">Português</a></li>
+          <li><a href="/nl/" hreflang="nl" lang="nl"><img class="flag" src="/img/flag-nl.svg" width="18" height="12" alt="">Nederlands</a></li>
+          <li><a href="/pl/" hreflang="pl" lang="pl"><img class="flag" src="/img/flag-pl.svg" width="18" height="12" alt="">Polski</a></li>
+          <li><a href="/cs/" hreflang="cs" lang="cs"><img class="flag" src="/img/flag-cz.svg" width="18" height="12" alt="">Čeština</a></li>
+          <li><a href="/sk/" hreflang="sk" lang="sk"><img class="flag" src="/img/flag-sk.svg" width="18" height="12" alt="">Slovenčina</a></li>
+          <li><a href="/hu/" hreflang="hu" lang="hu"><img class="flag" src="/img/flag-hu.svg" width="18" height="12" alt="">Magyar</a></li>
+          <li><a href="/sl/" hreflang="sl" lang="sl"><img class="flag" src="/img/flag-si.svg" width="18" height="12" alt="">Slovenščina</a></li>
+          <li><a href="/hr/" hreflang="hr" lang="hr"><img class="flag" src="/img/flag-hr.svg" width="18" height="12" alt="">Hrvatski</a></li>
           <li><a href="/sr/" hreflang="sr" lang="sr"><img class="flag" src="/img/flag-rs.svg" width="18" height="12" alt="">Srpski</a></li>
+          <li><a href="/mk/" hreflang="mk" lang="mk"><img class="flag" src="/img/flag-mk.svg" width="18" height="12" alt="">Македонски</a></li>
+          <li><a href="/ro/" hreflang="ro" lang="ro"><img class="flag" src="/img/flag-ro.svg" width="18" height="12" alt="">Română</a></li>
+          <li><a href="/el/" hreflang="el" lang="el"><img class="flag" src="/img/flag-gr.svg" width="18" height="12" alt="">Ελληνικά</a></li>
           <li><a href="/tr/" hreflang="tr" lang="tr" aria-current="true"><img class="flag" src="/img/flag-tr.svg" width="18" height="12" alt="">Türkçe</a></li>
           <li><a href="/ru/" hreflang="ru" lang="ru"><img class="flag" src="/img/flag-ru.svg" width="18" height="12" alt="">Русский</a></li>
           <li><a href="/uk/" hreflang="uk" lang="uk"><img class="flag" src="/img/flag-ua.svg" width="18" height="12" alt="">Українська</a></li>
@@ -371,15 +425,15 @@
 <main id="top">
   <div class="wrap s-hero" id="radio">
     <p class="brand-name">Drive <b>Radio</b></p>
-    <h1>Dokunmak yok. Sadece sür.</h1>
-    <p class="lead">Araba için internet radyosu. Arabaya binersin ve favori istasyonun kendiliğinden başlar.</p>
+    <h1><small>Araban için internet radyosu</small> Dokunmak yok. Sadece sür.</h1>
+    <p class="lead">Arabaya binersin, telefonun Bluetooth ile bağlanır ve favori radyo istasyonun otomatik başlar.</p>
     <div class="actions">
       <a class="gplay" href="https://play.google.com/store/apps/details?id=bg.driveradio.app&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_tr">
         
-        <img src="/img/gplay-en.png" width="564" height="168" alt="Get it on Google Play">
+        <img src="/img/gplay-en.png" width="564" height="168" alt="Google Play">
       </a>
     </div>
-    <p class="note">Dinlemek ücretsiz.</p>
+    <p class="note">Reklamsız, ücretsiz Android uygulaması.</p>
     <div class="device"><img src="/img/new-hero.jpg" width="1800" height="843" fetchpriority="high" alt="Drive Radio: büyük şarkı kapağı, saat ve büyük düğmeler"></div>
   </div>
 
@@ -391,45 +445,45 @@
         <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button></div>
       <div>
-        <h2>Kendiliğinden başlar</h2>
-        <p>Telefonun Bluetooth ile arabaya bağlanır ve radyo başlar. Cebinde kilitli olsa bile.</p>
-        <a class="how" href="/tr/features/#auto-start">Nasıl çalıştığını gör →</a>
+        <h2>Radyo otomatik başlar</h2>
+        <p>Telefonun arabanın Bluetooth'una bağlanır bağlanmaz istasyonun çalar. Telefon cebinde kilitli kalabilir.</p>
+        <a class="how" href="/tr/radio-starts-automatically-in-car/">Nasıl çalıştığını gör →</a>
       </div>
     </article>
 
     <article class="s-item wide flip">
-      <div class="s-pic"><img src="/img/new-list.jpg" width="1800" height="810" loading="lazy" alt="Şarkı kapağı ve yanında favori radyo istasyonları"></div>
+      <div class="s-pic"><img src="/img/new-list-en.jpg" width="1800" height="810" loading="lazy" alt="Şarkı kapağı ve yanında favori radyo istasyonları"></div>
       <div>
-        <h2>Büyük kapak</h2>
-        <p>Hangi şarkının çaldığını görürsün, favori istasyonların tek dokunuş uzağında.</p>
-        <a class="how" href="/tr/features/#song">Nasıl çalıştığını gör →</a>
+        <h2>Büyük kapağıyla şarkı</h2>
+        <p>Hangi şarkının çaldığını görür, Spotify ya da YouTube Music'te açarsın. Favori radyo istasyonların hemen yanında.</p>
+        <a class="how" href="/tr/what-song-is-playing/">Nasıl çalıştığını gör →</a>
       </div>
     </article>
 
     <article class="s-item">
-      <div class="s-pic"><img src="/img/new-alarm-intl.jpg" width="1200" height="900" loading="lazy" alt="Radyolu alarm favori istasyonla çalıyor"></div>
+      <div class="s-pic"><img src="/img/new-alarm-en.jpg" width="1200" height="900" loading="lazy" alt="Radyolu alarm favori istasyonla çalıyor"></div>
       <div>
         <h2>Radyolu alarm <span class="s-prem" lang="en">Premium</span></h2>
-        <p>Favori istasyonunla uyan.</p>
-        <a class="how" href="/tr/features/#alarm">Nasıl çalıştığını gör →</a>
+        <p>Zil sesi yerine favori istasyonunla uyan.</p>
+        <a class="how" href="/tr/radio-alarm-clock-app/">Nasıl çalıştığını gör →</a>
       </div>
     </article>
 
     <article class="s-item">
-      <div class="s-pic"><img src="/img/new-widgets.jpg" width="1200" height="900" loading="lazy" alt="Drive Radio ana ekran widget'ları üç boyutta"></div>
+      <div class="s-pic"><img src="/img/new-widgets-en.jpg" width="1200" height="900" loading="lazy" alt="Drive Radio ana ekran widget'ları üç boyutta"></div>
       <div>
-        <h2>Widget'lar <span class="s-prem" lang="en">Premium</span></h2>
-        <p>Radyon ana ekranda, üç boyutta.</p>
-        <a class="how" href="/tr/features/#widgets">Nasıl çalıştığını gör →</a>
+        <h2>Radyo widget'ları <span class="s-prem" lang="en">Premium</span></h2>
+        <p>İstasyonları telefonunun ana ekranından başlat ve değiştir.</p>
+        <a class="how" href="/tr/radio-widget/">Nasıl çalıştığını gör →</a>
       </div>
     </article>
 
     <article class="s-item">
       <div class="s-pic"><img src="/img/new-android-auto.jpg" width="1200" height="900" loading="lazy" alt="Drive Radio, Android Auto ile arabanın ekranında, navigasyonun yanında"></div>
       <div>
-        <h2>Android Auto</h2>
-        <p>İnternet radyosu arabanın ekranında, navigasyonun yanında.</p>
-        <a class="how" href="/tr/features/#android-auto">Nasıl çalıştığını gör →</a>
+        <h2>Android Auto için radyo</h2>
+        <p>İnternet radyosu araba ekranında, navigasyonun yanında. İstasyonu direksiyondan da değiştirirsin.</p>
+        <a class="how" href="/tr/internet-radio-android-auto/">Nasıl çalıştığını gör →</a>
       </div>
     </article>
 
@@ -437,7 +491,7 @@
 
   <section class="divider s-all">
     <div class="wrap">
-      <p>Dahası var: dünyanın her yerinden radyo istasyonları, yol kaydı, ekolayzer, uyku zamanlayıcısı.</p>
+      <p>Dünyanın her yerinden binlerce radyo istasyonu, yol kaydı, ekolayzer ve uyku zamanlayıcısı.</p>
       <a class="btn btn-ghost" href="/tr/features/">Tüm özellikler</a>
     </div>
   </section>
@@ -447,8 +501,15 @@
       <article class="s-item">
         <div class="s-pic"><img src="/img/web-player-en.webp" width="1400" height="637" loading="lazy" alt="Tarayıcıda Drive Radio web oynatıcısı"></div>
         <h2>Evde de dinle</h2>
-        <p>Bilgisayarda, televizyonda ve iPhone'da, doğrudan tarayıcıda.</p>
+        <p>Bilgisayarda, televizyonda ve iPhone'da doğrudan tarayıcıdan online radyo dinle.</p>
         <a class="how" href="https://player.driveradio.app/?lang=tr">Web oynatıcıyı aç →</a>
+      </article>
+      
+      <article class="s-item" id="dashcam">
+        <div class="s-pic"><img src="/img/dashcam-winter.jpg" width="1600" height="720" loading="lazy" alt="Drive Dashcam yolu hız, saat ve konumla kaydediyor"></div>
+        <h2><span class="brand-inline">Drive <b>Dashcam</b></span></h2>
+        <p>Diğer uygulamamız: telefonunda otomatik başlayan bir araç kamerası.</p>
+        <a class="how" href="/tr/drive-dashcam/">Drive Dashcam'i gör →</a>
       </article>
       
     </div>
@@ -477,11 +538,20 @@
       </ul>
     </div>
     <div>
+      <h4 lang="en" class="brand-inline dash-foot">Drive <b>Dashcam</b></h4>
+      <ul class="dash-foot">
+        <li><a href="https://play.google.com/store/apps/details?id=bg.driveradio.drive_dashcam&amp;referrer=utm_source%3Ddriveradio.app%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_tr">Google Play</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/privacy-policy.html">Gizlilik</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/terms.html">Koşullar</a></li>
+        <li><a href="https://player.driveradio.app/dashcam/delete-account.html">Hesabı sil</a></li>
+        
+      </ul>
       <h4>Rehberler</h4>
       <ul>
         
         <li><a href="/tr/radio-starts-automatically-in-car/">Arabada kendiliğinden başlayan radyo</a></li>
         <li><a href="/tr/internet-radio-android-auto/">Android Auto ile internet radyosu</a></li>
+        <li><a href="/tr/radio-alarm-clock-app/">Radyolu alarm uygulaması</a></li>
         <li><a href="/en/bulgarian-radio-online-in-car/" hreflang="en">Arabada online Bulgar radyo istasyonları (İngilizce)</a></li>
       </ul>
       <p style="margin-top:22px">© 2026 Drive Studio</p>
