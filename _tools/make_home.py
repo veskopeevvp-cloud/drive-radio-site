@@ -221,7 +221,8 @@ def jsonld(kind, code, page, path):
         'description': page['DESCRIPTION'], 'url': SITE + home_path(code), 'installUrl': PLAY,
         'image': SITE + '/img/icon.png', 'screenshot': SITE + '/img/new-hero.jpg',
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
-        'publisher': {'@type': 'Organization', 'name': 'Drive Studio', 'url': SITE + '/', 'email': 'info.driveradio@gmail.com'},
+        'publisher': {'@type': 'Organization', 'name': 'Drive Studio', 'url': SITE + '/', 'email': 'info.driveradio@gmail.com',
+                      'sameAs': ['https://www.facebook.com/share/16ciFQAFHEw/', 'https://www.instagram.com/driveradio.app', 'https://www.tiktok.com/@drive.radio', 'https://www.youtube.com/@driveradioapp']},
     }
     if kind == 'home':
         # WebSite = the name Google may show above our results

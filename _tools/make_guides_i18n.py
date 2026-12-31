@@ -123,6 +123,8 @@ for guide in GUIDES:
         html = html.replace('<html lang="en">', '<html lang="%s">' % ('sr-Latn' if code == 'sr' else code), 1)
         html = html.replace(SITE + '/en/' + guide['slug'] + '/', SITE + path_of(guide, code))
         html = html.replace('href="/en/"', 'href="/%s/"' % code)
+        follow = json.loads((ROOT / '_tools/i18n' / (code + '.json')).read_text(encoding='utf-8'))['Follow us']
+        html = html.replace('<span>Follow us</span>', '<span>%s</span>' % follow)
         html = html.replace('href="/en/features/"', 'href="/%s/features/"' % code)
         html = html.replace('href="/en/%s/"' % other['slug'], 'href="%s"' % path_of(other, code))
         html = html.replace('utm_campaign%3D' + guide['campaign'] + '_en', 'utm_campaign%3D' + guide['campaign'] + '_' + code)
